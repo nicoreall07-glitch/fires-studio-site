@@ -38,6 +38,7 @@
       text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: 0.15s;
     }
     button:hover, .btn:hover { border-color: #465064; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
@@ -112,7 +113,7 @@
     .toast {
       position: fixed; top: 72px; right: 20px; z-index: 50;
       background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      padding: 12px 16px; border-radius: 10px; font-size: 0.86rem;
+      padding: 12px 16px; border-radius: 10px; font-size: 0.86rem; max-width: 380px;
     }
   </style>
 </head>
@@ -180,13 +181,11 @@
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
     const DEV_ROLE_ID = '1412458722420326410';
 
-    // Categorie richieste (NO "rilasci", "veicoli" -> "veicoli cubbettosi")
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
     ];
 
-    // Sostituisci con i tuoi .mp3 reali (es. ./assets/track1.mp3)
     const PLAYLIST = [
       { title: 'Showroom Pulse', url: '' },
       { title: 'Night Drive', url: '' }
@@ -198,20 +197,29 @@
 
     let activeCategory = 'tutti';
     let sessionToken = localStorage.getItem('nexus_token') || '';
-    let sessionUser = null; // { id, name, role: 'founder' | 'developer' }
+    let sessionUser = null;
     let catalogItems = [];
     let salesData = [];
     let audioIdx = 0;
     let audioUnlocked = false;
+    let toastTimer = null;
+    const busySales = new Set();
 
     const audioEl = document.getElementById('bg-audio');
+
+    function getAuthToken() {
+      const t = sessionToken || localStorage.getItem('nexus_token') || '';
+      if (t && !sessionToken) sessionToken = t;
+      return t;
+    }
 
     function toast(msg, err = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.style.borderLeftColor = err ? 'var(--err)' : 'var(--ok)';
       el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 3500);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
     }
 
     function devName(id, fallback) {
@@ -224,7 +232,6 @@
       );
     }
 
-    // Audio helpers (rispetta autoplay browser)
     function loadTrack(i) {
       audioIdx = (i + PLAYLIST.length) % PLAYLIST.length;
       const t = PLAYLIST[audioIdx];
@@ -233,7 +240,7 @@
     }
     async function toggleAudio() {
       const t = PLAYLIST[audioIdx];
-      if (!t || !t.url) return toast('Aggiungi i link .mp3 in PLAYLIST per attivare l\'audio.', true);
+      if (!t || !t.url) return toast("Aggiungi i link .mp3 in PLAYLIST per attivare l'audio.", true);
       if (audioEl.paused) {
         await audioEl.play().catch(() => {});
         document.getElementById('audio-toggle').textContent = 'Pause';
@@ -256,7 +263,6 @@
       }).catch(() => {});
     }, { once: true });
 
-    // Showroom
     function renderPills() {
       const el = document.getElementById('category-pills');
       el.innerHTML = CATEGORIES.map(c => `
@@ -304,7 +310,6 @@
       `).join('');
     }
 
-    // Discord OAuth2 flow
     function startDiscordAuth() {
       const redirect = encodeURIComponent(window.location.href.split('#')[0]);
       window.location.href = `${API_BASE}/auth/discord?redirect=${redirect}`;
@@ -318,10 +323,11 @@
         localStorage.setItem('nexus_token', tokenFromUrl);
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
-      if (!sessionToken) return false;
+      const token = getAuthToken();
+      if (!token) return false;
       try {
         const res = await fetch(`${API_BASE}/auth/me`, {
-          headers: { Authorization: `Bearer ${sessionToken}` }
+          headers: { Authorization: `Bearer ${token}` }
         });
         if (!res.ok) throw new Error();
         const data = await res.json();
@@ -345,7 +351,7 @@
       document.getElementById('res-user').textContent =
         `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()}`;
       buildTabs();
-      refreshReserved();
+      await refreshReserved();
     }
 
     function logout() {
@@ -372,15 +378,16 @@
     }
 
     async function refreshReserved() {
+      const token = getAuthToken();
       const res = await fetch(`${API_BASE}/api/sales`, {
-        headers: { Authorization: `Bearer ${sessionToken}` }
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
       }).catch(() => null);
       if (res && res.ok) {
         const d = await res.json();
         salesData = d.sales || [];
       }
       const active = document.querySelector('#staff-tabs .pill.active')?.dataset.tab
-        || (sessionUser.role === 'founder' ? 'vendite' : 'mie-vendite');
+        || (sessionUser?.role === 'founder' ? 'vendite' : 'mie-vendite');
       renderTab(active);
     }
 
@@ -403,21 +410,24 @@
           <div class="table-wrap"><table>
             <thead><tr><th>Prodotto</th><th>Sviluppatore</th><th>Acquirente</th><th>Prezzo</th><th>Stato</th><th>Nota Founder</th>${isFounder ? '<th>Azioni</th>' : ''}</tr></thead>
             <tbody>
-              ${mine.map(s => `
-                <tr>
-                  <td><strong>${s.product}</strong></td>
-                  <td>${devName(s.developer_discord_id, s.developer_name)}</td>
-                  <td>${s.buyer_username || '-'}</td>
-                  <td>${s.gross_robux} R$</td>
-                  <td><span class="status st-${s.status}">${s.status}</span></td>
-                  <td>${s.founder_note || '-'}</td>
-                  ${isFounder ? `
-                    <td style="display:flex;gap:6px;">
-                      <button class="btn-sm btn-ok" onclick="decideSale('${s.id}','confirmed')">Approva</button>
-                      <button class="btn-sm btn-err" onclick="decideSale('${s.id}','rejected')">Rifiuta</button>
-                    </td>` : ''}
-                </tr>
-              `).join('') || '<tr><td colspan="7" style="color:var(--muted);">Nessun record.</td></tr>'}
+              ${mine.map(s => {
+                const locked = busySales.has(String(s.id));
+                return `
+                  <tr>
+                    <td><strong>${s.product}</strong></td>
+                    <td>${devName(s.developer_discord_id, s.developer_name)}</td>
+                    <td>${s.buyer_username || '-'}</td>
+                    <td>${s.gross_robux} R$</td>
+                    <td><span class="status st-${s.status}">${s.status}</span></td>
+                    <td>${s.founder_note || '-'}</td>
+                    ${isFounder ? `
+                      <td style="display:flex;gap:6px;">
+                        <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="decideSale('${s.id}','confirmed',this)">Approva</button>
+                        <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="decideSale('${s.id}','rejected',this)">Rifiuta</button>
+                      </td>` : ''}
+                  </tr>
+                `;
+              }).join('') || '<tr><td colspan="7" style="color:var(--muted);">Nessun record.</td></tr>'}
             </tbody>
           </table></div>`;
       } else if (tab === 'catalogo' && isFounder) {
@@ -460,22 +470,69 @@
       }
     }
 
-    async function decideSale(id, status) {
+    async function decideSale(id, status, btn) {
+      const key = String(id);
+      if (busySales.has(key)) return;
+
       let founderNote = '';
       if (status === 'rejected') {
-        founderNote = prompt('Motivazione obbligatoria per il rifiuto:') || '';
-        if (!founderNote.trim()) return toast('La nota è obbligatoria per rifiutare.', true);
+        const input = prompt('Motivazione obbligatoria per il rifiuto:');
+        if (input === null) return;
+        founderNote = input.trim();
+        if (!founderNote) return toast('La nota è obbligatoria per rifiutare.', true);
       }
-      const res = await fetch(`${API_BASE}/api/sales/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
-        body: JSON.stringify({ status, founderNote })
-      });
-      if (res.ok) { toast(`Vendita aggiornata: ${status}`); refreshReserved(); }
-      else toast('Errore aggiornamento vendita.', true);
+
+      const token = getAuthToken();
+      if (!token) {
+        toast('Sessione scaduta: effettua di nuovo il login con Discord.', true);
+        return setView('login');
+      }
+
+      busySales.add(key);
+      if (btn) btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}/status`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ status, founderNote })
+        });
+
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch {}
+
+        if (res.ok) {
+          const updated = data.sale || {};
+          salesData = salesData.map(item =>
+            String(item.id) === key
+              ? {
+                  ...item,
+                  status: updated.status || status,
+                  founder_note: updated.founder_note ?? (founderNote || item.founder_note)
+                }
+              : item
+          );
+          toast(`Vendita aggiornata: ${status}`);
+          await refreshReserved();
+        } else {
+          console.error('decideSale errore:', res.status, data || raw);
+          toast(data?.error || `Errore aggiornamento vendita (${res.status}).`, true);
+        }
+      } catch (err) {
+        console.error('decideSale eccezione:', err);
+        toast("Errore di rete durante l'aggiornamento.", true);
+      } finally {
+        busySales.delete(key);
+        if (btn) btn.disabled = false;
+      }
     }
 
     async function saveCatalogItem() {
+      const token = getAuthToken();
       const body = {
         title: document.getElementById('c-title').value.trim(),
         category: document.getElementById('c-cat').value,
@@ -484,7 +541,7 @@
       };
       const res = await fetch(`${API_BASE}/api/catalog`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify(body)
       });
       if (res.ok) { toast('Prodotto pubblicato!'); loadCatalog(); }
@@ -492,6 +549,7 @@
     }
 
     async function sendPayout() {
+      const token = getAuthToken();
       const body = {
         developerDiscordId: document.getElementById('p-dev').value.trim(),
         periodLabel: document.getElementById('p-period').value.trim(),
@@ -500,7 +558,7 @@
       };
       const res = await fetch(`${API_BASE}/api/payouts`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify(body)
       });
       if (res.ok) toast('Payout inviato e DM Discord inoltrato!');
@@ -508,9 +566,10 @@
     }
 
     async function sendLoa() {
+      const token = getAuthToken();
       const res = await fetch(`${API_BASE}/api/loa`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           from: document.getElementById('loa-from').value,
           to: document.getElementById('loa-to').value,
