@@ -3,117 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fire's Studio • Showroom & Area riservata</title>
+  <title>Fire's Studio • Showroom & NEXUS</title>
   <style>
     :root {
-      --bg: #08090c;
-      --surface: #11141a;
-      --surface-2: #191d26;
-      --border: #262c38;
-      --text: #f5f7fa;
-      --muted: #9aa3b2;
-      --accent: #ff6b2c;
-      --accent-hover: #ff814a;
+      --bg: #121316;
+      --surface: #191b1f;
+      --surface-2: #22252b;
+      --border: #2c3038;
+      --text: #eceef2;
+      --muted: #98a0ad;
+      --accent: #d97736;
+      --accent-hover: #e38648;
       --ok: #22c55e;
       --warn: #f59e0b;
       --err: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
 
-    /* Audi-style topbar */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; font-size: 14px; }
+    .hidden { display: none !important; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+
+    /* Topbar */
     nav {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(8, 9, 12, 0.88); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.95rem; }
-    .brand-mark { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.04em; font-size: 14px; }
+    .brand-mark { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     button, .btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 15px; border-radius: 999px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: 0.15s;
+      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    button:hover, .btn:hover { border-color: #465064; }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:hover, .btn:hover { border-color: #454c59; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #111214; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
-    .btn-ok { background: rgba(34,197,94,.14); color: #4ade80; border-color: rgba(34,197,94,.35); }
-    .btn-warn { background: rgba(245,158,11,.14); color: #fbbf24; border-color: rgba(245,158,11,.35); }
-    .btn-err { background: rgba(239,68,68,.14); color: #f87171; border-color: rgba(239,68,68,.35); }
+    .btn-ghost { background: transparent; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-ok { background: rgba(34,197,94,.12); color: #4ade80; border-color: rgba(34,197,94,.3); }
+    .btn-err { background: rgba(239,68,68,.12); color: #f87171; border-color: rgba(239,68,68,.3); }
 
-    .container { max-width: 1220px; margin: 0 auto; padding: 32px 24px 104px; }
-    .hidden { display: none !important; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 96px; }
 
-    /* Hero */
+    /* Hero editoriale */
     .hero {
-      border: 1px solid var(--border); border-radius: 18px;
-      background: linear-gradient(135deg, #131822 0%, #0b0d12 70%);
-      padding: 56px 32px; margin-bottom: 28px;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); padding: 36px 28px; margin-bottom: 22px;
     }
-    .hero small { color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; font-size: 0.75rem; }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 12px; }
+    .hero small { color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 11px; }
+    .hero h1 { font-size: clamp(1.8rem, 3.8vw, 2.7rem); font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 10px; }
     .hero p { color: var(--muted); max-width: 640px; }
 
-    /* Filter pills (Audi strip) */
-    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    /* Filtri */
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
     .pill {
       background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
-    .pill.active { background: #fff; color: #08090c; border-color: #fff; font-weight: 700; }
+    .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
 
-    /* Showroom cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    /* Catalogo */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
     .card-thumb {
-      width: 100%; height: 148px; border-radius: 10px; object-fit: cover;
+      width: 100%; height: 144px; border-radius: 6px; object-fit: cover;
       background: var(--surface-2); border: 1px solid var(--border);
     }
-    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted); }
-    .tag { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+    .tag { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; }
 
-    /* Tabs & KPI */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .kpi .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
-    .kpi .val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+    /* Reserved header & layout */
+    .res-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .status-line { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--muted); }
+    .dot.ok { background: var(--ok); }
+    .dot.bad { background: var(--err); }
 
-    /* Forms & Tables */
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .alert {
+      border: 1px solid rgba(245,158,11,.4); background: rgba(245,158,11,.08);
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px;
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 18px;
+    }
+    .kpi { padding: 14px 16px; border-right: 1px solid var(--border); }
+    .kpi:last-child { border-right: 0; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 4px; }
+
+    .split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+    .split-form { display: grid; grid-template-columns: 330px 1fr; gap: 14px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .panel-head h2, .panel-head h3 { font-size: 14px; font-weight: 700; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px;
+      padding: 8px 10px; border-radius: 6px; font-size: 13px; margin-bottom: 10px;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 12px; }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
-    table { width: 100%; border-collapse: collapse; min-width: 780px; }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
-    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
-    .status { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+    .filters input, .filters select { margin-bottom: 0; width: auto; }
+    .filters input[type="search"] { flex: 1; min-width: 240px; }
+
+    .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .kv-list dt { color: var(--muted); font-size: 13px; }
+    .kv-list dd { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; }
+
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: middle; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .status { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .st-pending { background: rgba(245,158,11,.15); color: #fbbf24; }
     .st-confirmed, .st-available { background: rgba(34,197,94,.15); color: #4ade80; }
     .st-disputed, .st-rejected { background: rgba(239,68,68,.15); color: #f87171; }
 
-    /* Audio mini-player */
+    /* Modal */
+    dialog {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px; max-width: 440px; width: 100%; margin: auto;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.65); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+    /* Mini player */
     .audio-bar {
-      position: fixed; bottom: 16px; right: 16px; z-index: 40;
-      background: rgba(17, 20, 26, 0.94); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 8px 14px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem;
+      position: fixed; bottom: 14px; right: 14px; z-index: 40;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px;
     }
     .toast {
-      position: fixed; top: 72px; right: 20px; z-index: 50;
-      background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      padding: 12px 16px; border-radius: 10px; font-size: 0.86rem; max-width: 380px;
+      position: fixed; top: 68px; right: 20px; z-index: 50;
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      padding: 10px 14px; border-radius: 8px; font-size: 13px; max-width: 380px;
+    }
+    canvas { width: 100%; height: 220px; display: block; }
+
+    @media (max-width: 900px) {
+      .split-2, .split-form { grid-template-columns: 1fr; }
+      .kpi { border-right: 0; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -121,7 +168,7 @@
   <nav>
     <div class="brand"><span class="brand-mark"></span>Fire's Studio</div>
     <div class="nav-actions">
-      <button onclick="setView('public')">Showroom</button>
+      <button class="btn-ghost" onclick="setView('public')">Showroom</button>
       <button class="btn-primary" onclick="openReserved()">Area riservata</button>
     </div>
   </nav>
@@ -129,47 +176,69 @@
   <!-- SHOWROOM PUBBLICO -->
   <main id="view-public" class="container">
     <section class="hero">
-      <small>Fire's Studio • Configuratore Asset</small>
-      <h1>Ingegneria digitale per server Roblox.</h1>
-      <p>Veicoli cubbettosi, auto realistiche, sistemi Luau, UI e asset su misura. Nessun canale rilasci in vetrina: filtra per categoria e apri ticket su Discord.</p>
+      <small>Fire's Studio • Catalogo</small>
+      <h1>Asset e sistemi per server Roblox.</h1>
+      <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Filtra per categoria e apri un ticket su Discord per procedere.</p>
     </section>
 
     <div id="category-pills" class="pills"></div>
     <div id="catalog-grid" class="grid"></div>
   </main>
 
-  <!-- LOGIN AREA RISERVATA (DISCORD OAUTH2) -->
+  <!-- LOGIN / BLOCCO RUOLI -->
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:440px; margin:48px auto;">
-      <h2>Area riservata</h2>
-      <p style="color:var(--muted); font-size:0.9rem;">Collega il tuo account Discord. Il sistema rileva in automatico se hai il ruolo <strong>Founder</strong> o <strong>Team di sviluppo</strong>.</p>
+      <h2 id="login-title">Area riservata</h2>
+      <p id="login-copy" class="muted">Collega il tuo account Discord. L'accesso è consentito solo ai membri del Team di sviluppo e al Founder.</p>
       <button class="btn-primary" style="justify-content:center;" onclick="startDiscordAuth()">Continua con Discord</button>
-      <button style="justify-content:center;" onclick="setView('public')">Torna allo showroom</button>
+      <button class="btn-ghost" style="justify-content:center;" onclick="setView('public')">Torna allo showroom</button>
     </div>
   </main>
 
   <!-- DASHBOARD RISERVATA -->
   <main id="view-reserved" class="container hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+    <div class="res-head">
       <div>
-        <h1 id="res-title">NEXUS • Area riservata</h1>
-        <p id="res-user" style="color:var(--muted); font-size:0.86rem;"></p>
+        <h1 id="res-title">NEXUS</h1>
+        <p id="res-user" class="small muted"></p>
+        <div class="status-line">
+          <span id="health-dot" class="dot"></span>
+          <span id="health-text">Verifica stato...</span>
+        </div>
       </div>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-ghost" onclick="exportSalesCsv()">Esporta CSV</button>
         <button onclick="refreshReserved()">Aggiorna</button>
-        <button onclick="logout()">Esci</button>
+        <button class="btn-ghost" onclick="logout()">Esci</button>
       </div>
     </div>
 
+    <div id="stale-alert" class="alert hidden"></div>
     <div id="staff-tabs" class="tabs"></div>
     <div id="kpi-row" class="kpi-grid"></div>
     <div id="tab-content"></div>
   </main>
 
-  <!-- MINI PLAYER MUSICALE -->
+  <!-- MODALE CONFERMA STATO VENDITA (SOLO FOUNDER) -->
+  <dialog id="status-modal">
+    <form id="status-form" method="dialog">
+      <h2 id="modal-title" style="font-size:16px; margin-bottom:6px;">Aggiorna vendita</h2>
+      <p id="modal-summary" class="small muted" style="margin-bottom:12px;"></p>
+      <label>Nota visibile al dev (finisce sull'embed Discord)</label>
+      <textarea id="founder-note-input" rows="2" placeholder="Opzionale"></textarea>
+      <label>Nota privata (solo Founder)</label>
+      <textarea id="private-note-input" rows="2" placeholder="Opzionale"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeStatusModal()">Annulla</button>
+        <button type="submit" class="btn-primary">Conferma</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MINI PLAYER -->
   <div class="audio-bar">
     <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
-    <span id="audio-track" style="color:var(--muted); max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Ambient</span>
+    <span id="audio-track" class="muted" style="max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
     <button class="btn-sm" onclick="nextTrack()">Next</button>
     <button class="btn-sm" id="audio-mute" onclick="toggleMute()">Mute</button>
   </div>
@@ -179,7 +248,6 @@
 
   <script>
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
-    const DEV_ROLE_ID = '1412458722420326410';
 
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
@@ -196,12 +264,15 @@
     };
 
     let activeCategory = 'tutti';
+    let activeTab = 'overview';
     let sessionToken = localStorage.getItem('nexus_token') || '';
     let sessionUser = null;
     let catalogItems = [];
     let salesData = [];
+    let payoutsData = [];
+    let auditData = [];
+    let pendingStatusChange = null;
     let audioIdx = 0;
-    let audioUnlocked = false;
     let toastTimer = null;
     const busySales = new Set();
 
@@ -219,7 +290,7 @@
       el.style.borderLeftColor = err ? 'var(--err)' : 'var(--ok)';
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
     function devName(id, fallback) {
@@ -230,6 +301,12 @@
       ['public', 'login', 'reserved'].forEach(id =>
         document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v)
       );
+    }
+
+    function showBlockedLogin(title, copy) {
+      document.getElementById('login-title').textContent = title;
+      document.getElementById('login-copy').textContent = copy;
+      setView('login');
     }
 
     function loadTrack(i) {
@@ -254,18 +331,9 @@
       audioEl.muted = !audioEl.muted;
       document.getElementById('audio-mute').textContent = audioEl.muted ? 'Unmute' : 'Mute';
     }
-    document.addEventListener('pointerdown', () => {
-      if (audioUnlocked) return;
-      audioUnlocked = true;
-      const t = PLAYLIST[audioIdx];
-      if (t && t.url && audioEl.paused) audioEl.play().then(() => {
-        document.getElementById('audio-toggle').textContent = 'Pause';
-      }).catch(() => {});
-    }, { once: true });
 
     function renderPills() {
-      const el = document.getElementById('category-pills');
-      el.innerHTML = CATEGORIES.map(c => `
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(c => `
         <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">
           ${c === 'tutti' ? 'Tutti i modelli' : c}
         </button>
@@ -279,22 +347,19 @@
         const data = await res.json();
         catalogItems = data.items || [];
       } catch {
-        catalogItems = [
-          { id: '1', title: 'Alfa Romeo Giulia', category: 'auto-realistiche', price: 'Su richiesta', tags: ['Ruote', 'Interno'], image: '' },
-          { id: '2', title: 'Pack Veicoli Cubbettosi R6', category: 'veicoli cubbettosi', price: 'Robux', tags: ['R6', 'Ottimizzato'], image: '' },
-          { id: '3', title: 'Sistema ATM & Transfer', category: 'sistemi', price: 'Robux', tags: ['Luau', 'UI'], image: '' }
-        ];
+        catalogItems = [];
       }
       renderCatalog();
     }
 
     function renderCatalog() {
+      const visible = catalogItems.filter(x => (x.status || 'active') !== 'paused');
       const list = activeCategory === 'tutti'
-        ? catalogItems
-        : catalogItems.filter(x => (x.category || '').toLowerCase() === activeCategory);
+        ? visible
+        : visible.filter(x => (x.category || '').toLowerCase() === activeCategory);
       const grid = document.getElementById('catalog-grid');
       if (!list.length) {
-        grid.innerHTML = '<div class="card"><p style="color:var(--muted);">Nessun asset in questa categoria.</p></div>';
+        grid.innerHTML = '<div class="card"><p class="muted">Nessun asset disponibile in questa categoria.</p></div>';
         return;
       }
       grid.innerHTML = list.map(item => `
@@ -335,6 +400,7 @@
         return true;
       } catch {
         sessionToken = '';
+        sessionUser = null;
         localStorage.removeItem('nexus_token');
         return false;
       }
@@ -342,15 +408,16 @@
 
     async function openReserved() {
       const ok = await checkSession();
-      if (!ok || !sessionUser) return setView('login');
+      if (!ok || !sessionUser) {
+        return showBlockedLogin('Accesso riservato', 'Accedi con Discord per verificare il tuo ruolo.');
+      }
       if (!['founder', 'developer'].includes(sessionUser.role)) {
-        toast('Accesso negato: serve ruolo Founder o Team di sviluppo.', true);
-        return setView('public');
+        return showBlockedLogin('Accesso negato', 'Il tuo account non ha i permessi di Sviluppatore o Founder.');
       }
       setView('reserved');
-      document.getElementById('res-user').textContent =
-        `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()}`;
+      document.getElementById('res-user').textContent = `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()}`;
       buildTabs();
+      checkHealth();
       await refreshReserved();
     }
 
@@ -364,219 +431,592 @@
     function buildTabs() {
       const isFounder = sessionUser.role === 'founder';
       const tabs = isFounder
-        ? ['vendite', 'catalogo', 'payout', 'staff-disciplina', 'audit']
-        : ['mie-vendite', 'wallet', 'disciplinare-ferie'];
+        ? [
+            { id: 'overview', label: 'Panoramica' },
+            { id: 'sales', label: 'Vendite' },
+            { id: 'payouts', label: 'Payout' },
+            { id: 'developers', label: 'Sviluppatori' },
+            { id: 'catalog', label: 'Catalogo' },
+            { id: 'audit', label: 'Audit log' }
+          ]
+        : [
+            { id: 'overview', label: 'Il mio credito' },
+            { id: 'sales', label: 'Le mie vendite' },
+            { id: 'payouts', label: 'I miei payout' }
+          ];
+      activeTab = tabs[0].id;
       document.getElementById('staff-tabs').innerHTML = tabs.map((t, i) => `
-        <button class="pill ${i === 0 ? 'active' : ''}" data-tab="${t}" onclick="switchTab('${t}', this)">${t.replace('-', ' ')}</button>
+        <button class="pill ${i === 0 ? 'active' : ''}" data-tab="${t.id}" onclick="switchTab('${t.id}', this)">${t.label}</button>
       `).join('');
     }
 
     function switchTab(tab, btn) {
+      activeTab = tab;
       document.querySelectorAll('#staff-tabs .pill').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      renderTab(tab);
+      renderTab();
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        const d = await res.json();
+        document.getElementById('health-dot').className = `dot ${d.bot ? 'ok' : 'bad'}`;
+        document.getElementById('health-text').textContent = d.bot ? 'Bot online • Backend attivo' : 'Backend attivo • Bot offline';
+      } catch {
+        document.getElementById('health-dot').className = 'dot bad';
+        document.getElementById('health-text').textContent = 'Backend non raggiungibile';
+      }
     }
 
     async function refreshReserved() {
       const token = getAuthToken();
-      const res = await fetch(`${API_BASE}/api/sales`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {}
-      }).catch(() => null);
-      if (res && res.ok) {
-        const d = await res.json();
+      if (!token) return;
+      const headers = { Authorization: `Bearer ${token}` };
+
+      const [salesRes, payoutsRes] = await Promise.all([
+        fetch(`${API_BASE}/api/sales`, { headers }).catch(() => null),
+        fetch(`${API_BASE}/api/payouts`, { headers }).catch(() => null)
+      ]);
+
+      if (salesRes && salesRes.ok) {
+        const d = await salesRes.json();
         salesData = d.sales || [];
       }
-      const active = document.querySelector('#staff-tabs .pill.active')?.dataset.tab
-        || (sessionUser?.role === 'founder' ? 'vendite' : 'mie-vendite');
-      renderTab(active);
+      if (payoutsRes && payoutsRes.ok) {
+        const d = await payoutsRes.json();
+        payoutsData = d.payouts || [];
+      }
+
+      if (sessionUser.role === 'founder') {
+        const [catRes, auditRes] = await Promise.all([
+          fetch(`${API_BASE}/api/catalog`, { headers }).catch(() => null),
+          fetch(`${API_BASE}/api/audit-logs`, { headers }).catch(() => null)
+        ]);
+        if (catRes && catRes.ok) catalogItems = (await catRes.json()).items || [];
+        if (auditRes && auditRes.ok) auditData = (await auditRes.json()).logs || [];
+      }
+
+      renderKpisAndAlert();
+      renderTab();
     }
 
-    function renderTab(tab) {
+    function computeWallet(sales, payouts) {
+      const pending = sales.filter(s => s.status === 'pending').reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
+      const earned = sales.filter(s => ['confirmed', 'available'].includes(s.status)).reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
+      const paid = payouts.reduce((a, p) => a + Number(p.amount_robux || 0), 0);
+      return { pending, available: Math.max(0, earned - paid), paid };
+    }
+
+    function renderKpisAndAlert() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
+      const myPayouts = isFounder ? payoutsData : payoutsData.filter(p => p.developer_discord_id === sessionUser.id);
+      const wallet = computeWallet(mine, myPayouts);
 
-      const gross = mine.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
-      const devShare = mine.reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
-      document.getElementById('kpi-row').innerHTML = `
-        <div class="kpi"><div class="lbl">Vendite</div><div class="val">${mine.length}</div></div>
-        <div class="kpi"><div class="lbl">Lordo</div><div class="val">${gross} R$</div></div>
-        <div class="kpi"><div class="lbl">Quota Dev (85%)</div><div class="val">${devShare} R$</div></div>
+      const stale = mine.filter(s => s.status === 'pending' && (Date.now() - new Date(s.created_at).getTime()) > 48 * 3600 * 1000);
+      const alertEl = document.getElementById('stale-alert');
+      if (isFounder && stale.length > 0) {
+        alertEl.textContent = `Attenzione: ${stale.length} vendite sono in attesa da oltre 48 ore.`;
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      const grossSum = mine.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
+      const kpis = isFounder
+        ? [
+            { lbl: 'Vendite totali', val: mine.length },
+            { lbl: 'Lordo registrato', val: `${grossSum} R$` },
+            { lbl: 'In attesa (dev)', val: `${wallet.pending} R$` },
+            { lbl: 'Disponibile da pagare', val: `${wallet.available} R$` },
+            { lbl: 'Già pagato', val: `${wallet.paid} R$` }
+          ]
+        : [
+            { lbl: 'Le tue vendite', val: mine.length },
+            { lbl: 'Totale venduto (lordo)', val: `${grossSum} R$` },
+            { lbl: 'Credito in attesa', val: `${wallet.pending} R$` },
+            { lbl: 'Credito disponibile', val: `${wallet.available} R$` },
+            { lbl: 'Già incassato', val: `${wallet.paid} R$` }
+          ];
+
+      document.getElementById('kpi-row').innerHTML = kpis.map(k =>
+        `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div></div>`
+      ).join('');
+    }
+
+    function calcSplit(gross) {
+      const g = Math.max(0, Math.round(Number(gross) || 0));
+      const net = Math.round(g * 0.7);
+      const hub = Math.round(net * 0.15);
+      const dev = net - hub;
+      return { g, net, hub, dev };
+    }
+
+    function renderCalculatorOutput() {
+      const { g, net, hub, dev } = calcSplit(document.getElementById('calc-gross')?.value || 0);
+      const out = document.getElementById('calc-output');
+      if (!out) return;
+      out.innerHTML = `
+        <dt>Netto Roblox (70%)</dt><dd>${net} R$</dd>
+        <dt>Fee Hub (15%)</dt><dd>${hub} R$</dd>
+        <dt>Quota Dev (85%)</dt><dd>${dev} R$</dd>
+        <dt>Lordo</dt><dd>${g} R$</dd>
       `;
+    }
 
+    function drawTrendChart(rows) {
+      const canvas = document.getElementById('trend-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const months = [];
+      const now = new Date();
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+      }
+      const series = months.map(m => {
+        const list = rows.filter(s => (s.created_at || '').startsWith(m) && s.status !== 'rejected');
+        return {
+          m,
+          gross: list.reduce((a, r) => a + Number(r.gross_robux || 0), 0),
+          hub: list.reduce((a, r) => a + Number(r.hub_fee_robux || 0), 0),
+          dev: list.reduce((a, r) => a + Number(r.dev_share_robux || 0), 0)
+        };
+      });
+      const maxVal = Math.max(1, ...series.map(x => x.gross));
+      const padL = 44, padR = 14, padT = 14, padB = 26;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      ctx.strokeStyle = '#2c3038';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      const draw = (key, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        series.forEach((pt, idx) => {
+          const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
+          const y = padT + plotH - (pt[key] / maxVal) * plotH;
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      };
+      draw('gross', '#eceef2');
+      draw('dev', '#22c55e');
+      draw('hub', '#d97736');
+
+      ctx.fillStyle = '#98a0ad';
+      ctx.font = '11px Inter, sans-serif';
+      series.forEach((pt, idx) => {
+        const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
+        ctx.fillText(pt.m.slice(5), x - 12, h - 8);
+      });
+    }
+
+    function renderTab() {
+      const isFounder = sessionUser.role === 'founder';
+      const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
+      const myPayouts = isFounder ? payoutsData : payoutsData.filter(p => p.developer_discord_id === sessionUser.id);
       const box = document.getElementById('tab-content');
 
-      if (tab === 'vendite' || tab === 'mie-vendite') {
+      if (activeTab === 'overview') {
         box.innerHTML = `
-          <div class="table-wrap"><table>
-            <thead><tr><th>Prodotto</th><th>Sviluppatore</th><th>Acquirente</th><th>Prezzo</th><th>Stato</th><th>Nota Founder</th>${isFounder ? '<th>Azioni</th>' : ''}</tr></thead>
-            <tbody>
-              ${mine.map(s => {
-                const locked = busySales.has(String(s.id));
-                return `
+          <div class="split-2">
+            ${isFounder ? `
+              <div class="panel">
+                <div class="panel-head"><h2>Andamento mensile (6 mesi)</h2><span class="small muted">Lordo · Dev · Hub</span></div>
+                <canvas id="trend-canvas" width="720" height="220"></canvas>
+              </div>
+            ` : `
+              <div class="panel">
+                <div class="panel-head"><h2>Riepilogo personale</h2><span class="small muted">Solo i tuoi dati</span></div>
+                <p class="muted">Qui visualizzi esclusivamente le tue vendite registrate, il credito in attesa o disponibile e lo storico dei payout ricevuti.</p>
+              </div>
+            `}
+            <div class="panel">
+              <div class="panel-head"><h2>Calcolatore quote</h2><span class="small muted">70% · 15% · 85%</span></div>
+              <label>Lordo Robux</label>
+              <input id="calc-gross" type="number" min="1" value="1000" oninput="renderCalculatorOutput()" />
+              <dl class="kv-list" id="calc-output"></dl>
+            </div>
+          </div>
+        `;
+        renderCalculatorOutput();
+        if (isFounder) drawTrendChart(mine);
+        return;
+      }
+
+      if (activeTab === 'sales') {
+        const months = Array.from(new Set(mine.map(s => (s.created_at || '').slice(0, 7)).filter(Boolean))).sort().reverse();
+        box.innerHTML = `
+          <div class="filters">
+            <input id="search-sales" type="search" placeholder="Cerca ID, acquirente, prodotto${isFounder ? ', dev' : ''}..." oninput="renderSalesRows()" />
+            <select id="filter-status" onchange="renderSalesRows()">
+              <option value="all">Tutti gli stati</option>
+              <option value="pending">In attesa</option>
+              <option value="confirmed">Accettata</option>
+              <option value="available">Disponibile</option>
+              <option value="rejected">Rifiutata</option>
+              <option value="disputed">In disputa</option>
+            </select>
+            <select id="filter-month" onchange="renderSalesRows()">
+              <option value="all">Tutti i mesi</option>
+              ${months.map(m => `<option value="${m}">${m}</option>`).join('')}
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  ${isFounder ? '<th>Sviluppatore</th>' : ''}
+                  <th>Acquirente</th>
+                  <th>Prodotto</th>
+                  <th class="num">Lordo</th>
+                  <th class="num">Quota Dev</th>
+                  <th>Stato</th>
+                  <th>Data</th>
+                  ${isFounder ? '<th>Azioni</th>' : ''}
+                </tr>
+              </thead>
+              <tbody id="sales-tbody"></tbody>
+            </table>
+          </div>
+        `;
+        renderSalesRows();
+        return;
+      }
+
+      if (activeTab === 'payouts') {
+        box.innerHTML = `
+          <div class="${isFounder ? 'split-form' : ''}">
+            ${isFounder ? `
+              <div class="panel">
+                <div class="panel-head"><h2>Registra payout mensile</h2></div>
+                <label>Dev Discord ID</label><input id="p-dev" placeholder="1229426956957782146" />
+                <label>Periodo</label><input id="p-period" placeholder="Dicembre 2026" />
+                <label>Importo (R$)</label><input id="p-amt" type="number" min="1" />
+                <label>Vendite incluse</label><input id="p-cnt" type="number" min="0" value="0" />
+                <label>Riferimento prova</label><input id="p-ref" placeholder="ID o link" />
+                <button class="btn-primary" onclick="sendPayout()">Invia Payout</button>
+              </div>
+            ` : ''}
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <td><strong>${s.product}</strong></td>
-                    <td>${devName(s.developer_discord_id, s.developer_name)}</td>
-                    <td>${s.buyer_username || '-'}</td>
-                    <td>${s.gross_robux} R$</td>
-                    <td><span class="status st-${s.status}">${s.status}</span></td>
-                    <td>${s.founder_note || '-'}</td>
-                    ${isFounder ? `
-                      <td style="display:flex;gap:6px;">
-                        <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="decideSale('${s.id}','confirmed',this)">Approva</button>
-                        <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="decideSale('${s.id}','rejected',this)">Rifiuta</button>
-                      </td>` : ''}
+                    <th>Periodo</th>
+                    ${isFounder ? '<th>Sviluppatore</th>' : ''}
+                    <th class="num">Importo</th>
+                    <th class="num">Vendite</th>
+                    <th>DM</th>
+                    <th>Ricevuta</th>
                   </tr>
-                `;
-              }).join('') || '<tr><td colspan="7" style="color:var(--muted);">Nessun record.</td></tr>'}
-            </tbody>
-          </table></div>`;
-      } else if (tab === 'catalogo' && isFounder) {
-        box.innerHTML = `
-          <div class="card">
-            <h3>Pubblica nuovo prodotto (no-code)</h3>
-            <div class="form-grid">
-              <div><label>Titolo</label><input id="c-title" placeholder="Alfa Romeo Tonale" /></div>
-              <div><label>Categoria</label><select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
-              <div><label>Prezzo</label><input id="c-price" placeholder="500 R$" /></div>
-              <div><label>URL Immagine</label><input id="c-img" placeholder="https://..." /></div>
+                </thead>
+                <tbody>
+                  ${myPayouts.map(p => `
+                    <tr>
+                      <td>${p.period_label}</td>
+                      ${isFounder ? `<td><code>${p.developer_discord_id}</code></td>` : ''}
+                      <td class="num">${p.amount_robux} R$</td>
+                      <td class="num">${p.sales_count}</td>
+                      <td class="small muted">${p.dm_status || '—'}</td>
+                      <td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="6" class="muted">Nessun payout registrato.</td></tr>'}
+                </tbody>
+              </table>
             </div>
-            <button class="btn-primary" onclick="saveCatalogItem()">Pubblica nello showroom</button>
-          </div>`;
-      } else if (tab === 'payout' && isFounder) {
+          </div>
+        `;
+        return;
+      }
+
+      if (activeTab === 'developers' && isFounder) {
+        const map = new Map();
+        for (const s of salesData) {
+          const id = s.developer_discord_id;
+          const e = map.get(id) || { id, total: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
+          e.total += 1;
+          e.gross += Number(s.gross_robux || 0);
+          if (['confirmed', 'available'].includes(s.status)) {
+            e.approved += 1;
+            e.earned += Number(s.dev_share_robux || 0);
+          }
+          map.set(id, e);
+        }
+        for (const p of payoutsData) {
+          const e = map.get(p.developer_discord_id) || { id: p.developer_discord_id, total: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
+          e.paid += Number(p.amount_robux || 0);
+          map.set(p.developer_discord_id, e);
+        }
+        const rows = Array.from(map.values()).sort((a, b) => b.gross - a.gross);
         box.innerHTML = `
-          <div class="card">
-            <h3>Invia Payout + Ricevuta DM Discord</h3>
-            <div class="form-grid">
-              <div><label>Dev Discord ID</label><input id="p-dev" placeholder="1229426956957782146" /></div>
-              <div><label>Periodo</label><input id="p-period" placeholder="Dicembre 2026" /></div>
-              <div><label>Importo (R$)</label><input id="p-amt" type="number" /></div>
-              <div><label>Vendite incluse</label><input id="p-cnt" type="number" value="1" /></div>
-            </div>
-            <button class="btn-primary" onclick="sendPayout()">Invia Payout</button>
-          </div>`;
-      } else if (tab === 'disciplinare-ferie') {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Sviluppatore</th><th class="num">Approvate</th><th class="num">Tasso</th><th class="num">Lordo</th><th class="num">Da pagare</th><th class="num">Pagato</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map(d => `
+                  <tr>
+                    <td>${devName(d.id)} <code>${d.id}</code></td>
+                    <td class="num">${d.approved}/${d.total}</td>
+                    <td class="num">${d.total ? Math.round((d.approved / d.total) * 100) : 0}%</td>
+                    <td class="num">${d.gross} R$</td>
+                    <td class="num">${Math.max(0, d.earned - d.paid)} R$</td>
+                    <td class="num">${d.paid} R$</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6" class="muted">Nessun dato.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeTab === 'catalog' && isFounder) {
         box.innerHTML = `
-          <div class="card">
-            <h3>Richiesta Ferie / LOA</h3>
-            <div class="form-grid">
-              <div><label>Dal</label><input id="loa-from" type="date" /></div>
-              <div><label>Al</label><input id="loa-to" type="date" /></div>
+          <div class="split-form">
+            <div class="panel">
+              <div class="panel-head"><h2>Nuovo prodotto</h2></div>
+              <label>Titolo</label><input id="c-title" placeholder="Alfa Romeo Tonale" />
+              <label>Categoria</label>
+              <select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+              <label>Prezzo</label><input id="c-price" placeholder="500 R$" />
+              <label>URL Immagine</label><input id="c-img" placeholder="https://..." />
+              <button class="btn-primary" onclick="saveCatalogItem()">Pubblica</button>
             </div>
-            <label>Motivo</label><input id="loa-reason" placeholder="Esami / pausa" />
-            <button class="btn-primary" onclick="sendLoa()">Invia richiesta</button>
-          </div>`;
-      } else {
-        box.innerHTML = `<div class="card"><p style="color:var(--muted);">Sezione ${tab} collegata agli endpoint NEXUS (sanzioni, ferie, audit log).</p></div>`;
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Titolo</th><th>Categoria</th><th>Prezzo</th><th>Stato</th><th>Azione</th></tr></thead>
+                <tbody>
+                  ${catalogItems.map(item => `
+                    <tr>
+                      <td>${item.title}</td>
+                      <td>${item.category}</td>
+                      <td>${item.price || '—'}</td>
+                      <td>${item.status || 'active'}</td>
+                      <td>
+                        <button class="btn-sm btn-ghost" onclick="toggleCatalogItem('${item.id}', '${(item.status || 'active') === 'paused' ? 'active' : 'paused'}')">
+                          ${(item.status || 'active') === 'paused' ? 'Riattiva' : 'Pausa'}
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="5" class="muted">Catalogo vuoto.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeTab === 'audit' && isFounder) {
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Attore</th><th>Azione</th><th>Dettagli</th></tr></thead>
+              <tbody>
+                ${auditData.map(l => `
+                  <tr>
+                    <td class="small muted">${new Date(l.created_at).toLocaleString('it-IT')}</td>
+                    <td><code>${l.actor_discord_id}</code></td>
+                    <td>${l.action}</td>
+                    <td class="small muted">${l.details || ''}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="4" class="muted">Nessun log.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
       }
     }
 
-    async function decideSale(id, status, btn) {
-      const key = String(id);
-      if (busySales.has(key)) return;
+    function getFilteredSales() {
+      const isFounder = sessionUser.role === 'founder';
+      const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
+      const q = (document.getElementById('search-sales')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('filter-status')?.value || 'all';
+      const mo = document.getElementById('filter-month')?.value || 'all';
 
-      let founderNote = '';
-      if (status === 'rejected') {
-        const input = prompt('Motivazione obbligatoria per il rifiuto:');
-        if (input === null) return;
-        founderNote = input.trim();
-        if (!founderNote) return toast('La nota è obbligatoria per rifiutare.', true);
+      return mine.filter(s => {
+        if (st !== 'all' && s.status !== st) return false;
+        if (mo !== 'all' && !(s.created_at || '').startsWith(mo)) return false;
+        if (!q) return true;
+        return `${s.id} ${s.developer_discord_id} ${s.buyer_username || ''} ${s.product || ''}`.toLowerCase().includes(q);
+      });
+    }
+
+    function renderSalesRows() {
+      const isFounder = sessionUser.role === 'founder';
+      const rows = getFilteredSales();
+      const tbody = document.getElementById('sales-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = rows.map((s, idx) => {
+        const locked = busySales.has(String(s.id));
+        return `
+          <tr>
+            <td title="${s.id}">#${rows.length - idx}</td>
+            ${isFounder ? `<td>${devName(s.developer_discord_id, s.developer_name)}</td>` : ''}
+            <td>${s.buyer_username || '—'}</td>
+            <td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td>
+            <td class="num">${s.gross_robux} R$</td>
+            <td class="num">${s.dev_share_robux} R$</td>
+            <td><span class="status st-${s.status}">${s.status}</span></td>
+            <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
+            ${isFounder ? `
+              <td style="display:flex;gap:6px;">
+                <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button>
+                <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button>
+              </td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="${isFounder ? 9 : 7}" class="muted">Nessuna vendita trovata.</td></tr>`;
+    }
+
+    function openStatusModal(id, status) {
+      if (sessionUser?.role !== 'founder') return;
+      const sale = salesData.find(s => String(s.id) === String(id));
+      if (!sale) return;
+      pendingStatusChange = { sale, status };
+      document.getElementById('modal-title').textContent = status === 'confirmed' ? 'Conferma vendita' : 'Rifiuta vendita';
+      document.getElementById('modal-summary').textContent = `${sale.product} · ${sale.gross_robux} R$ · Acquirente: ${sale.buyer_username || '—'}`;
+      document.getElementById('founder-note-input').value = sale.founder_note || '';
+      document.getElementById('private-note-input').value = sale.private_note || '';
+      document.getElementById('status-modal').showModal();
+    }
+
+    function closeStatusModal() {
+      pendingStatusChange = null;
+      document.getElementById('status-modal').close();
+    }
+
+    document.getElementById('status-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!pendingStatusChange || sessionUser?.role !== 'founder') return;
+      const { sale, status } = pendingStatusChange;
+      const founderNote = document.getElementById('founder-note-input').value.trim();
+      const privateNote = document.getElementById('private-note-input').value.trim();
+
+      if (status === 'rejected' && !founderNote) {
+        return toast('Inserisci una nota visibile al dev per rifiutare.', true);
       }
 
       const token = getAuthToken();
-      if (!token) {
-        toast('Sessione scaduta: effettua di nuovo il login con Discord.', true);
-        return setView('login');
-      }
-
+      const key = String(sale.id);
       busySales.add(key);
-      if (btn) btn.disabled = true;
 
       try {
         const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}/status`, {
           method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
-          },
-          body: JSON.stringify({ status, founderNote })
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ status, founderNote, privateNote })
         });
-
-        const raw = await res.text();
-        let data = {};
-        try { data = JSON.parse(raw); } catch {}
-
-        if (res.ok) {
-          const updated = data.sale || {};
-          salesData = salesData.map(item =>
-            String(item.id) === key
-              ? {
-                  ...item,
-                  status: updated.status || status,
-                  founder_note: updated.founder_note ?? (founderNote || item.founder_note)
-                }
-              : item
-          );
-          toast(`Vendita aggiornata: ${status}`);
-          await refreshReserved();
-        } else {
-          console.error('decideSale errore:', res.status, data || raw);
-          toast(data?.error || `Errore aggiornamento vendita (${res.status}).`, true);
-        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        closeStatusModal();
+        toast(`Vendita aggiornata: ${status}`);
+        await refreshReserved();
       } catch (err) {
-        console.error('decideSale eccezione:', err);
-        toast("Errore di rete durante l'aggiornamento.", true);
+        toast(err.message, true);
       } finally {
         busySales.delete(key);
-        if (btn) btn.disabled = false;
       }
-    }
+    });
 
     async function saveCatalogItem() {
+      if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
-      const body = {
-        title: document.getElementById('c-title').value.trim(),
-        category: document.getElementById('c-cat').value,
-        price: document.getElementById('c-price').value.trim(),
-        image: document.getElementById('c-img').value.trim()
-      };
       const res = await fetch(`${API_BASE}/api/catalog`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(body)
+        body: JSON.stringify({
+          title: document.getElementById('c-title').value.trim(),
+          category: document.getElementById('c-cat').value,
+          price: document.getElementById('c-price').value.trim(),
+          image: document.getElementById('c-img').value.trim()
+        })
       });
-      if (res.ok) { toast('Prodotto pubblicato!'); loadCatalog(); }
-      else toast('Errore pubblicazione catalogo.', true);
+      if (res.ok) {
+        toast('Prodotto pubblicato.');
+        await loadCatalog();
+        await refreshReserved();
+      } else toast('Errore pubblicazione catalogo.', true);
+    }
+
+    async function toggleCatalogItem(id, status) {
+      if (sessionUser?.role !== 'founder') return;
+      const token = getAuthToken();
+      const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) {
+        toast('Stato catalogo aggiornato.');
+        await loadCatalog();
+        await refreshReserved();
+      } else toast('Errore aggiornamento catalogo.', true);
     }
 
     async function sendPayout() {
+      if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
-      const body = {
-        developerDiscordId: document.getElementById('p-dev').value.trim(),
-        periodLabel: document.getElementById('p-period').value.trim(),
-        amountRobux: Number(document.getElementById('p-amt').value),
-        salesCount: Number(document.getElementById('p-cnt').value) || 0
-      };
       const res = await fetch(`${API_BASE}/api/payouts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(body)
-      });
-      if (res.ok) toast('Payout inviato e DM Discord inoltrato!');
-      else toast('Errore invio payout.', true);
-    }
-
-    async function sendLoa() {
-      const token = getAuthToken();
-      const res = await fetch(`${API_BASE}/api/loa`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
-          from: document.getElementById('loa-from').value,
-          to: document.getElementById('loa-to').value,
-          reason: document.getElementById('loa-reason').value
+          developerDiscordId: document.getElementById('p-dev').value.trim(),
+          periodLabel: document.getElementById('p-period').value.trim(),
+          amountRobux: Number(document.getElementById('p-amt').value),
+          salesCount: Number(document.getElementById('p-cnt').value) || 0,
+          receiptRef: document.getElementById('p-ref').value.trim()
         })
       });
-      toast(res.ok ? 'Richiesta ferie inviata!' : 'Endpoint LOA da attivare su backend.', !res.ok);
+      if (res.ok) {
+        toast('Payout registrato e DM inviato.');
+        await refreshReserved();
+      } else toast('Errore invio payout.', true);
+    }
+
+    function downloadReceipt(id) {
+      const p = payoutsData.find(x => String(x.id) === String(id));
+      if (!p) return;
+      const txt = [
+        "FIRE'S STUDIO — RICEVUTA PAYOUT NEXUS",
+        `Periodo: ${p.period_label}`,
+        `Sviluppatore ID: ${p.developer_discord_id}`,
+        `Importo: ${p.amount_robux} Robux`,
+        `Vendite incluse: ${p.sales_count}`,
+        `Riferimento: ${p.receipt_ref || 'N/D'}`,
+        `Data: ${new Date(p.created_at).toLocaleString('it-IT')}`
+      ].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+      a.download = `payout-${p.period_label.toLowerCase().replace(/\s+/g, '-')}.txt`;
+      a.click();
+    }
+
+    function exportSalesCsv() {
+      const rows = getFilteredSales();
+      const cols = ['id', 'developer_discord_id', 'buyer_username', 'product', 'gross_robux', 'dev_share_robux', 'status', 'created_at'];
+      const lines = [cols.join(',')].concat(
+        rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))
+      );
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'vendite-nexus.csv';
+      a.click();
     }
 
     loadTrack(0);
