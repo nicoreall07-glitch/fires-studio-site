@@ -490,7 +490,7 @@
 
       if (sessionUser.role === 'founder') {
         const [catRes, auditRes] = await Promise.all([
-          fetch(`${API_BASE}/api/catalog`, { headers }).catch(() => null),
+          fetch(`${API_BASE}/api/catalog/all`, { headers }).catch(() => null),
           fetch(`${API_BASE}/api/audit-logs`, { headers }).catch(() => null)
         ]);
         if (catRes && catRes.ok) catalogItems = (await catRes.json()).items || [];
@@ -874,9 +874,10 @@
             <td><span class="status st-${s.status}">${s.status}</span></td>
             <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
             ${isFounder ? `
-              <td style="display:flex;gap:6px;">
+              <td style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button>
                 <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button>
+                <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button>
               </td>
             ` : ''}
           </tr>
@@ -933,6 +934,39 @@
         busySales.delete(key);
       }
     });
+
+    async function deleteSale(id) {
+      if (sessionUser?.role !== 'founder') return;
+      const key = String(id);
+      if (busySales.has(key)) return;
+
+      const sale = salesData.find(s => String(s.id) === key);
+      const label = sale ? `${sale.product} (${sale.gross_robux} R$)` : `#${key}`;
+      if (!confirm(`Eliminare definitivamente la vendita ${label}? L'azione resterà nell'audit log.`)) return;
+
+      const token = getAuthToken();
+      busySales.add(key);
+      renderSalesRows();
+
+      try {
+        const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        salesData = salesData.filter(s => String(s.id) !== key);
+        toast('Vendita eliminata.');
+        renderKpisAndAlert();
+        renderSalesRows();
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        busySales.delete(key);
+        renderSalesRows();
+      }
+    }
 
     async function saveCatalogItem() {
       if (sessionUser?.role !== 'founder') return;
