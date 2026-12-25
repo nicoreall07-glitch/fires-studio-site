@@ -9,9 +9,9 @@
       --bg: #000000;
       --surface: #1c1c1e;
       --surface-2: #2c2c2e;
-      --surface-glass: rgba(28, 28, 30, 0.78);
+      --surface-glass: rgba(28, 28, 30, 0.8);
       --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-strong: rgba(255, 255, 255, 0.2);
       --text: #f5f5f7;
       --muted: #8e8e93;
       --accent: #f5f5f7;
@@ -22,7 +22,7 @@
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -33,413 +33,146 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.45;
-      font-size: 14px;
-    }
-
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; font-size: 14px; }
     .hidden { display: none !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
 
-    /* Navbar stile Apple */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: var(--surface-glass);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
+    .brand-mark { width: 9px; height: 9px; border-radius: 99px; background: var(--text); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      font-size: 16px;
-    }
-
-    .brand-mark {
-      width: 9px;
-      height: 9px;
-      border-radius: 99px;
-      background: var(--text);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    /* Bottoni */
     button, .btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid transparent;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+      background: var(--surface-2); color: var(--text); border: 1px solid transparent;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.16s ease, transform 0.12s ease;
     }
-
     button:hover, .btn:hover { background: #3a3a3c; }
     button:active, .btn:active { transform: scale(0.97); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 600;
-    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
     .btn-primary:hover { background: #e5e5ea; }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
-
+    .btn-ghost { background: transparent; border-color: var(--border); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
     .btn-sm { padding: 5px 12px; font-size: 12px; }
-    .btn-ok { background: rgba(48, 209, 88, 0.14); color: var(--ok); }
-    .btn-ok:hover { background: rgba(48, 209, 88, 0.24); }
-    .btn-err { background: rgba(255, 69, 58, 0.14); color: var(--err); }
-    .btn-err:hover { background: rgba(255, 69, 58, 0.24); }
-    .btn-del {
-      background: rgba(255, 69, 58, 0.18);
-      color: #ff6961;
-      border: 1px solid rgba(255, 69, 58, 0.35);
-    }
-    .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
+    .btn-ok { background: rgba(48,209,88,0.14); color: var(--ok); }
+    .btn-err { background: rgba(255,69,58,0.14); color: var(--err); }
+    .btn-del { background: rgba(255,69,58,0.18); color: #ff6961; border-color: rgba(255,69,58,0.35); }
+    .btn-del:hover { background: var(--err); color: #fff; }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 40px 24px 110px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 24px 110px; }
 
-    /* Hero minimale */
-    .hero {
-      text-align: center;
-      padding: 56px 24px 44px;
-      margin-bottom: 24px;
-    }
-    .hero small {
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-weight: 600;
-      font-size: 11px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin: 12px auto 14px;
-      max-width: 720px;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .hero { text-align: center; padding: 48px 20px 36px; margin-bottom: 20px; }
+    .hero small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 720px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto; }
 
-    /* Segmented pills */
-    .pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 28px;
-    }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
     .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
     }
-    .pill:hover { color: var(--text); border-color: var(--border-strong); }
-    .pill.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-      font-weight: 600;
-    }
+    .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 
-    /* Catalogo */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 16px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
-    .card-thumb {
-      width: 100%;
-      height: 160px;
-      border-radius: var(--radius-md);
-      object-fit: cover;
-      background: var(--surface-2);
-    }
-    .meta-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .tag {
-      background: var(--surface-2);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
+    .card-clickable { cursor: pointer; transition: border-color 0.16s ease, transform 0.16s ease; }
+    .card-clickable:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .card-thumb { width: 100%; height: 156px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-2); }
+    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+    .tag { background: var(--surface-2); padding: 3px 9px; border-radius: 999px; }
 
-    /* Area riservata */
     .res-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+      padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
     }
-    .res-head h1 {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-    .status-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
+    .res-head h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; }
+    .status-line { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 6px; }
     .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--muted); }
     .dot.ok { background: var(--ok); }
     .dot.bad { background: var(--err); }
 
     .tabs {
-      display: inline-flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 999px;
-      margin-bottom: 24px;
+      display: inline-flex; gap: 4px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px; border-radius: 999px; margin-bottom: 22px;
     }
-    .tabs .pill {
-      background: transparent;
-      border: none;
-      padding: 7px 15px;
-    }
-    .tabs .pill.active {
-      background: var(--text);
-      color: var(--bg);
-    }
+    .tabs .pill { background: transparent; border: none; padding: 7px 15px; }
+    .tabs .pill.active { background: var(--text); color: var(--bg); }
 
     .alert {
-      border: 1px solid rgba(255, 214, 10, 0.35);
-      background: rgba(255, 214, 10, 0.1);
-      color: var(--warn);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      margin-bottom: 20px;
-      font-size: 13px;
+      border: 1px solid rgba(255,214,10,0.35); background: rgba(255,214,10,0.1); color: var(--warn);
+      padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 18px; font-size: 13px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
     .kpi .lbl { font-size: 12px; color: var(--muted); }
-    .kpi .val {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      font-variant-numeric: tabular-nums;
-      margin-top: 6px;
-    }
+    .kpi .val { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; margin-top: 6px; }
 
     .split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
     .split-form { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 14px;
-    }
-    .panel-head h2, .panel-head h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .panel-head h2, .panel-head h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
 
     .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      margin-bottom: 12px;
-      outline: none;
-      transition: border-color 0.15s ease;
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 12px; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--border-strong); }
     .filters input, .filters select { margin-bottom: 0; width: auto; }
-    .filters input[type="search"] { flex: 1; min-width: 240px; }
+    .filters input[type="search"] { flex: 1; min-width: 220px; }
 
-    .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; margin-top: 6px; }
+    .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; }
     .kv-list dt { color: var(--muted); font-size: 13px; }
     .kv-list dd { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; }
 
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-    }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    th, td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      font-size: 13px;
-      vertical-align: middle;
-    }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: middle; }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
-    th {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    th { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .status {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .st-pending { background: rgba(255, 214, 10, 0.14); color: var(--warn); }
-    .st-confirmed, .st-available { background: rgba(48, 209, 88, 0.14); color: var(--ok); }
-    .st-disputed, .st-rejected { background: rgba(255, 69, 58, 0.14); color: var(--err); }
+    .status { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .st-pending { background: rgba(255,214,10,0.14); color: var(--warn); }
+    .st-confirmed, .st-available, .st-active { background: rgba(48,209,88,0.14); color: var(--ok); }
+    .st-disputed, .st-rejected, .st-inactive { background: rgba(255,69,58,0.14); color: var(--err); }
 
-    /* Modal */
     dialog {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      max-width: 440px;
-      width: 92%;
-      margin: auto;
-      box-shadow: var(--shadow);
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 24px; max-width: 440px; width: 92%; margin: auto; box-shadow: var(--shadow);
     }
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-    }
+    dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
-    /* Mini player vetro satinato */
     .audio-bar {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 40;
-      background: var(--surface-glass);
-      backdrop-filter: saturate(180%) blur(20px);
+      position: fixed; bottom: 18px; right: 18px; z-index: 40;
+      background: var(--surface-glass); backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px;
+      display: flex; align-items: center; gap: 8px; font-size: 12px; box-shadow: var(--shadow);
     }
-
     .toast {
-      position: fixed;
-      top: 72px;
-      right: 22px;
-      z-index: 50;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--ok);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      max-width: 380px;
-      box-shadow: var(--shadow);
+      position: fixed; top: 72px; right: 22px; z-index: 50;
+      background: var(--surface); border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
+      padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; max-width: 380px; box-shadow: var(--shadow);
     }
-
     canvas { width: 100%; height: 220px; display: block; }
 
     @media (max-width: 900px) {
@@ -458,29 +191,25 @@
     </div>
   </nav>
 
-  <!-- SHOWROOM PUBBLICO -->
   <main id="view-public" class="container">
     <section class="hero">
       <small>Fire's Studio • Catalogo</small>
       <h1>Asset e sistemi per server Roblox.</h1>
       <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Scegli la categoria e apri un ticket su Discord.</p>
     </section>
-
     <div id="category-pills" class="pills"></div>
     <div id="catalog-grid" class="grid"></div>
   </main>
 
-  <!-- LOGIN / BLOCCO RUOLI -->
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
       <h2 id="login-title" style="font-size:22px; letter-spacing:-0.02em;">Area riservata</h2>
-      <p id="login-copy" class="muted">Collega il tuo account Discord. L'accesso è consentito solo al Team di sviluppo e al Founder.</p>
+      <p id="login-copy" class="muted">Collega il tuo account Discord. Nessuna registrazione manuale richiesta: il ruolo viene verificato in automatico.</p>
       <button class="btn-primary" style="width:100%; padding:11px 16px; margin-top:6px;" onclick="startDiscordAuth()">Continua con Discord</button>
       <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="setView('public')">Torna allo showroom</button>
     </div>
   </main>
 
-  <!-- DASHBOARD RISERVATA -->
   <main id="view-reserved" class="container hidden">
     <div class="res-head">
       <div>
@@ -504,7 +233,6 @@
     <div id="tab-content"></div>
   </main>
 
-  <!-- MODALE CONFERMA STATO VENDITA (SOLO FOUNDER) -->
   <dialog id="status-modal">
     <form id="status-form" method="dialog">
       <h2 id="modal-title" style="font-size:17px; margin-bottom:6px;">Aggiorna vendita</h2>
@@ -520,7 +248,6 @@
     </form>
   </dialog>
 
-  <!-- MINI PLAYER -->
   <div class="audio-bar">
     <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
     <span id="audio-track" class="muted" style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
@@ -528,28 +255,25 @@
     <button class="btn-sm" id="audio-mute" onclick="toggleMute()">Mute</button>
   </div>
   <audio id="bg-audio" preload="none"></audio>
-
   <div id="toast" class="toast hidden"></div>
 
   <script>
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
-
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
     ];
-
     const PLAYLIST = [
       { title: 'Showroom Pulse', url: '' },
       { title: 'Night Drive', url: '' }
     ];
-
     const KNOWN_USERS = {
       '1229426956957782146': 'NicoReall007'
     };
 
     let activeCategory = 'tutti';
     let activeTab = 'overview';
+    let selectedDevId = null;
     let sessionToken = localStorage.getItem('nexus_token') || '';
     let sessionUser = null;
     let catalogItems = [];
@@ -561,7 +285,6 @@
     let toastTimer = null;
     const busySales = new Set();
     const busyPayouts = new Set();
-
     const audioEl = document.getElementById('bg-audio');
 
     function getAuthToken() {
@@ -640,9 +363,7 @@
 
     function renderCatalog() {
       const visible = catalogItems.filter(x => (x.status || 'active') !== 'paused');
-      const list = activeCategory === 'tutti'
-        ? visible
-        : visible.filter(x => (x.category || '').toLowerCase() === activeCategory);
+      const list = activeCategory === 'tutti' ? visible : visible.filter(x => (x.category || '').toLowerCase() === activeCategory);
       const grid = document.getElementById('catalog-grid');
       if (!list.length) {
         grid.innerHTML = '<div class="card"><p class="muted">Nessun asset disponibile in questa categoria.</p></div>';
@@ -655,7 +376,7 @@
             <span class="tag">${item.category}</span>
             ${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
           </div>
-          <h3 style="font-size:16px; letter-spacing:-0.015em;">${item.title}</h3>
+          <h3 style="font-size:16px;">${item.title}</h3>
           <div style="color:var(--muted); font-weight:600;">${item.price || 'Ticket'}</div>
         </article>
       `).join('');
@@ -677,16 +398,12 @@
       const token = getAuthToken();
       if (!token) return false;
       try {
-        const res = await fetch(`${API_BASE}/auth/me`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res = await fetch(`${API_BASE}/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
         if (!res.ok) throw new Error();
-        const data = await res.json();
-        sessionUser = data.user;
+        sessionUser = (await res.json()).user;
         return true;
       } catch {
-        sessionToken = '';
-        sessionUser = null;
+        sessionToken = ''; sessionUser = null;
         localStorage.removeItem('nexus_token');
         return false;
       }
@@ -694,9 +411,7 @@
 
     async function openReserved() {
       const ok = await checkSession();
-      if (!ok || !sessionUser) {
-        return showBlockedLogin('Accesso riservato', 'Accedi con Discord per verificare il tuo ruolo.');
-      }
+      if (!ok || !sessionUser) return showBlockedLogin('Accesso riservato', 'Accedi con Discord per verificare il tuo ruolo.');
       if (!['founder', 'developer'].includes(sessionUser.role)) {
         return showBlockedLogin('Accesso negato', 'Il tuo account non ha i permessi di Sviluppatore o Founder.');
       }
@@ -708,8 +423,7 @@
     }
 
     function logout() {
-      sessionToken = '';
-      sessionUser = null;
+      sessionToken = ''; sessionUser = null;
       localStorage.removeItem('nexus_token');
       setView('public');
     }
@@ -719,15 +433,15 @@
       const tabs = isFounder
         ? [
             { id: 'overview', label: 'Panoramica' },
-            { id: 'sales', label: 'Vendite' },
-            { id: 'payouts', label: 'Payout' },
+            { id: 'pending', label: 'In attesa' },
             { id: 'developers', label: 'Sviluppatori' },
+            { id: 'payouts', label: 'Payout' },
             { id: 'catalog', label: 'Catalogo' },
             { id: 'audit', label: 'Audit log' }
           ]
         : [
-            { id: 'overview', label: 'Il mio credito' },
-            { id: 'sales', label: 'Le mie vendite' },
+            { id: 'overview', label: 'Panoramica' },
+            { id: 'pending', label: 'Le mie vendite' },
             { id: 'payouts', label: 'I miei payout' }
           ];
       activeTab = tabs[0].id;
@@ -738,6 +452,7 @@
 
     function switchTab(tab, btn) {
       activeTab = tab;
+      if (tab !== 'developers') selectedDevId = null;
       document.querySelectorAll('#staff-tabs .pill').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderTab();
@@ -764,15 +479,8 @@
         fetch(`${API_BASE}/api/sales`, { headers }).catch(() => null),
         fetch(`${API_BASE}/api/payouts`, { headers }).catch(() => null)
       ]);
-
-      if (salesRes && salesRes.ok) {
-        const d = await salesRes.json();
-        salesData = d.sales || [];
-      }
-      if (payoutsRes && payoutsRes.ok) {
-        const d = await payoutsRes.json();
-        payoutsData = d.payouts || [];
-      }
+      if (salesRes && salesRes.ok) salesData = (await salesRes.json()).sales || [];
+      if (payoutsRes && payoutsRes.ok) payoutsData = (await payoutsRes.json()).payouts || [];
 
       if (sessionUser.role === 'founder') {
         const [catRes, auditRes] = await Promise.all([
@@ -811,22 +519,15 @@
 
       const validSales = mine.filter(s => s.status !== 'rejected');
       const grossSum = validSales.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
-      const kpis = isFounder
-        ? [
-            { lbl: 'Vendite valide', val: validSales.length },
-            { lbl: 'Lordo registrato', val: `${grossSum} R$` },
-            { lbl: 'In attesa (dev)', val: `${wallet.pending} R$` },
-            { lbl: 'Disponibile da pagare', val: `${wallet.available} R$` },
-            { lbl: 'Già pagato', val: `${wallet.paid} R$` }
-          ]
-        : [
-            { lbl: 'Le tue vendite', val: validSales.length },
-            { lbl: 'Totale venduto (lordo)', val: `${grossSum} R$` },
-            { lbl: 'Credito in attesa', val: `${wallet.pending} R$` },
-            { lbl: 'Credito disponibile', val: `${wallet.available} R$` },
-            { lbl: 'Già incassato', val: `${wallet.paid} R$` }
-          ];
+      const pendingCount = mine.filter(s => s.status === 'pending').length;
 
+      const kpis = [
+        { lbl: 'In attesa', val: pendingCount },
+        { lbl: 'Lordo valido', val: `${grossSum} R$` },
+        { lbl: 'Credito in attesa', val: `${wallet.pending} R$` },
+        { lbl: 'Disponibile da pagare', val: `${wallet.available} R$` },
+        { lbl: 'Già pagato', val: `${wallet.paid} R$` }
+      ];
       document.getElementById('kpi-row').innerHTML = kpis.map(k =>
         `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div></div>`
       ).join('');
@@ -885,9 +586,7 @@
       ctx.stroke();
 
       const draw = (key, color) => {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
         series.forEach((pt, idx) => {
           const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
           const y = padT + plotH - (pt[key] / maxVal) * plotH;
@@ -900,11 +599,49 @@
       draw('hub', '#8e8e93');
 
       ctx.fillStyle = '#8e8e93';
-      ctx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = '11px -apple-system, sans-serif';
       series.forEach((pt, idx) => {
         const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
         ctx.fillText(pt.m.slice(5), x - 10, h - 8);
       });
+    }
+
+    function buildDeveloperProfiles() {
+      const map = new Map();
+      const now = Date.now();
+      for (const s of salesData) {
+        const id = String(s.developer_discord_id);
+        const e = map.get(id) || {
+          id, name: devName(id, s.developer_name),
+          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
+        };
+        const ts = new Date(s.created_at || 0).getTime() || 0;
+        if (ts > e.lastAt) e.lastAt = ts;
+        if (s.status !== 'rejected') {
+          e.total += 1;
+          e.gross += Number(s.gross_robux || 0);
+        }
+        if (s.status === 'pending') e.pending += 1;
+        if (['confirmed', 'available'].includes(s.status)) {
+          e.approved += 1;
+          e.earned += Number(s.dev_share_robux || 0);
+        }
+        map.set(id, e);
+      }
+      for (const p of payoutsData) {
+        const id = String(p.developer_discord_id);
+        const e = map.get(id) || {
+          id, name: devName(id),
+          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
+        };
+        e.paid += Number(p.amount_robux || 0);
+        map.set(id, e);
+      }
+      return Array.from(map.values()).map(d => ({
+        ...d,
+        available: Math.max(0, d.earned - d.paid),
+        active: d.lastAt > 0 && (now - d.lastAt) <= 30 * 24 * 3600 * 1000
+      })).sort((a, b) => b.gross - a.gross);
     }
 
     function renderTab() {
@@ -913,20 +650,14 @@
       const myPayouts = isFounder ? payoutsData : payoutsData.filter(p => p.developer_discord_id === sessionUser.id);
       const box = document.getElementById('tab-content');
 
+      // 1. PANORAMICA GENERALE
       if (activeTab === 'overview') {
         box.innerHTML = `
           <div class="split-2">
-            ${isFounder ? `
-              <div class="panel">
-                <div class="panel-head"><h2>Andamento mensile (6 mesi)</h2><span class="small muted">Lordo · Dev · Hub</span></div>
-                <canvas id="trend-canvas" width="720" height="220"></canvas>
-              </div>
-            ` : `
-              <div class="panel">
-                <div class="panel-head"><h2>Riepilogo personale</h2><span class="small muted">Solo i tuoi dati</span></div>
-                <p class="muted">Qui visualizzi esclusivamente le tue vendite registrate, il credito in attesa o disponibile e lo storico dei payout ricevuti.</p>
-              </div>
-            `}
+            <div class="panel">
+              <div class="panel-head"><h2>Andamento del server (6 mesi)</h2><span class="small muted">Lordo · Dev · Hub</span></div>
+              <canvas id="trend-canvas" width="720" height="220"></canvas>
+            </div>
             <div class="panel">
               <div class="panel-head"><h2>Calcolatore quote</h2><span class="small muted">70% · 15% · 85%</span></div>
               <label>Lordo Robux</label>
@@ -936,18 +667,19 @@
           </div>
         `;
         renderCalculatorOutput();
-        if (isFounder) drawTrendChart(mine);
+        drawTrendChart(mine);
         return;
       }
 
-      if (activeTab === 'sales') {
+      // 2. VENDITE IN ATTESA (default)
+      if (activeTab === 'pending') {
         const months = Array.from(new Set(mine.map(s => (s.created_at || '').slice(0, 7)).filter(Boolean))).sort().reverse();
         box.innerHTML = `
           <div class="filters">
             <input id="search-sales" type="search" placeholder="Cerca ID, acquirente, prodotto${isFounder ? ', dev' : ''}..." oninput="renderSalesRows()" />
             <select id="filter-status" onchange="renderSalesRows()">
+              <option value="pending" selected>In attesa</option>
               <option value="all">Tutti gli stati</option>
-              <option value="pending">In attesa</option>
               <option value="confirmed">Accettata</option>
               <option value="available">Disponibile</option>
               <option value="rejected">Rifiutata</option>
@@ -981,6 +713,103 @@
         return;
       }
 
+      // 3. PROFILI SVILUPPATORI
+      if (activeTab === 'developers' && isFounder) {
+        const profiles = buildDeveloperProfiles();
+        if (selectedDevId) {
+          const dev = profiles.find(p => p.id === selectedDevId);
+          if (dev) {
+            const devSales = salesData.filter(s => String(s.developer_discord_id) === dev.id);
+            const devPayouts = payoutsData.filter(p => String(p.developer_discord_id) === dev.id);
+            box.innerHTML = `
+              <div class="panel" style="margin-bottom:16px;">
+                <div class="panel-head">
+                  <div>
+                    <h2>${dev.name} <span class="status ${dev.active ? 'st-active' : 'st-inactive'}" style="margin-left:8px;">${dev.active ? 'Attivo' : 'Inattivo'}</span></h2>
+                    <p class="small muted">Discord ID: <code>${dev.id}</code></p>
+                  </div>
+                  <button class="btn-ghost" onclick="selectedDevId=null;renderTab();">← Tutti i profili</button>
+                </div>
+                <div class="kpi-grid" style="margin-bottom:0;">
+                  <div class="kpi"><div class="lbl">Vendite valide</div><div class="val">${dev.total}</div></div>
+                  <div class="kpi"><div class="lbl">In attesa</div><div class="val">${dev.pending}</div></div>
+                  <div class="kpi"><div class="lbl">Lordo</div><div class="val">${dev.gross} R$</div></div>
+                  <div class="kpi"><div class="lbl">Disponibile</div><div class="val">${dev.available} R$</div></div>
+                  <div class="kpi"><div class="lbl">Pagato</div><div class="val">${dev.paid} R$</div></div>
+                </div>
+              </div>
+
+              <div class="split-form">
+                <div class="panel">
+                  <div class="panel-head"><h2>Invia pagamento</h2></div>
+                  <label>Periodo</label><input id="dp-period" placeholder="Dicembre 2026" />
+                  <label>Importo (R$)</label><input id="dp-amt" type="number" min="1" value="${dev.available || ''}" />
+                  <label>Vendite incluse</label><input id="dp-cnt" type="number" min="0" value="${dev.approved}" />
+                  <label>Riferimento prova</label><input id="dp-ref" placeholder="ID o link" />
+                  <button class="btn-primary" style="width:100%;" onclick="sendPayoutForDev('${dev.id}')">Invia pagamento</button>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th></tr></thead>
+                    <tbody>
+                      ${devSales.map(s => `
+                        <tr>
+                          <td><strong>${s.product}</strong></td>
+                          <td>${s.buyer_username || '—'}</td>
+                          <td class="num">${s.gross_robux} R$</td>
+                          <td class="num">${s.dev_share_robux} R$</td>
+                          <td><span class="status st-${s.status}">${s.status}</span></td>
+                          <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
+                        </tr>
+                      `).join('') || '<tr><td colspan="6" class="muted">Nessuna vendita.</td></tr>'}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="table-wrap" style="margin-top:16px;">
+                <table>
+                  <thead><tr><th>Periodo</th><th class="num">Importo</th><th>Riferimento</th><th>Azioni</th></tr></thead>
+                  <tbody>
+                    ${devPayouts.map(p => `
+                      <tr>
+                        <td>${p.period_label}</td>
+                        <td class="num">${p.amount_robux} R$</td>
+                        <td class="small muted">${p.receipt_ref || '—'}</td>
+                        <td><button class="btn-sm btn-del" ${busyPayouts.has(String(p.id)) ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td>
+                      </tr>
+                    `).join('') || '<tr><td colspan="4" class="muted">Nessun payout.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        box.innerHTML = `
+          <div class="grid">
+            ${profiles.map(d => `
+              <article class="card card-clickable" onclick="selectedDevId='${d.id}';renderTab();">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:16px;">${d.name}</strong>
+                  <span class="status ${d.active ? 'st-active' : 'st-inactive'}">${d.active ? 'Attivo' : 'Inattivo'}</span>
+                </div>
+                <div class="small muted"><code>${d.id}</code></div>
+                <dl class="kv-list">
+                  <dt>In attesa</dt><dd>${d.pending}</dd>
+                  <dt>Lordo</dt><dd>${d.gross} R$</dd>
+                  <dt>Disponibile</dt><dd>${d.available} R$</dd>
+                </dl>
+              </article>
+            `).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore registrato.</p></div>'}
+          </div>
+        `;
+        return;
+      }
+
+      // 4. PAYOUT (con Elimina)
       if (activeTab === 'payouts') {
         box.innerHTML = `
           <div class="${isFounder ? 'split-form' : ''}">
@@ -1031,50 +860,7 @@
         return;
       }
 
-      if (activeTab === 'developers' && isFounder) {
-        const map = new Map();
-        for (const s of salesData) {
-          if (s.status === 'rejected') continue;
-          const id = s.developer_discord_id;
-          const e = map.get(id) || { id, total: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
-          e.total += 1;
-          e.gross += Number(s.gross_robux || 0);
-          if (['confirmed', 'available'].includes(s.status)) {
-            e.approved += 1;
-            e.earned += Number(s.dev_share_robux || 0);
-          }
-          map.set(id, e);
-        }
-        for (const p of payoutsData) {
-          const e = map.get(p.developer_discord_id) || { id: p.developer_discord_id, total: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
-          e.paid += Number(p.amount_robux || 0);
-          map.set(p.developer_discord_id, e);
-        }
-        const rows = Array.from(map.values()).sort((a, b) => b.gross - a.gross);
-        box.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Sviluppatore</th><th class="num">Approvate</th><th class="num">Tasso</th><th class="num">Lordo</th><th class="num">Da pagare</th><th class="num">Pagato</th></tr>
-              </thead>
-              <tbody>
-                ${rows.map(d => `
-                  <tr>
-                    <td>${devName(d.id)} <code>${d.id}</code></td>
-                    <td class="num">${d.approved}/${d.total}</td>
-                    <td class="num">${d.total ? Math.round((d.approved / d.total) * 100) : 0}%</td>
-                    <td class="num">${d.gross} R$</td>
-                    <td class="num">${Math.max(0, d.earned - d.paid)} R$</td>
-                    <td class="num">${d.paid} R$</td>
-                  </tr>
-                `).join('') || '<tr><td colspan="6" class="muted">Nessun dato.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        `;
-        return;
-      }
-
+      // 5. CATALOGO
       if (activeTab === 'catalog' && isFounder) {
         box.innerHTML = `
           <div class="split-form">
@@ -1112,6 +898,7 @@
         return;
       }
 
+      // 6. AUDIT LOG
       if (activeTab === 'audit' && isFounder) {
         box.innerHTML = `
           <div class="table-wrap">
@@ -1137,7 +924,7 @@
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
       const q = (document.getElementById('search-sales')?.value || '').trim().toLowerCase();
-      const st = document.getElementById('filter-status')?.value || 'all';
+      const st = document.getElementById('filter-status')?.value || 'pending';
       const mo = document.getElementById('filter-month')?.value || 'all';
 
       return mine.filter(s => {
@@ -1203,15 +990,11 @@
       const { sale, status } = pendingStatusChange;
       const founderNote = document.getElementById('founder-note-input').value.trim();
       const privateNote = document.getElementById('private-note-input').value.trim();
-
-      if (status === 'rejected' && !founderNote) {
-        return toast('Inserisci una nota visibile al dev per rifiutare.', true);
-      }
+      if (status === 'rejected' && !founderNote) return toast('Inserisci una nota visibile al dev per rifiutare.', true);
 
       const token = getAuthToken();
       const key = String(sale.id);
       busySales.add(key);
-
       try {
         const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}/status`, {
           method: 'PATCH',
@@ -1234,15 +1017,12 @@
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
       if (busySales.has(key)) return;
-
       const sale = salesData.find(s => String(s.id) === key);
-      const label = sale ? `${sale.product} (${sale.gross_robux} R$)` : `#${key}`;
-      if (!confirm(`Eliminare definitivamente la vendita ${label}?\nNon concorrerà più a nessun calcolo.`)) return;
+      if (!confirm(`Eliminare definitivamente la vendita ${sale ? sale.product : '#' + key}?`)) return;
 
       const token = getAuthToken();
       busySales.add(key);
       renderSalesRows();
-
       try {
         const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}`, {
           method: 'DELETE',
@@ -1250,7 +1030,6 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-
         salesData = salesData.filter(s => String(s.id) !== key);
         toast('Vendita eliminata definitivamente.');
         renderKpisAndAlert();
@@ -1267,15 +1046,12 @@
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
       if (busyPayouts.has(key)) return;
-
       const p = payoutsData.find(x => String(x.id) === key);
-      const label = p ? `${p.period_label} (${p.amount_robux} R$)` : `#${key}`;
-      if (!confirm(`Eliminare definitivamente il payout ${label}?\nVerrà ricalcolato anche il credito disponibile.`)) return;
+      if (!confirm(`Eliminare definitivamente il payout ${p ? p.period_label + ' (' + p.amount_robux + ' R$)' : '#' + key}?`)) return;
 
       const token = getAuthToken();
       busyPayouts.add(key);
       renderTab();
-
       try {
         const res = await fetch(`${API_BASE}/api/payouts/${encodeURIComponent(key)}`, {
           method: 'DELETE',
@@ -1283,7 +1059,6 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-
         payoutsData = payoutsData.filter(x => String(x.id) !== key);
         toast('Payout eliminato.');
         renderKpisAndAlert();
@@ -1294,6 +1069,43 @@
         busyPayouts.delete(key);
         renderTab();
       }
+    }
+
+    async function sendPayoutPayload(payload) {
+      const token = getAuthToken();
+      const res = await fetch(`${API_BASE}/api/payouts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        toast('Payout registrato e DM inviato.');
+        await refreshReserved();
+      } else {
+        toast('Errore invio payout.', true);
+      }
+    }
+
+    async function sendPayout() {
+      if (sessionUser?.role !== 'founder') return;
+      await sendPayoutPayload({
+        developerDiscordId: document.getElementById('p-dev').value.trim(),
+        periodLabel: document.getElementById('p-period').value.trim(),
+        amountRobux: Number(document.getElementById('p-amt').value),
+        salesCount: Number(document.getElementById('p-cnt').value) || 0,
+        receiptRef: document.getElementById('p-ref').value.trim()
+      });
+    }
+
+    async function sendPayoutForDev(devId) {
+      if (sessionUser?.role !== 'founder') return;
+      await sendPayoutPayload({
+        developerDiscordId: String(devId),
+        periodLabel: document.getElementById('dp-period').value.trim(),
+        amountRobux: Number(document.getElementById('dp-amt').value),
+        salesCount: Number(document.getElementById('dp-cnt').value) || 0,
+        receiptRef: document.getElementById('dp-ref').value.trim()
+      });
     }
 
     async function saveCatalogItem() {
@@ -1309,11 +1121,8 @@
           image: document.getElementById('c-img').value.trim()
         })
       });
-      if (res.ok) {
-        toast('Prodotto pubblicato.');
-        await loadCatalog();
-        await refreshReserved();
-      } else toast('Errore pubblicazione catalogo.', true);
+      if (res.ok) { toast('Prodotto pubblicato.'); await loadCatalog(); await refreshReserved(); }
+      else toast('Errore pubblicazione catalogo.', true);
     }
 
     async function toggleCatalogItem(id, status) {
@@ -1324,31 +1133,8 @@
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ status })
       });
-      if (res.ok) {
-        toast('Stato catalogo aggiornato.');
-        await loadCatalog();
-        await refreshReserved();
-      } else toast('Errore aggiornamento catalogo.', true);
-    }
-
-    async function sendPayout() {
-      if (sessionUser?.role !== 'founder') return;
-      const token = getAuthToken();
-      const res = await fetch(`${API_BASE}/api/payouts`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          developerDiscordId: document.getElementById('p-dev').value.trim(),
-          periodLabel: document.getElementById('p-period').value.trim(),
-          amountRobux: Number(document.getElementById('p-amt').value),
-          salesCount: Number(document.getElementById('p-cnt').value) || 0,
-          receiptRef: document.getElementById('p-ref').value.trim()
-        })
-      });
-      if (res.ok) {
-        toast('Payout registrato e DM inviato.');
-        await refreshReserved();
-      } else toast('Errore invio payout.', true);
+      if (res.ok) { toast('Stato catalogo aggiornato.'); await loadCatalog(); await refreshReserved(); }
+      else toast('Errore aggiornamento catalogo.', true);
     }
 
     function downloadReceipt(id) {
