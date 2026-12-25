@@ -17,6 +17,7 @@
       --muted: #8e8e93;
       --accent: #f5f5f7;
       --accent-ink: #000000;
+      --fire: #ff770d;
       --ok: #30d158;
       --warn: #ffd60a;
       --err: #ff453a;
@@ -25,7 +26,6 @@
       --radius-sm: 8px;
       --shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -33,14 +33,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
     body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; font-size: 14px; }
     .hidden { display: none !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
-
     nav {
       position: sticky; top: 0; z-index: 30;
       background: var(--surface-glass);
@@ -51,9 +49,8 @@
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
-    .brand-mark { width: 9px; height: 9px; border-radius: 99px; background: var(--text); }
+    .brand-logo { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; box-shadow: 0 0 14px rgba(255, 119, 13, 0.25); }
     .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
     button, .btn {
       background: var(--surface-3); color: var(--text); border: 1px solid transparent;
       padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500;
@@ -72,21 +69,17 @@
     .btn-err { background: rgba(255,69,58,0.14); color: var(--err); }
     .btn-del { background: rgba(255,69,58,0.18); color: #ff6961; border-color: rgba(255,69,58,0.35); }
     .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
-
     .container { max-width: 1200px; margin: 0 auto; padding: 36px 24px 110px; }
-
     .hero { text-align: center; padding: 48px 20px 32px; margin-bottom: 16px; }
-    .hero small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
+    .hero small { color: var(--fire); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
     .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 760px; }
     .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
-
     .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
     .pill {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
       padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
     }
     .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
-
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -97,19 +90,22 @@
     .card-thumb { width: 100%; height: 156px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-3); }
     .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
     .tag { background: var(--surface-3); padding: 3px 9px; border-radius: 999px; }
-
     .about-section { margin-top: 56px; display: flex; flex-direction: column; gap: 22px; }
     .about-banner {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(255, 119, 13, 0.16), transparent 46%),
+        var(--surface-2);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 28px; display: flex; flex-direction: column; gap: 16px;
     }
     .about-banner h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
-    .about-quote { border-left: 3px solid var(--text); padding-left: 14px; font-size: 14px; }
+    .about-quote { border-left: 3px solid var(--fire); padding-left: 14px; font-size: 14px; }
     .about-links { display: flex; gap: 10px; flex-wrap: wrap; }
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .feature-card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 18px; border-left: 3px solid rgba(255,255,255,0.45);
+      padding: 18px; border-left: 3px solid rgba(255, 119, 13, 0.65);
     }
     .feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
@@ -122,7 +118,6 @@
     .org-role { font-size: 11px; font-weight: 600; color: var(--ok); text-transform: uppercase; letter-spacing: 0.05em; }
     .rbx-link { color: var(--text); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.3); }
     .rbx-link:hover { border-bottom-color: var(--text); }
-
     .dev-head { display: flex; align-items: center; gap: 12px; }
     .avatar {
       width: 42px; height: 42px; border-radius: 999px; object-fit: cover;
@@ -130,7 +125,6 @@
       display: grid; place-items: center; font-weight: 700; font-size: 15px; flex-shrink: 0;
     }
     .avatar-lg { width: 54px; height: 54px; font-size: 20px; }
-
     .res-head {
       display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
       padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
@@ -140,7 +134,6 @@
     .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--muted); }
     .dot.ok { background: var(--ok); }
     .dot.bad { background: var(--err); }
-
     .tabs {
       display: inline-flex; gap: 4px; flex-wrap: wrap;
       background: var(--surface-2); border: 1px solid var(--border);
@@ -148,23 +141,19 @@
     }
     .tabs .pill { background: transparent; border: none; padding: 7px 15px; }
     .tabs .pill.active { background: var(--text); color: var(--bg); }
-
     .alert {
       border: 1px solid rgba(255,214,10,0.35); background: rgba(255,214,10,0.1); color: var(--warn);
       padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 18px; font-size: 13px;
     }
-
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 22px; }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
     .kpi .lbl { font-size: 12px; color: var(--muted); }
     .kpi .val { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; margin-top: 6px; }
-
     .split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
     .split-form { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
     .panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
     .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .panel-head h2, .panel-head h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
-
     .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
@@ -173,22 +162,18 @@
     }
     .filters input, .filters select { margin-bottom: 0; width: auto; }
     .filters input[type="search"] { flex: 1; min-width: 220px; }
-
     .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; }
     .kv-list dt { color: var(--muted); font-size: 13px; }
     .kv-list dd { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; }
-
     .table-wrap { overflow-x: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; }
     th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: middle; }
     tbody tr:last-child td { border-bottom: 0; }
     th { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-
     .status { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
     .st-pending, .st-vacation { background: rgba(255,214,10,0.14); color: var(--warn); }
     .st-confirmed, .st-available, .st-active { background: rgba(48,209,88,0.14); color: var(--ok); }
     .st-disputed, .st-rejected, .st-inactive { background: rgba(255,69,58,0.14); color: var(--err); }
-
     dialog {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg); padding: 24px; max-width: 460px; width: 92%; margin: auto; box-shadow: var(--shadow);
@@ -197,7 +182,6 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
     .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-top: 6px; }
     .cmd-item { width: 100%; justify-content: space-between; border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; font-size: 13px; }
-
     .audio-bar {
       position: fixed; bottom: 18px; right: 18px; z-index: 40;
       background: var(--surface-glass); backdrop-filter: saturate(180%) blur(20px);
@@ -211,7 +195,6 @@
       padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; max-width: 400px; box-shadow: var(--shadow);
     }
     canvas { width: 100%; height: 220px; display: block; }
-
     @media (max-width: 900px) {
       .split-2, .split-form { grid-template-columns: 1fr; }
       nav { padding: 12px 16px; }
@@ -221,7 +204,10 @@
 </head>
 <body>
   <nav>
-    <div class="brand"><span class="brand-mark"></span>Fire's Studio</div>
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
+      Fire's Studio
+    </div>
     <div class="nav-actions">
       <button class="btn-ghost btn-sm" onclick="openCmd()">⌘K</button>
       <button class="btn-ghost" onclick="goShowroom()">Showroom</button>
@@ -229,21 +215,21 @@
       <button class="btn-primary" onclick="openReserved()">Area riservata</button>
     </div>
   </nav>
-
   <main id="view-public" class="container">
     <section class="hero">
       <small>Fire's Studio • Catalogo</small>
       <h1>Asset e sistemi per server Roblox.</h1>
       <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Scegli la categoria e apri un ticket su Discord.</p>
     </section>
-
     <div id="category-pills" class="pills"></div>
     <div id="catalog-grid" class="grid"></div>
-
     <section id="about-section" class="about-section">
       <div class="about-banner">
         <small class="muted" style="text-transform:uppercase;letter-spacing:0.14em;font-weight:600;font-size:11px;">Chi siamo</small>
-        <h2>Fire's Studio</h2>
+        <div class="dev-head">
+          <img class="brand-logo" style="width:36px;height:36px;border-radius:10px;" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
+          <h2>Fire's Studio</h2>
+        </div>
         <p class="muted" style="font-size:15px;max-width:820px;">
           Il punto di riferimento su Roblox per chi cerca qualità, innovazione e professionalità. Trasformiamo le tue idee in realtà con contenuti di alto livello e servizi su misura.
         </p>
@@ -255,7 +241,6 @@
           <a class="btn btn-ghost" href="https://www.roblox.com/it/communities/163676421/Fires-Studio#!/about" target="_blank" rel="noopener noreferrer">Gruppo Roblox</a>
         </div>
       </div>
-
       <div class="features-grid">
         <article class="feature-card">
           <h3>Asset Premium &amp; Modellazione</h3>
@@ -274,14 +259,14 @@
           <p class="muted small">Assistenza dedicata e aggiornamenti costanti.</p>
         </article>
       </div>
-
       <div class="gallery-grid">
-        <img class="gallery-img" src="https://media.discordapp.net/attachments/1571497385920565318/1571497386512228442/image-9.png?ex=6b02db7d&is=6b0189fd&hm=05df14966ca105ab17c7a694723784659a94f389735d83a758d6d18e51982573&format=webp&quality=lossless" alt="Fire's Studio vetrina 1" />
-        <img class="gallery-img" src="https://media.discordapp.net/attachments/1522950646968614922/1522950647278862416/RobloxScreenShot20260704_150107942.png?ex=6b02e7d1&is=6b019651&hm=aa84ba533903f1987c1249f9e24303b65b22618bf930643cab7016482fd42e04&format=webp&quality=lossless" alt="Fire's Studio vetrina 2" />
-        <img class="gallery-img" src="https://cdn.discordapp.com/attachments/1581673311535104101/1581673312096878642/image.png?ex=6b1ff78f&is=6b1ea60f&hm=0009b4d4ea3fa865466207e0689d7df21b1999d07a2e91d53ee407505d8ee204&" alt="Fire's Studio vetrina 3" />
-        <img class="gallery-img" src="https://cdn.discordapp.com/attachments/1233713475629481986/1582014740715278407/Gemini_Generated_Image_9vlw3e9vlw3e9vlw.jpg?ex=6b21358a&is=6b1fe40a&hm=5fcd77c85b6923b37fded460a5e1e24fd47e1d4e8f131158e6f26f974525f6ea&" alt="Fire's Studio vetrina 4" />
+        <img class="gallery-img" src="assets/range-rover.jpg" alt="SUV Range Rover" onerror="this.style.display='none'" />
+        <img class="gallery-img" src="assets/vespa.jpg" alt="Scooter" onerror="this.style.display='none'" />
+        <img class="gallery-img" src="assets/golf.jpg" alt="Compatta sportiva" onerror="this.style.display='none'" />
+        <img class="gallery-img" src="assets/bmw-m3.jpg" alt="Berlina sportiva" onerror="this.style.display='none'" />
+        <img class="gallery-img" src="assets/divisa-polizia.png" alt="Divisa Polizia" onerror="this.style.display='none'" />
+        <img class="gallery-img" src="assets/divisa-cri.png" alt="Divisa Croce Rossa Italiana" onerror="this.style.display='none'" />
       </div>
-
       <div class="panel">
         <div class="panel-head">
           <h2>Organigramma Fire's Studio</h2>
@@ -291,16 +276,15 @@
       </div>
     </section>
   </main>
-
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
+      <img class="brand-logo" style="width:46px;height:46px;border-radius:12px;margin:0 auto 4px;" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
       <h2 id="login-title" style="font-size:22px; letter-spacing:-0.02em;">Area riservata</h2>
       <p id="login-copy" class="muted">Collega il tuo account Discord. Nessuna registrazione manuale: il ruolo viene verificato in automatico.</p>
       <button class="btn-primary" style="width:100%; padding:11px 16px; margin-top:6px;" onclick="startDiscordAuth()">Continua con Discord</button>
       <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="goShowroom()">Torna allo showroom</button>
     </div>
   </main>
-
   <main id="view-reserved" class="container hidden">
     <div class="res-head">
       <div>
@@ -319,13 +303,11 @@
         <button class="btn-ghost" onclick="logout()">Esci</button>
       </div>
     </div>
-
     <div id="stale-alert" class="alert hidden"></div>
     <div id="staff-tabs" class="tabs"></div>
     <div id="kpi-row" class="kpi-grid"></div>
     <div id="tab-content"></div>
   </main>
-
   <dialog id="status-modal">
     <form id="status-form" method="dialog">
       <h2 id="modal-title" style="font-size:17px; margin-bottom:6px;">Aggiorna vendita</h2>
@@ -340,7 +322,6 @@
       </div>
     </form>
   </dialog>
-
   <dialog id="cmd-modal">
     <input id="cmd-input" type="search" placeholder="Vai a una sezione o cerca sviluppatore..." oninput="renderCmdList()" style="margin-bottom:6px;" />
     <div id="cmd-list" class="cmd-list"></div>
@@ -348,7 +329,6 @@
       <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('cmd-modal').close()">Chiudi</button>
     </div>
   </dialog>
-
   <div class="audio-bar">
     <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
     <span id="audio-track" class="muted" style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
@@ -357,13 +337,17 @@
   </div>
   <audio id="bg-audio" preload="none"></audio>
   <div id="toast" class="toast hidden"></div>
-
   <script>
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
     ];
+    const CATALOG_FALLBACK_IMAGES = {
+      'auto-realistiche': 'assets/range-rover.jpg',
+      'veicoli cubbettosi': 'assets/bmw-m3.jpg',
+      'clothes': 'assets/divisa-polizia.png'
+    };
     const PLAYLIST = [
       { title: 'Showroom Pulse', url: '' },
       { title: 'Night Drive', url: '' }
@@ -376,7 +360,6 @@
       vacation: 'In ferie',
       inactive: 'Inattivo'
     };
-
     let activeCategory = 'tutti';
     let activeTab = 'overview';
     let selectedDevId = null;
@@ -393,18 +376,15 @@
     const busySales = new Set();
     const busyPayouts = new Set();
     const audioEl = document.getElementById('bg-audio');
-
     function getAuthToken() {
       const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
       return t;
     }
-
     function currentPeriodLabel() {
       const s = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
       return s.charAt(0).toUpperCase() + s.slice(1);
     }
-
     function toast(msg, err = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -413,7 +393,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
     }
-
     function resolveDevMeta(id, fallbackName, fallbackAvatar) {
       const key = String(id || '');
       const fromDir = developersDirectory.find(d => String(d.discord_id || d.id) === key);
@@ -428,28 +407,23 @@
       const avatar = fromDir?.avatar_url || fromDir?.avatar || fallbackAvatar || fromKnown?.avatar || '';
       return { id: key, name, avatar };
     }
-
     function avatarHtml(name, avatarUrl, lg = false) {
       const cls = lg ? 'avatar avatar-lg' : 'avatar';
       if (avatarUrl) return `<img class="${cls}" src="${avatarUrl}" alt="${name}" />`;
       const initial = (name || '?').trim().charAt(0).toUpperCase();
       return `<div class="${cls}">${initial}</div>`;
     }
-
     function workStatusBadge(status) {
       const safe = ['active', 'vacation', 'inactive'].includes(status) ? status : 'active';
       return `<span class="status st-${safe}">${WORK_STATUS_LABELS[safe]}</span>`;
     }
-
     function setView(v) {
       ['public', 'login', 'reserved'].forEach(id =>
         document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v)
       );
     }
-
     function goShowroom() { setView('public'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function goAbout() { setView('public'); document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' }); }
-
     async function loadOrgChart() {
       const el = document.getElementById('org-chart');
       if (!el) return;
@@ -458,7 +432,6 @@
         const res = await fetch(`${API_BASE}/api/org-chart`);
         if (res.ok) data = await res.json();
       } catch {}
-
       const renderCard = (m, roleLabel) => {
         const rbxProfileUrl = m.roblox_id ? `https://www.roblox.com/users/${encodeURIComponent(m.roblox_id)}/profile` : '';
         return `
@@ -485,7 +458,6 @@
           </article>
         `;
       };
-
       el.innerHTML = `
         <div class="org-tier">
           <div class="org-tier-label">Founder &amp; Direzione</div>
@@ -505,13 +477,11 @@
         </div>
       `;
     }
-
     function showBlockedLogin(title, copy) {
       document.getElementById('login-title').textContent = title;
       document.getElementById('login-copy').textContent = copy;
       setView('login');
     }
-
     function loadTrack(i) {
       audioIdx = (i + PLAYLIST.length) % PLAYLIST.length;
       const t = PLAYLIST[audioIdx];
@@ -526,7 +496,6 @@
     }
     function nextTrack() { loadTrack(audioIdx + 1); if (!audioEl.paused) audioEl.play().catch(() => {}); }
     function toggleMute() { audioEl.muted = !audioEl.muted; document.getElementById('audio-mute').textContent = audioEl.muted ? 'Unmute' : 'Mute'; }
-
     function openCmd() {
       const dlg = document.getElementById('cmd-modal');
       document.getElementById('cmd-input').value = '';
@@ -568,7 +537,6 @@
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
     });
-
     function renderPills() {
       document.getElementById('category-pills').innerHTML = CATEGORIES.map(c => `
         <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">
@@ -577,7 +545,6 @@
       `).join('');
     }
     function selectCategory(c) { activeCategory = c; renderPills(); renderCatalog(); }
-
     async function loadCatalog() {
       try {
         const res = await fetch(`${API_BASE}/api/catalog`);
@@ -585,7 +552,6 @@
       } catch { catalogItems = []; }
       renderCatalog();
     }
-
     function renderCatalog() {
       const visible = catalogItems.filter(x => (x.status || 'active') !== 'paused');
       const list = activeCategory === 'tutti' ? visible : visible.filter(x => (x.category || '').toLowerCase() === activeCategory);
@@ -594,24 +560,26 @@
         grid.innerHTML = '<div class="card"><p class="muted">Nessun asset disponibile in questa categoria.</p></div>';
         return;
       }
-      grid.innerHTML = list.map(item => `
-        <article class="card">
-          ${item.image ? `<img class="card-thumb" src="${item.image}" alt="${item.title}" />` : `<div class="card-thumb"></div>`}
-          <div class="meta-row">
-            <span class="tag">${item.category}</span>
-            ${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
-          </div>
-          <h3 style="font-size:16px;">${item.title}</h3>
-          <div style="color:var(--muted); font-weight:600;">${item.price || 'Ticket'}</div>
-        </article>
-      `).join('');
+      grid.innerHTML = list.map(item => {
+        const fallback = CATALOG_FALLBACK_IMAGES[(item.category || '').toLowerCase()] || 'assets/logo-fire.png';
+        const imgSrc = item.image || fallback;
+        return `
+          <article class="card">
+            <img class="card-thumb" src="${imgSrc}" alt="${item.title}" onerror="this.src='assets/logo-fire.png'" />
+            <div class="meta-row">
+              <span class="tag">${item.category}</span>
+              ${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <h3 style="font-size:16px;">${item.title}</h3>
+            <div style="color:var(--muted); font-weight:600;">${item.price || 'Ticket'}</div>
+          </article>
+        `;
+      }).join('');
     }
-
     function startDiscordAuth() {
       const redirect = encodeURIComponent(window.location.href.split('#')[0]);
       window.location.href = `${API_BASE}/auth/discord?redirect=${redirect}`;
     }
-
     async function checkSession() {
       const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       const tokenFromUrl = hashParams.get('token');
@@ -634,7 +602,6 @@
         return false;
       }
     }
-
     async function linkRobloxAccount() {
       const input = document.getElementById('roblox-link-input');
       const username = (input?.value || '').trim();
@@ -660,7 +627,6 @@
         toast(`Errore collegamento Roblox: ${err.message}`, true);
       }
     }
-
     async function updateDevStatus(devId) {
       if (sessionUser?.role !== 'founder') return;
       const workStatus = document.getElementById('dev-work-status')?.value || 'active';
@@ -681,7 +647,6 @@
         toast(`Errore aggiornamento stato: ${err.message}`, true);
       }
     }
-
     async function openReserved() {
       const ok = await checkSession();
       if (!ok || !sessionUser) return showBlockedLogin('Accesso riservato', 'Accedi con Discord per verificare il tuo ruolo.');
@@ -699,14 +664,12 @@
       checkHealth();
       await refreshReserved();
     }
-
     function logout() {
       sessionToken = ''; sessionUser = null;
       localStorage.removeItem('fires_token');
       localStorage.removeItem('nexus_token');
       setView('public');
     }
-
     function buildTabs() {
       const isFounder = sessionUser.role === 'founder';
       const tabs = isFounder
@@ -728,18 +691,15 @@
         <button class="pill ${i === 0 ? 'active' : ''}" data-tab="${t.id}" onclick="switchTab('${t.id}', this)">${t.label}</button>
       `).join('');
     }
-
     function syncTabButtons() {
       document.querySelectorAll('#staff-tabs .pill').forEach(p => p.classList.toggle('active', p.dataset.tab === activeTab));
     }
-
     function switchTab(tab, btn) {
       activeTab = tab;
       if (tab !== 'developers') selectedDevId = null;
       syncTabButtons();
       renderTab();
     }
-
     async function checkHealth() {
       try {
         const res = await fetch(`${API_BASE}/health`);
@@ -751,19 +711,16 @@
         document.getElementById('health-text').textContent = 'Backend non raggiungibile';
       }
     }
-
     async function refreshReserved() {
       const token = getAuthToken();
       if (!token) return;
       const headers = { Authorization: `Bearer ${token}` };
-
       const [salesRes, payoutsRes] = await Promise.all([
         fetch(`${API_BASE}/api/sales`, { headers }).catch(() => null),
         fetch(`${API_BASE}/api/payouts`, { headers }).catch(() => null)
       ]);
       if (salesRes && salesRes.ok) salesData = (await salesRes.json()).sales || [];
       if (payoutsRes && payoutsRes.ok) payoutsData = (await payoutsRes.json()).payouts || [];
-
       if (sessionUser.role === 'founder') {
         const [devRes, catRes, auditRes] = await Promise.all([
           fetch(`${API_BASE}/api/developers`, { headers }).catch(() => null),
@@ -774,35 +731,29 @@
         if (catRes && catRes.ok) catalogItems = (await catRes.json()).items || [];
         if (auditRes && auditRes.ok) auditData = (await auditRes.json()).logs || [];
       }
-
       renderKpisAndAlert();
       renderTab();
     }
-
     function computeWallet(sales, payouts) {
       const pending = sales.filter(s => s.status === 'pending').reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
       const earned = sales.filter(s => ['confirmed', 'available'].includes(s.status)).reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
       const paid = payouts.reduce((a, p) => a + Number(p.amount_robux || 0), 0);
       return { pending, available: Math.max(0, earned - paid), paid };
     }
-
     function renderKpisAndAlert() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
       const myPayouts = isFounder ? payoutsData : payoutsData.filter(p => p.developer_discord_id === sessionUser.id);
       const wallet = computeWallet(mine, myPayouts);
-
       const stale = mine.filter(s => s.status === 'pending' && (Date.now() - new Date(s.created_at).getTime()) > 48 * 3600 * 1000);
       const alertEl = document.getElementById('stale-alert');
       if (isFounder && stale.length > 0) {
         alertEl.textContent = `Attenzione: ${stale.length} vendite sono in attesa da oltre 48 ore.`;
         alertEl.classList.remove('hidden');
       } else alertEl.classList.add('hidden');
-
       const validSales = mine.filter(s => s.status !== 'rejected');
       const grossSum = validSales.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
       const pendingCount = mine.filter(s => s.status === 'pending').length;
-
       document.getElementById('kpi-row').innerHTML = [
         { lbl: 'In attesa', val: pendingCount },
         { lbl: 'Lordo valido', val: `${grossSum} R$` },
@@ -811,28 +762,24 @@
         { lbl: 'Già pagato', val: `${wallet.paid} R$` }
       ].map(k => `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div></div>`).join('');
     }
-
     function calcSplit(gross) {
       const g = Math.max(0, Math.round(Number(gross) || 0));
       const net = Math.round(g * 0.7);
       const hub = Math.round(net * 0.15);
       return { g, net, hub, dev: net - hub };
     }
-
     function renderCalculatorOutput() {
       const { g, net, hub, dev } = calcSplit(document.getElementById('calc-gross')?.value || 0);
       const out = document.getElementById('calc-output');
       if (!out) return;
       out.innerHTML = `<dt>Netto Roblox (70%)</dt><dd>${net} R$</dd><dt>Fee Studio (15%)</dt><dd>${hub} R$</dd><dt>Quota Dev (85%)</dt><dd>${dev} R$</dd><dt>Lordo</dt><dd>${g} R$</dd>`;
     }
-
     function drawTrendChart(rows) {
       const canvas = document.getElementById('trend-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
-
       const months = [];
       const now = new Date();
       for (let i = 5; i >= 0; i--) {
@@ -845,10 +792,8 @@
       });
       const maxVal = Math.max(1, ...series.map(x => x.gross));
       const padL = 44, padR = 14, padT = 14, padB = 26, plotW = w - padL - padR, plotH = h - padT - padB;
-
       ctx.strokeStyle = 'rgba(255,255,255,0.12)';
       ctx.beginPath(); ctx.moveTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH); ctx.stroke();
-
       const draw = (key, color) => {
         ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
         series.forEach((pt, idx) => {
@@ -859,11 +804,9 @@
         ctx.stroke();
       };
       draw('gross', '#f5f5f7'); draw('dev', '#30d158'); draw('hub', '#8e8e93');
-
       ctx.fillStyle = '#8e8e93'; ctx.font = '11px -apple-system, sans-serif';
       series.forEach((pt, idx) => ctx.fillText(pt.m.slice(5), padL + (idx / Math.max(1, series.length - 1)) * plotW - 10, h - 8));
     }
-
     function buildDeveloperProfiles() {
       const map = new Map();
       for (const d of developersDirectory) {
@@ -903,19 +846,16 @@
         available: Math.max(0, d.earned - d.paid)
       })).sort((a, b) => b.gross - a.gross || b.paid - a.paid);
     }
-
     function fillAvailableForDev(period, amount, count) {
       document.getElementById('dp-period').value = period;
       document.getElementById('dp-amt').value = amount;
       document.getElementById('dp-cnt').value = count;
     }
-
     function renderTab() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
       const myPayouts = isFounder ? payoutsData : payoutsData.filter(p => p.developer_discord_id === sessionUser.id);
       const box = document.getElementById('tab-content');
-
       if (activeTab === 'overview') {
         box.innerHTML = `
           <div class="split-2">
@@ -932,7 +872,6 @@
           </div>`;
         renderCalculatorOutput(); drawTrendChart(mine); return;
       }
-
       if (activeTab === 'pending') {
         const months = Array.from(new Set(mine.map(s => (s.created_at || '').slice(0, 7)).filter(Boolean))).sort().reverse();
         box.innerHTML = `
@@ -955,7 +894,6 @@
           </div>`;
         renderSalesRows(); return;
       }
-
       if (activeTab === 'developers' && isFounder) {
         const profiles = buildDeveloperProfiles();
         if (selectedDevId) {
@@ -1025,7 +963,6 @@
           </article>`).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore trovato.</p></div>'}</div>`;
         return;
       }
-
       if (activeTab === 'payouts') {
         box.innerHTML = `
           <div class="${isFounder ? 'split-form' : ''}">
@@ -1041,21 +978,18 @@
           </div>`;
         return;
       }
-
       if (activeTab === 'catalog' && isFounder) {
         box.innerHTML = `
           <div class="split-form">
-            <div class="panel"><div class="panel-head"><h2>Nuovo prodotto</h2></div><label>Titolo</label><input id="c-title" placeholder="Alfa Romeo Tonale" /><label>Categoria</label><select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select><label>Prezzo</label><input id="c-price" placeholder="500 R$" /><label>URL Immagine</label><input id="c-img" placeholder="https://..." /><button class="btn-primary" style="width:100%;" onclick="saveCatalogItem()">Pubblica</button></div>
+            <div class="panel"><div class="panel-head"><h2>Nuovo prodotto</h2></div><label>Titolo</label><input id="c-title" placeholder="Alfa Romeo Tonale" /><label>Categoria</label><select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select><label>Prezzo</label><input id="c-price" placeholder="500 R$" /><label>URL Immagine</label><input id="c-img" placeholder="assets/range-rover.jpg" /><button class="btn-primary" style="width:100%;" onclick="saveCatalogItem()">Pubblica</button></div>
             <div class="table-wrap"><table><thead><tr><th>Titolo</th><th>Categoria</th><th>Prezzo</th><th>Stato</th><th>Azione</th></tr></thead><tbody>${catalogItems.map(item => `<tr><td>${item.title}</td><td>${item.category}</td><td>${item.price || '—'}</td><td>${item.status || 'active'}</td><td><button class="btn-sm btn-ghost" onclick="toggleCatalogItem('${item.id}', '${(item.status || 'active') === 'paused' ? 'active' : 'paused'}')">${(item.status || 'active') === 'paused' ? 'Riattiva' : 'Pausa'}</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Catalogo vuoto.</td></tr>'}</tbody></table></div>
           </div>`;
         return;
       }
-
       if (activeTab === 'audit' && isFounder) {
         box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Attore</th><th>Azione</th><th>Dettagli</th></tr></thead><tbody>${auditData.map(l => `<tr><td class="small muted">${new Date(l.created_at).toLocaleString('it-IT')}</td><td><code>${l.actor_discord_id}</code></td><td>${l.action}</td><td class="small muted">${l.details || ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nessun log.</td></tr>'}</tbody></table></div>`;
       }
     }
-
     function getFilteredSales() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
@@ -1070,7 +1004,6 @@
         return `${s.id} ${meta.name} ${s.developer_discord_id} ${s.buyer_username || ''} ${s.product || ''}`.toLowerCase().includes(q);
       });
     }
-
     function renderSalesRows() {
       const isFounder = sessionUser.role === 'founder';
       const rows = getFilteredSales();
@@ -1082,7 +1015,6 @@
         return `<tr><td class="muted">#${rows.length - idx}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td><span class="status st-${s.status}">${s.status}</span></td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
       }).join('') || `<tr><td colspan="${isFounder ? 9 : 7}" class="muted">Nessuna vendita trovata.</td></tr>`;
     }
-
     function openStatusModal(id, status) {
       if (sessionUser?.role !== 'founder') return;
       const sale = salesData.find(s => String(s.id) === String(id));
@@ -1095,7 +1027,6 @@
       document.getElementById('status-modal').showModal();
     }
     function closeStatusModal() { pendingStatusChange = null; document.getElementById('status-modal').close(); }
-
     document.getElementById('status-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!pendingStatusChange || sessionUser?.role !== 'founder') return;
@@ -1117,7 +1048,6 @@
       } catch (err) { toast(`Errore aggiornamento vendita: ${err.message}`, true); }
       finally { busySales.delete(key); }
     });
-
     async function deleteSale(id) {
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
@@ -1136,7 +1066,6 @@
       } catch (err) { toast(`Impossibile eliminare vendita: ${err.message}`, true); }
       finally { busySales.delete(key); renderSalesRows(); }
     }
-
     async function deletePayout(id) {
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
@@ -1155,7 +1084,6 @@
       } catch (err) { toast(`Impossibile eliminare payout: ${err.message}`, true); }
       finally { busyPayouts.delete(key); renderTab(); }
     }
-
     async function sendPayoutPayload(payload) {
       const token = getAuthToken();
       try {
@@ -1165,7 +1093,6 @@
         toast('Payout registrato e DM inviato.'); await refreshReserved();
       } catch (err) { toast(`Errore invio payout: ${err.message}`, true); }
     }
-
     async function sendPayout() {
       if (sessionUser?.role !== 'founder') return;
       await sendPayoutPayload({ developerDiscordId: document.getElementById('p-dev').value.trim(), periodLabel: document.getElementById('p-period').value.trim(), amountRobux: Number(document.getElementById('p-amt').value), salesCount: Number(document.getElementById('p-cnt').value) || 0, receiptRef: document.getElementById('p-ref').value.trim() });
@@ -1174,21 +1101,18 @@
       if (sessionUser?.role !== 'founder') return;
       await sendPayoutPayload({ developerDiscordId: String(devId), periodLabel: document.getElementById('dp-period').value.trim(), amountRobux: Number(document.getElementById('dp-amt').value), salesCount: Number(document.getElementById('dp-cnt').value) || 0, receiptRef: document.getElementById('dp-ref').value.trim() });
     }
-
     async function saveCatalogItem() {
       if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
       const res = await fetch(`${API_BASE}/api/catalog`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ title: document.getElementById('c-title').value.trim(), category: document.getElementById('c-cat').value, price: document.getElementById('c-price').value.trim(), image: document.getElementById('c-img').value.trim() }) });
       if (res.ok) { toast('Prodotto pubblicato.'); await loadCatalog(); await refreshReserved(); } else toast('Errore pubblicazione catalogo.', true);
     }
-
     async function toggleCatalogItem(id, status) {
       if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
       const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) });
       if (res.ok) { toast('Stato catalogo aggiornato.'); await loadCatalog(); await refreshReserved(); } else toast('Errore aggiornamento catalogo.', true);
     }
-
     function downloadReceipt(id) {
       const p = payoutsData.find(x => String(x.id) === String(id));
       if (!p) return;
@@ -1199,7 +1123,6 @@
       a.download = `payout-${p.period_label.toLowerCase().replace(/\s+/g, '-')}.txt`;
       a.click();
     }
-
     function exportSalesCsv() {
       const rows = getFilteredSales();
       const cols = ['id', 'developer_discord_id', 'buyer_username', 'product', 'gross_robux', 'dev_share_robux', 'status', 'created_at'];
@@ -1209,7 +1132,6 @@
       a.download = 'vendite-fires-studio.csv';
       a.click();
     }
-
     loadTrack(0);
     renderPills();
     loadOrgChart();
