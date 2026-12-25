@@ -7,11 +7,12 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #1c1c1e;
-      --surface-2: #2c2c2e;
-      --surface-glass: rgba(28, 28, 30, 0.8);
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.2);
+      --surface: #141416;
+      --surface-2: #1c1c1e;
+      --surface-3: #2c2c2e;
+      --surface-glass: rgba(20, 20, 22, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f5f5f7;
       --muted: #8e8e93;
       --accent: #f5f5f7;
@@ -19,10 +20,11 @@
       --ok: #30d158;
       --warn: #ffd60a;
       --err: #ff453a;
+      --blue: #0a84ff;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -33,30 +35,60 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; font-size: 14px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
     .hidden { display: none !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
 
+    /* Navbar vetro satinato */
     nav {
-      position: sticky; top: 0; z-index: 30;
+      position: sticky;
+      top: 0;
+      z-index: 30;
       background: var(--surface-glass);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 12px 28px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
     .brand-mark { width: 9px; height: 9px; border-radius: 99px; background: var(--text); }
     .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
+    /* Bottoni */
     button, .btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid transparent;
-      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background 0.16s ease, transform 0.12s ease;
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
     }
     button:hover, .btn:hover { background: #3a3a3c; }
     button:active, .btn:active { transform: scale(0.97); }
@@ -67,35 +99,65 @@
     .btn-ghost:hover { background: rgba(255,255,255,0.08); }
     .btn-sm { padding: 5px 12px; font-size: 12px; }
     .btn-ok { background: rgba(48,209,88,0.14); color: var(--ok); }
+    .btn-ok:hover { background: rgba(48,209,88,0.24); }
     .btn-err { background: rgba(255,69,58,0.14); color: var(--err); }
-    .btn-del { background: rgba(255,69,58,0.18); color: #ff6961; border-color: rgba(255,69,58,0.35); }
-    .btn-del:hover { background: var(--err); color: #fff; }
+    .btn-err:hover { background: rgba(255,69,58,0.24); }
+    .btn-del {
+      background: rgba(255,69,58,0.18);
+      color: #ff6961;
+      border-color: rgba(255,69,58,0.35);
+    }
+    .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 36px 24px 110px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 36px 24px 110px; }
 
-    .hero { text-align: center; padding: 48px 20px 36px; margin-bottom: 20px; }
+    /* Hero pubblico */
+    .hero { text-align: center; padding: 52px 20px 36px; margin-bottom: 20px; }
     .hero small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
-    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 720px; }
+    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 720px; }
     .hero p { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto; }
 
     .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
     .pill {
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
     .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
     .card-clickable { cursor: pointer; transition: border-color 0.16s ease, transform 0.16s ease; }
     .card-clickable:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-    .card-thumb { width: 100%; height: 156px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-2); }
+    .card-thumb { width: 100%; height: 156px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-3); }
     .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
-    .tag { background: var(--surface-2); padding: 3px 9px; border-radius: 999px; }
+    .tag { background: var(--surface-3); padding: 3px 9px; border-radius: 999px; }
 
+    /* Avatar */
+    .dev-head { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 999px; object-fit: cover;
+      background: var(--surface-3); border: 1px solid var(--border);
+      display: grid; place-items: center; font-weight: 700; font-size: 15px; flex-shrink: 0;
+    }
+    .avatar-lg { width: 54px; height: 54px; font-size: 20px; }
+
+    /* Reserved header */
     .res-head {
       display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
       padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
@@ -108,26 +170,31 @@
 
     .tabs {
       display: inline-flex; gap: 4px; flex-wrap: wrap;
-      background: var(--surface); border: 1px solid var(--border);
+      background: var(--surface-2); border: 1px solid var(--border);
       padding: 4px; border-radius: 999px; margin-bottom: 22px;
     }
     .tabs .pill { background: transparent; border: none; padding: 7px 15px; }
     .tabs .pill.active { background: var(--text); color: var(--bg); }
 
     .alert {
-      border: 1px solid rgba(255,214,10,0.35); background: rgba(255,214,10,0.1); color: var(--warn);
-      padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 18px; font-size: 13px;
+      border: 1px solid rgba(255,214,10,0.35);
+      background: rgba(255,214,10,0.1);
+      color: var(--warn);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      font-size: 13px;
     }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
     .kpi .lbl { font-size: 12px; color: var(--muted); }
     .kpi .val { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; margin-top: 6px; }
 
     .split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
-    .split-form { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .split-form { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+    .panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .panel-head h2, .panel-head h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
 
     .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
@@ -136,6 +203,7 @@
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
       padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 12px; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--border-strong); }
     .filters input, .filters select { margin-bottom: 0; width: auto; }
     .filters input[type="search"] { flex: 1; min-width: 220px; }
 
@@ -143,10 +211,11 @@
     .kv-list dt { color: var(--muted); font-size: 13px; }
     .kv-list dd { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; }
 
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    .table-wrap { overflow-x: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; }
     th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: middle; }
     tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(255,255,255,0.025); }
     th { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
     .status { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
@@ -154,13 +223,20 @@
     .st-confirmed, .st-available, .st-active { background: rgba(48,209,88,0.14); color: var(--ok); }
     .st-disputed, .st-rejected, .st-inactive { background: rgba(255,69,58,0.14); color: var(--err); }
 
+    /* Modal & Command Palette */
     dialog {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg); padding: 24px; max-width: 440px; width: 92%; margin: auto; box-shadow: var(--shadow);
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 24px; max-width: 460px; width: 92%; margin: auto; box-shadow: var(--shadow);
     }
-    dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); }
+    dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-top: 6px; }
+    .cmd-item {
+      width: 100%; justify-content: space-between; border-radius: var(--radius-sm);
+      background: var(--surface); padding: 10px 12px; font-size: 13px;
+    }
 
+    /* Mini player */
     .audio-bar {
       position: fixed; bottom: 18px; right: 18px; z-index: 40;
       background: var(--surface-glass); backdrop-filter: saturate(180%) blur(20px);
@@ -170,8 +246,8 @@
     }
     .toast {
       position: fixed; top: 72px; right: 22px; z-index: 50;
-      background: var(--surface); border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
-      padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; max-width: 380px; box-shadow: var(--shadow);
+      background: var(--surface-2); border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
+      padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; max-width: 400px; box-shadow: var(--shadow);
     }
     canvas { width: 100%; height: 220px; display: block; }
 
@@ -186,11 +262,13 @@
   <nav>
     <div class="brand"><span class="brand-mark"></span>Fire's Studio</div>
     <div class="nav-actions">
+      <button class="btn-ghost btn-sm" onclick="openCmd()">⌘K</button>
       <button class="btn-ghost" onclick="setView('public')">Showroom</button>
       <button class="btn-primary" onclick="openReserved()">Area riservata</button>
     </div>
   </nav>
 
+  <!-- SHOWROOM PUBBLICO -->
   <main id="view-public" class="container">
     <section class="hero">
       <small>Fire's Studio • Catalogo</small>
@@ -201,15 +279,17 @@
     <div id="catalog-grid" class="grid"></div>
   </main>
 
+  <!-- LOGIN -->
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
       <h2 id="login-title" style="font-size:22px; letter-spacing:-0.02em;">Area riservata</h2>
-      <p id="login-copy" class="muted">Collega il tuo account Discord. Nessuna registrazione manuale richiesta: il ruolo viene verificato in automatico.</p>
+      <p id="login-copy" class="muted">Collega il tuo account Discord. Nessuna registrazione manuale: il ruolo viene verificato in automatico.</p>
       <button class="btn-primary" style="width:100%; padding:11px 16px; margin-top:6px;" onclick="startDiscordAuth()">Continua con Discord</button>
       <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="setView('public')">Torna allo showroom</button>
     </div>
   </main>
 
+  <!-- DASHBOARD RISERVATA -->
   <main id="view-reserved" class="container hidden">
     <div class="res-head">
       <div>
@@ -233,6 +313,7 @@
     <div id="tab-content"></div>
   </main>
 
+  <!-- MODALE STATO VENDITA -->
   <dialog id="status-modal">
     <form id="status-form" method="dialog">
       <h2 id="modal-title" style="font-size:17px; margin-bottom:6px;">Aggiorna vendita</h2>
@@ -248,6 +329,16 @@
     </form>
   </dialog>
 
+  <!-- COMMAND PALETTE (⌘K / Ctrl+K) -->
+  <dialog id="cmd-modal">
+    <input id="cmd-input" type="search" placeholder="Vai a una sezione o cerca sviluppatore..." oninput="renderCmdList()" style="margin-bottom:6px;" />
+    <div id="cmd-list" class="cmd-list"></div>
+    <div class="modal-actions" style="margin-top:12px;">
+      <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('cmd-modal').close()">Chiudi</button>
+    </div>
+  </dialog>
+
+  <!-- MINI PLAYER -->
   <div class="audio-bar">
     <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
     <span id="audio-track" class="muted" style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
@@ -268,7 +359,7 @@
       { title: 'Night Drive', url: '' }
     ];
     const KNOWN_USERS = {
-      '1229426956957782146': 'NicoReall007'
+      '1229426956957782146': { name: 'NicoReall007', avatar: '' }
     };
 
     let activeCategory = 'tutti';
@@ -279,6 +370,7 @@
     let catalogItems = [];
     let salesData = [];
     let payoutsData = [];
+    let developersDirectory = [];
     let auditData = [];
     let pendingStatusChange = null;
     let audioIdx = 0;
@@ -293,17 +385,40 @@
       return t;
     }
 
+    function currentPeriodLabel() {
+      const s = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
     function toast(msg, err = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.style.borderLeftColor = err ? 'var(--err)' : 'var(--ok)';
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
     }
 
-    function devName(id, fallback) {
-      return fallback || KNOWN_USERS[id] || `Dev (${String(id).slice(-4)})`;
+    function resolveDevMeta(id, fallbackName, fallbackAvatar) {
+      const key = String(id || '');
+      const fromDir = developersDirectory.find(d => String(d.discord_id || d.id) === key);
+      const fromKnown = KNOWN_USERS[key];
+      const name =
+        fromDir?.display_name ||
+        fromDir?.global_name ||
+        fromDir?.username ||
+        fallbackName ||
+        fromKnown?.name ||
+        `Utente #${key.slice(-4)}`;
+      const avatar = fromDir?.avatar_url || fromDir?.avatar || fallbackAvatar || fromKnown?.avatar || '';
+      return { id: key, name, avatar };
+    }
+
+    function avatarHtml(name, avatarUrl, lg = false) {
+      const cls = lg ? 'avatar avatar-lg' : 'avatar';
+      if (avatarUrl) return `<img class="${cls}" src="${avatarUrl}" alt="${name}" />`;
+      const initial = (name || '?').trim().charAt(0).toUpperCase();
+      return `<div class="${cls}">${initial}</div>`;
     }
 
     function setView(v) {
@@ -341,6 +456,49 @@
       document.getElementById('audio-mute').textContent = audioEl.muted ? 'Unmute' : 'Mute';
     }
 
+    /* Command Palette */
+    function openCmd() {
+      const dlg = document.getElementById('cmd-modal');
+      document.getElementById('cmd-input').value = '';
+      renderCmdList();
+      dlg.showModal();
+    }
+    function renderCmdList() {
+      const q = (document.getElementById('cmd-input').value || '').trim().toLowerCase();
+      const items = [
+        { label: 'Vai a Showroom pubblico', action: () => setView('public') }
+      ];
+      if (sessionUser) {
+        const isFounder = sessionUser.role === 'founder';
+        items.push({ label: 'Panoramica', action: () => { setView('reserved'); switchTab('overview'); } });
+        items.push({ label: isFounder ? 'Vendite in attesa' : 'Le mie vendite', action: () => { setView('reserved'); switchTab('pending'); } });
+        if (isFounder) {
+          items.push({ label: 'Profili sviluppatori', action: () => { setView('reserved'); switchTab('developers'); } });
+          items.push({ label: 'Payout', action: () => { setView('reserved'); switchTab('payouts'); } });
+          items.push({ label: 'Catalogo', action: () => { setView('reserved'); switchTab('catalog'); } });
+          items.push({ label: 'Audit log', action: () => { setView('reserved'); switchTab('audit'); } });
+          buildDeveloperProfiles().forEach(d => {
+            items.push({
+              label: `Profilo Dev: ${d.name} (${d.id})`,
+              action: () => { setView('reserved'); activeTab = 'developers'; selectedDevId = d.id; syncTabButtons(); renderTab(); }
+            });
+          });
+        }
+      }
+      const filtered = items.filter(i => !q || i.label.toLowerCase().includes(q));
+      const box = document.getElementById('cmd-list');
+      box.innerHTML = filtered.map((it, idx) =>
+        `<button class="cmd-item" data-idx="${idx}"><span>${it.label}</span><span class="muted small">↵</span></button>`
+      ).join('') || '<p class="muted small" style="padding:8px;">Nessun risultato.</p>';
+      box.querySelectorAll('.cmd-item').forEach((btn, idx) => {
+        btn.onclick = () => { document.getElementById('cmd-modal').close(); filtered[idx].action(); };
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+    });
+
+    /* Catalogo pubblico */
     function renderPills() {
       document.getElementById('category-pills').innerHTML = CATEGORIES.map(c => `
         <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">
@@ -353,8 +511,7 @@
     async function loadCatalog() {
       try {
         const res = await fetch(`${API_BASE}/api/catalog`);
-        const data = await res.json();
-        catalogItems = data.items || [];
+        catalogItems = (await res.json()).items || [];
       } catch {
         catalogItems = [];
       }
@@ -382,6 +539,7 @@
       `).join('');
     }
 
+    /* Auth */
     function startDiscordAuth() {
       const redirect = encodeURIComponent(window.location.href.split('#')[0]);
       window.location.href = `${API_BASE}/auth/discord?redirect=${redirect}`;
@@ -450,11 +608,16 @@
       `).join('');
     }
 
+    function syncTabButtons() {
+      document.querySelectorAll('#staff-tabs .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.tab === activeTab);
+      });
+    }
+
     function switchTab(tab, btn) {
       activeTab = tab;
       if (tab !== 'developers') selectedDevId = null;
-      document.querySelectorAll('#staff-tabs .pill').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      syncTabButtons();
       renderTab();
     }
 
@@ -463,7 +626,7 @@
         const res = await fetch(`${API_BASE}/health`);
         const d = await res.json();
         document.getElementById('health-dot').className = `dot ${d.bot ? 'ok' : 'bad'}`;
-        document.getElementById('health-text').textContent = d.bot ? 'Bot online • Backend attivo' : 'Backend attivo • Bot offline';
+        document.getElementById('health-text').textContent = d.bot ? 'Bot online • Backend attivo' : 'Backend attivo • Bot offline (i DM payout potrebbero non partire)';
       } catch {
         document.getElementById('health-dot').className = 'dot bad';
         document.getElementById('health-text').textContent = 'Backend non raggiungibile';
@@ -483,10 +646,15 @@
       if (payoutsRes && payoutsRes.ok) payoutsData = (await payoutsRes.json()).payouts || [];
 
       if (sessionUser.role === 'founder') {
-        const [catRes, auditRes] = await Promise.all([
+        const [devRes, catRes, auditRes] = await Promise.all([
+          fetch(`${API_BASE}/api/developers`, { headers }).catch(() => null),
           fetch(`${API_BASE}/api/catalog/all`, { headers }).catch(() => null),
           fetch(`${API_BASE}/api/audit-logs`, { headers }).catch(() => null)
         ]);
+        if (devRes && devRes.ok) {
+          const d = await devRes.json();
+          developersDirectory = d.developers || d.users || [];
+        }
         if (catRes && catRes.ok) catalogItems = (await catRes.json()).items || [];
         if (auditRes && auditRes.ok) auditData = (await auditRes.json()).logs || [];
       }
@@ -521,24 +689,20 @@
       const grossSum = validSales.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
       const pendingCount = mine.filter(s => s.status === 'pending').length;
 
-      const kpis = [
+      document.getElementById('kpi-row').innerHTML = [
         { lbl: 'In attesa', val: pendingCount },
         { lbl: 'Lordo valido', val: `${grossSum} R$` },
         { lbl: 'Credito in attesa', val: `${wallet.pending} R$` },
         { lbl: 'Disponibile da pagare', val: `${wallet.available} R$` },
         { lbl: 'Già pagato', val: `${wallet.paid} R$` }
-      ];
-      document.getElementById('kpi-row').innerHTML = kpis.map(k =>
-        `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div></div>`
-      ).join('');
+      ].map(k => `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div></div>`).join('');
     }
 
     function calcSplit(gross) {
       const g = Math.max(0, Math.round(Number(gross) || 0));
       const net = Math.round(g * 0.7);
       const hub = Math.round(net * 0.15);
-      const dev = net - hub;
-      return { g, net, hub, dev };
+      return { g, net, hub, dev: net - hub };
     }
 
     function renderCalculatorOutput() {
@@ -609,18 +773,26 @@
     function buildDeveloperProfiles() {
       const map = new Map();
       const now = Date.now();
+
+      for (const d of developersDirectory) {
+        const id = String(d.discord_id || d.id);
+        if (!id) continue;
+        const meta = resolveDevMeta(id, d.username, d.avatar_url);
+        map.set(id, {
+          id, name: meta.name, avatar: meta.avatar,
+          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
+        });
+      }
       for (const s of salesData) {
         const id = String(s.developer_discord_id);
+        const meta = resolveDevMeta(id, s.developer_name, s.developer_avatar);
         const e = map.get(id) || {
-          id, name: devName(id, s.developer_name),
+          id, name: meta.name, avatar: meta.avatar,
           total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
         };
         const ts = new Date(s.created_at || 0).getTime() || 0;
         if (ts > e.lastAt) e.lastAt = ts;
-        if (s.status !== 'rejected') {
-          e.total += 1;
-          e.gross += Number(s.gross_robux || 0);
-        }
+        if (s.status !== 'rejected') { e.total += 1; e.gross += Number(s.gross_robux || 0); }
         if (s.status === 'pending') e.pending += 1;
         if (['confirmed', 'available'].includes(s.status)) {
           e.approved += 1;
@@ -630,10 +802,13 @@
       }
       for (const p of payoutsData) {
         const id = String(p.developer_discord_id);
+        const meta = resolveDevMeta(id, p.developer_name, p.developer_avatar);
         const e = map.get(id) || {
-          id, name: devName(id),
+          id, name: meta.name, avatar: meta.avatar,
           total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
         };
+        const ts = new Date(p.created_at || 0).getTime() || 0;
+        if (ts > e.lastAt) e.lastAt = ts;
         e.paid += Number(p.amount_robux || 0);
         map.set(id, e);
       }
@@ -641,7 +816,16 @@
         ...d,
         available: Math.max(0, d.earned - d.paid),
         active: d.lastAt > 0 && (now - d.lastAt) <= 30 * 24 * 3600 * 1000
-      })).sort((a, b) => b.gross - a.gross);
+      })).sort((a, b) => b.gross - a.gross || b.paid - a.paid);
+    }
+
+    function fillAvailableForDev(period, amount, count) {
+      const pEl = document.getElementById('dp-period');
+      const aEl = document.getElementById('dp-amt');
+      const cEl = document.getElementById('dp-cnt');
+      if (pEl) pEl.value = period;
+      if (aEl) aEl.value = amount;
+      if (cEl) cEl.value = count;
     }
 
     function renderTab() {
@@ -650,7 +834,6 @@
       const myPayouts = isFounder ? payoutsData : payoutsData.filter(p => p.developer_discord_id === sessionUser.id);
       const box = document.getElementById('tab-content');
 
-      // 1. PANORAMICA GENERALE
       if (activeTab === 'overview') {
         box.innerHTML = `
           <div class="split-2">
@@ -671,7 +854,6 @@
         return;
       }
 
-      // 2. VENDITE IN ATTESA (default)
       if (activeTab === 'pending') {
         const months = Array.from(new Set(mine.map(s => (s.created_at || '').slice(0, 7)).filter(Boolean))).sort().reverse();
         box.innerHTML = `
@@ -713,7 +895,6 @@
         return;
       }
 
-      // 3. PROFILI SVILUPPATORI
       if (activeTab === 'developers' && isFounder) {
         const profiles = buildDeveloperProfiles();
         if (selectedDevId) {
@@ -721,12 +902,16 @@
           if (dev) {
             const devSales = salesData.filter(s => String(s.developer_discord_id) === dev.id);
             const devPayouts = payoutsData.filter(p => String(p.developer_discord_id) === dev.id);
+            const defPeriod = currentPeriodLabel();
             box.innerHTML = `
               <div class="panel" style="margin-bottom:16px;">
                 <div class="panel-head">
-                  <div>
-                    <h2>${dev.name} <span class="status ${dev.active ? 'st-active' : 'st-inactive'}" style="margin-left:8px;">${dev.active ? 'Attivo' : 'Inattivo'}</span></h2>
-                    <p class="small muted">Discord ID: <code>${dev.id}</code></p>
+                  <div class="dev-head">
+                    ${avatarHtml(dev.name, dev.avatar, true)}
+                    <div>
+                      <h2>${dev.name} <span class="status ${dev.active ? 'st-active' : 'st-inactive'}" style="margin-left:8px;">${dev.active ? 'Attivo' : 'Inattivo'}</span></h2>
+                      <code>${dev.id}</code>
+                    </div>
                   </div>
                   <button class="btn-ghost" onclick="selectedDevId=null;renderTab();">← Tutti i profili</button>
                 </div>
@@ -741,8 +926,11 @@
 
               <div class="split-form">
                 <div class="panel">
-                  <div class="panel-head"><h2>Invia pagamento</h2></div>
-                  <label>Periodo</label><input id="dp-period" placeholder="Dicembre 2026" />
+                  <div class="panel-head">
+                    <h2>Invia pagamento</h2>
+                    <button class="btn-sm btn-ghost" onclick="fillAvailableForDev('${defPeriod}', ${dev.available}, ${dev.approved})">Compila disponibile</button>
+                  </div>
+                  <label>Periodo</label><input id="dp-period" value="${defPeriod}" />
                   <label>Importo (R$)</label><input id="dp-amt" type="number" min="1" value="${dev.available || ''}" />
                   <label>Vendite incluse</label><input id="dp-cnt" type="number" min="0" value="${dev.approved}" />
                   <label>Riferimento prova</label><input id="dp-ref" placeholder="ID o link" />
@@ -762,7 +950,7 @@
                           <td><span class="status st-${s.status}">${s.status}</span></td>
                           <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
                         </tr>
-                      `).join('') || '<tr><td colspan="6" class="muted">Nessuna vendita.</td></tr>'}
+                      `).join('') || '<tr><td colspan="6" class="muted">Nessuna vendita registrata.</td></tr>'}
                     </tbody>
                   </table>
                 </div>
@@ -770,16 +958,17 @@
 
               <div class="table-wrap" style="margin-top:16px;">
                 <table>
-                  <thead><tr><th>Periodo</th><th class="num">Importo</th><th>Riferimento</th><th>Azioni</th></tr></thead>
+                  <thead><tr><th>Periodo</th><th class="num">Importo</th><th>Riferimento</th><th>Ricevuta</th><th>Azioni</th></tr></thead>
                   <tbody>
                     ${devPayouts.map(p => `
                       <tr>
                         <td>${p.period_label}</td>
                         <td class="num">${p.amount_robux} R$</td>
                         <td class="small muted">${p.receipt_ref || '—'}</td>
+                        <td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>
                         <td><button class="btn-sm btn-del" ${busyPayouts.has(String(p.id)) ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td>
                       </tr>
-                    `).join('') || '<tr><td colspan="4" class="muted">Nessun payout.</td></tr>'}
+                    `).join('') || '<tr><td colspan="5" class="muted">Nessun payout registrato.</td></tr>'}
                   </tbody>
                 </table>
               </div>
@@ -793,23 +982,27 @@
             ${profiles.map(d => `
               <article class="card card-clickable" onclick="selectedDevId='${d.id}';renderTab();">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <strong style="font-size:16px;">${d.name}</strong>
+                  <div class="dev-head">
+                    ${avatarHtml(d.name, d.avatar)}
+                    <div>
+                      <strong style="font-size:15px;">${d.name}</strong>
+                      <div><code>${d.id}</code></div>
+                    </div>
+                  </div>
                   <span class="status ${d.active ? 'st-active' : 'st-inactive'}">${d.active ? 'Attivo' : 'Inattivo'}</span>
                 </div>
-                <div class="small muted"><code>${d.id}</code></div>
                 <dl class="kv-list">
                   <dt>In attesa</dt><dd>${d.pending}</dd>
                   <dt>Lordo</dt><dd>${d.gross} R$</dd>
                   <dt>Disponibile</dt><dd>${d.available} R$</dd>
                 </dl>
               </article>
-            `).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore registrato.</p></div>'}
+            `).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore trovato.</p></div>'}
           </div>
         `;
         return;
       }
 
-      // 4. PAYOUT (con Elimina)
       if (activeTab === 'payouts') {
         box.innerHTML = `
           <div class="${isFounder ? 'split-form' : ''}">
@@ -817,7 +1010,7 @@
               <div class="panel">
                 <div class="panel-head"><h2>Registra payout mensile</h2></div>
                 <label>Dev Discord ID</label><input id="p-dev" placeholder="1229426956957782146" />
-                <label>Periodo</label><input id="p-period" placeholder="Dicembre 2026" />
+                <label>Periodo</label><input id="p-period" value="${currentPeriodLabel()}" />
                 <label>Importo (R$)</label><input id="p-amt" type="number" min="1" />
                 <label>Vendite incluse</label><input id="p-cnt" type="number" min="0" value="0" />
                 <label>Riferimento prova</label><input id="p-ref" placeholder="ID o link" />
@@ -839,11 +1032,12 @@
                 </thead>
                 <tbody>
                   ${myPayouts.map(p => {
+                    const meta = resolveDevMeta(p.developer_discord_id, p.developer_name, p.developer_avatar);
                     const locked = busyPayouts.has(String(p.id));
                     return `
                       <tr>
                         <td>${p.period_label}</td>
-                        ${isFounder ? `<td><code>${p.developer_discord_id}</code></td>` : ''}
+                        ${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${p.developer_discord_id}</code></td>` : ''}
                         <td class="num">${p.amount_robux} R$</td>
                         <td class="num">${p.sales_count}</td>
                         <td class="small muted">${p.dm_status || '—'}</td>
@@ -860,7 +1054,6 @@
         return;
       }
 
-      // 5. CATALOGO
       if (activeTab === 'catalog' && isFounder) {
         box.innerHTML = `
           <div class="split-form">
@@ -898,7 +1091,6 @@
         return;
       }
 
-      // 6. AUDIT LOG
       if (activeTab === 'audit' && isFounder) {
         box.innerHTML = `
           <div class="table-wrap">
@@ -926,12 +1118,12 @@
       const q = (document.getElementById('search-sales')?.value || '').trim().toLowerCase();
       const st = document.getElementById('filter-status')?.value || 'pending';
       const mo = document.getElementById('filter-month')?.value || 'all';
-
       return mine.filter(s => {
         if (st !== 'all' && s.status !== st) return false;
         if (mo !== 'all' && !(s.created_at || '').startsWith(mo)) return false;
         if (!q) return true;
-        return `${s.id} ${s.developer_discord_id} ${s.buyer_username || ''} ${s.product || ''}`.toLowerCase().includes(q);
+        const meta = resolveDevMeta(s.developer_discord_id, s.developer_name);
+        return `${s.id} ${meta.name} ${s.developer_discord_id} ${s.buyer_username || ''} ${s.product || ''}`.toLowerCase().includes(q);
       });
     }
 
@@ -940,13 +1132,13 @@
       const rows = getFilteredSales();
       const tbody = document.getElementById('sales-tbody');
       if (!tbody) return;
-
       tbody.innerHTML = rows.map((s, idx) => {
+        const meta = resolveDevMeta(s.developer_discord_id, s.developer_name, s.developer_avatar);
         const locked = busySales.has(String(s.id));
         return `
           <tr>
             <td title="${s.id}" class="muted">#${rows.length - idx}</td>
-            ${isFounder ? `<td>${devName(s.developer_discord_id, s.developer_name)}</td>` : ''}
+            ${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}
             <td>${s.buyer_username || '—'}</td>
             <td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td>
             <td class="num">${s.gross_robux} R$</td>
@@ -1007,7 +1199,7 @@
         toast(`Vendita aggiornata: ${status}`);
         await refreshReserved();
       } catch (err) {
-        toast(err.message, true);
+        toast(`Errore aggiornamento vendita: ${err.message}`, true);
       } finally {
         busySales.delete(key);
       }
@@ -1028,14 +1220,16 @@
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` }
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const txt = await res.text().catch(() => '');
+        let data = {};
+        try { data = JSON.parse(txt); } catch {}
+        if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
         salesData = salesData.filter(s => String(s.id) !== key);
         toast('Vendita eliminata definitivamente.');
         renderKpisAndAlert();
         renderSalesRows();
       } catch (err) {
-        toast(err.message, true);
+        toast(`Impossibile eliminare vendita: ${err.message}`, true);
       } finally {
         busySales.delete(key);
         renderSalesRows();
@@ -1057,14 +1251,16 @@
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` }
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const txt = await res.text().catch(() => '');
+        let data = {};
+        try { data = JSON.parse(txt); } catch {}
+        if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
         payoutsData = payoutsData.filter(x => String(x.id) !== key);
         toast('Payout eliminato.');
         renderKpisAndAlert();
         renderTab();
       } catch (err) {
-        toast(err.message, true);
+        toast(`Impossibile eliminare payout: ${err.message}`, true);
       } finally {
         busyPayouts.delete(key);
         renderTab();
@@ -1073,16 +1269,18 @@
 
     async function sendPayoutPayload(payload) {
       const token = getAuthToken();
-      const res = await fetch(`${API_BASE}/api/payouts`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) {
+      try {
+        const res = await fetch(`${API_BASE}/api/payouts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         toast('Payout registrato e DM inviato.');
         await refreshReserved();
-      } else {
-        toast('Errore invio payout.', true);
+      } catch (err) {
+        toast(`Errore invio payout: ${err.message}`, true);
       }
     }
 
@@ -1140,10 +1338,11 @@
     function downloadReceipt(id) {
       const p = payoutsData.find(x => String(x.id) === String(id));
       if (!p) return;
+      const meta = resolveDevMeta(p.developer_discord_id, p.developer_name);
       const txt = [
         "FIRE'S STUDIO — RICEVUTA PAYOUT NEXUS",
         `Periodo: ${p.period_label}`,
-        `Sviluppatore ID: ${p.developer_discord_id}`,
+        `Sviluppatore: ${meta.name} (${p.developer_discord_id})`,
         `Importo: ${p.amount_robux} Robux`,
         `Vendite incluse: ${p.sales_count}`,
         `Riferimento: ${p.receipt_ref || 'N/D'}`,
