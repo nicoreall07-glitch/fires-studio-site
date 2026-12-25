@@ -117,8 +117,11 @@
     .org-tier { display: flex; flex-direction: column; gap: 12px; }
     .org-tier-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
     .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .org-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .org-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .org-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .org-role { font-size: 11px; font-weight: 600; color: var(--ok); text-transform: uppercase; letter-spacing: 0.05em; }
+    .rbx-link { color: var(--text); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.3); }
+    .rbx-link:hover { border-bottom-color: var(--text); }
 
     .dev-head { display: flex; align-items: center; gap: 12px; }
     .avatar {
@@ -182,7 +185,7 @@
     th { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
     .status { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
-    .st-pending { background: rgba(255,214,10,0.14); color: var(--warn); }
+    .st-pending, .st-vacation { background: rgba(255,214,10,0.14); color: var(--warn); }
     .st-confirmed, .st-available, .st-active { background: rgba(48,209,88,0.14); color: var(--ok); }
     .st-disputed, .st-rejected, .st-inactive { background: rgba(255,69,58,0.14); color: var(--err); }
 
@@ -368,6 +371,11 @@
     const KNOWN_USERS = {
       '1229426956957782146': { name: 'NicoReall007', avatar: '' }
     };
+    const WORK_STATUS_LABELS = {
+      active: 'Attivo',
+      vacation: 'In ferie',
+      inactive: 'Inattivo'
+    };
 
     let activeCategory = 'tutti';
     let activeTab = 'overview';
@@ -428,6 +436,11 @@
       return `<div class="${cls}">${initial}</div>`;
     }
 
+    function workStatusBadge(status) {
+      const safe = ['active', 'vacation', 'inactive'].includes(status) ? status : 'active';
+      return `<span class="status st-${safe}">${WORK_STATUS_LABELS[safe]}</span>`;
+    }
+
     function setView(v) {
       ['public', 'login', 'reserved'].forEach(id =>
         document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v)
@@ -446,23 +459,32 @@
         if (res.ok) data = await res.json();
       } catch {}
 
-      const renderCard = (m, roleLabel) => `
-        <article class="org-card">
-          <div class="org-role">${roleLabel}</div>
-          <div class="dev-head" style="margin-top:4px;">
-            ${avatarHtml(m.name, m.avatar_url)}
-            <div>
-              <strong style="font-size:15px;">${m.name}</strong>
-              ${m.roblox_username
-                ? `<div class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-                     ${m.roblox_avatar_url ? `<img src="${m.roblox_avatar_url}" alt="${m.roblox_username}" style="width:16px;height:16px;border-radius:4px;" />` : ''}
-                     Roblox: ${m.roblox_username}
-                   </div>`
-                : `<div class="small muted">Roblox non collegato</div>`}
+      const renderCard = (m, roleLabel) => {
+        const rbxProfileUrl = m.roblox_id ? `https://www.roblox.com/users/${encodeURIComponent(m.roblox_id)}/profile` : '';
+        return `
+          <article class="org-card">
+            <div class="org-top">
+              <span class="org-role">${roleLabel}</span>
+              ${workStatusBadge(m.work_status)}
             </div>
-          </div>
-        </article>
-      `;
+            <div class="dev-head">
+              ${avatarHtml(m.name, m.avatar_url)}
+              <div>
+                <strong style="font-size:15px;">${m.name}</strong>
+                ${m.roblox_username
+                  ? `<div class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+                       ${m.roblox_avatar_url ? `<img src="${m.roblox_avatar_url}" alt="${m.roblox_username}" style="width:16px;height:16px;border-radius:4px;" />` : ''}
+                       Roblox: ${rbxProfileUrl
+                         ? `<a class="rbx-link" href="${rbxProfileUrl}" target="_blank" rel="noopener noreferrer">${m.roblox_username}</a>`
+                         : m.roblox_username}
+                     </div>`
+                  : `<div class="small muted">Roblox non collegato</div>`}
+                ${m.status_note ? `<div class="small muted" style="margin-top:3px;">${m.status_note}</div>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      };
 
       el.innerHTML = `
         <div class="org-tier">
@@ -517,7 +539,7 @@
         { label: 'Showroom pubblico', action: goShowroom },
         { label: 'Chi siamo & Organigramma', action: goAbout }
       ];
-      if (sessionUser) {
+      if (sessionUser && ['founder', 'developer'].includes(sessionUser.role)) {
         const isFounder = sessionUser.role === 'founder';
         items.push({ label: 'Panoramica', action: () => { setView('reserved'); switchTab('overview'); } });
         items.push({ label: isFounder ? 'Vendite in attesa' : 'Le mie vendite', action: () => { setView('reserved'); switchTab('pending'); } });
@@ -627,6 +649,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         sessionUser.roblox_username = data.roblox.roblox_username;
+        sessionUser.roblox_id = data.roblox.roblox_id;
         sessionUser.roblox_avatar_url = data.roblox.roblox_avatar_url;
         document.getElementById('res-user').textContent =
           `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()} • Roblox: ${sessionUser.roblox_username}`;
@@ -635,6 +658,27 @@
         await refreshReserved();
       } catch (err) {
         toast(`Errore collegamento Roblox: ${err.message}`, true);
+      }
+    }
+
+    async function updateDevStatus(devId) {
+      if (sessionUser?.role !== 'founder') return;
+      const workStatus = document.getElementById('dev-work-status')?.value || 'active';
+      const statusNote = (document.getElementById('dev-status-note')?.value || '').trim();
+      const token = getAuthToken();
+      try {
+        const res = await fetch(`${API_BASE}/api/developers/${encodeURIComponent(devId)}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ workStatus, statusNote })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        toast(`Stato aggiornato: ${WORK_STATUS_LABELS[workStatus]}`);
+        await loadOrgChart();
+        await refreshReserved();
+      } catch (err) {
+        toast(`Errore aggiornamento stato: ${err.message}`, true);
       }
     }
 
@@ -822,19 +866,26 @@
 
     function buildDeveloperProfiles() {
       const map = new Map();
-      const now = Date.now();
       for (const d of developersDirectory) {
         const id = String(d.discord_id || d.id);
         if (!id) continue;
         const meta = resolveDevMeta(id, d.username, d.avatar_url);
-        map.set(id, { id, name: meta.name, avatar: meta.avatar, roblox: d.roblox_username || '', robloxAvatar: d.roblox_avatar_url || '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0 });
+        map.set(id, {
+          id,
+          name: meta.name,
+          avatar: meta.avatar,
+          roblox: d.roblox_username || '',
+          robloxId: d.roblox_id || '',
+          robloxAvatar: d.roblox_avatar_url || '',
+          work_status: ['active', 'vacation', 'inactive'].includes(d.work_status) ? d.work_status : 'active',
+          status_note: d.status_note || '',
+          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0
+        });
       }
       for (const s of salesData) {
         const id = String(s.developer_discord_id);
         const meta = resolveDevMeta(id, s.developer_name, s.developer_avatar);
-        const e = map.get(id) || { id, name: meta.name, avatar: meta.avatar, roblox: '', robloxAvatar: '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0 };
-        const ts = new Date(s.created_at || 0).getTime() || 0;
-        if (ts > e.lastAt) e.lastAt = ts;
+        const e = map.get(id) || { id, name: meta.name, avatar: meta.avatar, roblox: '', robloxId: '', robloxAvatar: '', work_status: 'active', status_note: '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
         if (s.status !== 'rejected') { e.total += 1; e.gross += Number(s.gross_robux || 0); }
         if (s.status === 'pending') e.pending += 1;
         if (['confirmed', 'available'].includes(s.status)) { e.approved += 1; e.earned += Number(s.dev_share_robux || 0); }
@@ -843,16 +894,13 @@
       for (const p of payoutsData) {
         const id = String(p.developer_discord_id);
         const meta = resolveDevMeta(id, p.developer_name, p.developer_avatar);
-        const e = map.get(id) || { id, name: meta.name, avatar: meta.avatar, roblox: '', robloxAvatar: '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0 };
-        const ts = new Date(p.created_at || 0).getTime() || 0;
-        if (ts > e.lastAt) e.lastAt = ts;
+        const e = map.get(id) || { id, name: meta.name, avatar: meta.avatar, roblox: '', robloxId: '', robloxAvatar: '', work_status: 'active', status_note: '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
         e.paid += Number(p.amount_robux || 0);
         map.set(id, e);
       }
       return Array.from(map.values()).map(d => ({
         ...d,
-        available: Math.max(0, d.earned - d.paid),
-        active: d.lastAt > 0 && (now - d.lastAt) <= 30 * 24 * 3600 * 1000
+        available: Math.max(0, d.earned - d.paid)
       })).sort((a, b) => b.gross - a.gross || b.paid - a.paid);
     }
 
@@ -922,11 +970,20 @@
                   <div class="dev-head">
                     ${avatarHtml(dev.name, dev.avatar, true)}
                     <div>
-                      <h2>${dev.name} <span class="status ${dev.active ? 'st-active' : 'st-inactive'}" style="margin-left:8px;">${dev.active ? 'Attivo' : 'Inattivo'}</span></h2>
+                      <h2>${dev.name} ${workStatusBadge(dev.work_status)}</h2>
                       <div class="small muted">${dev.roblox ? `Roblox: ${dev.roblox}` : 'Roblox non collegato'} • <code>${dev.id}</code></div>
                     </div>
                   </div>
                   <button class="btn-ghost" onclick="selectedDevId=null;renderTab();">← Tutti i profili</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+                  <select id="dev-work-status" style="width:auto;margin-bottom:0;">
+                    <option value="active" ${dev.work_status === 'active' ? 'selected' : ''}>Attivo</option>
+                    <option value="vacation" ${dev.work_status === 'vacation' ? 'selected' : ''}>In ferie</option>
+                    <option value="inactive" ${dev.work_status === 'inactive' ? 'selected' : ''}>Inattivo</option>
+                  </select>
+                  <input id="dev-status-note" type="text" placeholder="Nota (es. rientra il 05/01)" value="${dev.status_note || ''}" style="width:240px;margin-bottom:0;" />
+                  <button class="btn-sm btn-primary" onclick="updateDevStatus('${dev.id}')">Salva stato</button>
                 </div>
                 <div class="kpi-grid" style="margin-bottom:0;">
                   <div class="kpi"><div class="lbl">Vendite valide</div><div class="val">${dev.total}</div></div>
@@ -961,8 +1018,9 @@
           <article class="card card-clickable" onclick="selectedDevId='${d.id}';renderTab();">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <div class="dev-head">${avatarHtml(d.name, d.avatar)}<div><strong style="font-size:15px;">${d.name}</strong><div class="small muted">${d.roblox ? `Roblox: ${d.roblox}` : `ID ${d.id}`}</div></div></div>
-              <span class="status ${d.active ? 'st-active' : 'st-inactive'}">${d.active ? 'Attivo' : 'Inattivo'}</span>
+              ${workStatusBadge(d.work_status)}
             </div>
+            ${d.status_note ? `<div class="small muted">${d.status_note}</div>` : ''}
             <dl class="kv-list"><dt>In attesa</dt><dd>${d.pending}</dd><dt>Lordo</dt><dd>${d.gross} R$</dd><dt>Disponibile</dt><dd>${d.available} R$</dd></dl>
           </article>`).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore trovato.</p></div>'}</div>`;
         return;
