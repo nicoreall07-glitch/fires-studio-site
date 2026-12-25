@@ -6,161 +6,446 @@
   <title>Fire's Studio • Showroom & NEXUS</title>
   <style>
     :root {
-      --bg: #121316;
-      --surface: #191b1f;
-      --surface-2: #22252b;
-      --border: #2c3038;
-      --text: #eceef2;
-      --muted: #98a0ad;
-      --accent: #d97736;
-      --accent-hover: #e38648;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --surface-glass: rgba(28, 28, 30, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f5f7;
+      --muted: #8e8e93;
+      --accent: #f5f5f7;
+      --accent-ink: #000000;
+      --ok: #30d158;
+      --warn: #ffd60a;
+      --err: #ff453a;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; font-size: 14px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
     .hidden { display: none !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
 
-    /* Topbar */
+    /* Navbar stile Apple */
     nav {
-      position: sticky; top: 0; z-index: 30;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.04em; font-size: 14px; }
-    .brand-mark { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 16px;
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Bottoni */
     button, .btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
     }
-    button:hover, .btn:hover { border-color: #454c59; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #111214; }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-ghost { background: transparent; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
-    .btn-ok { background: rgba(34,197,94,.12); color: #4ade80; border-color: rgba(34,197,94,.3); }
-    .btn-err { background: rgba(239,68,68,.12); color: #f87171; border-color: rgba(239,68,68,.3); }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 96px; }
+    button:hover, .btn:hover { background: #3a3a3c; }
+    button:active, .btn:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Hero editoriale */
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #e5e5ea; }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .btn-sm { padding: 5px 12px; font-size: 12px; }
+    .btn-ok { background: rgba(48, 209, 88, 0.14); color: var(--ok); }
+    .btn-ok:hover { background: rgba(48, 209, 88, 0.24); }
+    .btn-err { background: rgba(255, 69, 58, 0.14); color: var(--err); }
+    .btn-err:hover { background: rgba(255, 69, 58, 0.24); }
+    .btn-del {
+      background: rgba(255, 69, 58, 0.18);
+      color: #ff6961;
+      border: 1px solid rgba(255, 69, 58, 0.35);
+    }
+    .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 110px;
+    }
+
+    /* Hero minimale */
     .hero {
-      border: 1px solid var(--border); border-radius: 10px;
-      background: var(--surface); padding: 36px 28px; margin-bottom: 22px;
+      text-align: center;
+      padding: 56px 24px 44px;
+      margin-bottom: 24px;
     }
-    .hero small { color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 11px; }
-    .hero h1 { font-size: clamp(1.8rem, 3.8vw, 2.7rem); font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 10px; }
-    .hero p { color: var(--muted); max-width: 640px; }
+    .hero small {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 12px auto 14px;
+      max-width: 720px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
 
-    /* Filtri */
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-    .pill {
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    /* Segmented pills */
+    .pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
     }
-    .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
 
     /* Catalogo */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
     .card-thumb {
-      width: 100%; height: 144px; border-radius: 6px; object-fit: cover;
-      background: var(--surface-2); border: 1px solid var(--border);
+      width: 100%;
+      height: 160px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background: var(--surface-2);
     }
-    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
-    .tag { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; }
+    .meta-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tag {
+      background: var(--surface-2);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
 
-    /* Reserved header & layout */
+    /* Area riservata */
     .res-head {
-      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;
-      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
     }
-    .status-line { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .res-head h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
     .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--muted); }
     .dot.ok { background: var(--ok); }
     .dot.bad { background: var(--err); }
 
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .tabs .pill {
+      background: transparent;
+      border: none;
+      padding: 7px 15px;
+    }
+    .tabs .pill.active {
+      background: var(--text);
+      color: var(--bg);
+    }
 
     .alert {
-      border: 1px solid rgba(245,158,11,.4); background: rgba(245,158,11,.08);
-      padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px;
+      border: 1px solid rgba(255, 214, 10, 0.35);
+      background: rgba(255, 214, 10, 0.1);
+      color: var(--warn);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      font-size: 13px;
     }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
     }
-    .kpi { padding: 14px 16px; border-right: 1px solid var(--border); }
-    .kpi:last-child { border-right: 0; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
     .kpi .lbl { font-size: 12px; color: var(--muted); }
-    .kpi .val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 4px; }
-
-    .split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
-    .split-form { display: grid; grid-template-columns: 330px 1fr; gap: 14px; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .panel-head h2, .panel-head h3 { font-size: 14px; font-weight: 700; }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 10px; border-radius: 6px; font-size: 13px; margin-bottom: 10px;
+    .kpi .val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
     }
+
+    .split-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+    .split-form { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .panel-head h2, .panel-head h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--border-strong); }
     .filters input, .filters select { margin-bottom: 0; width: auto; }
     .filters input[type="search"] { flex: 1; min-width: 240px; }
 
-    .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; margin-top: 6px; }
     .kv-list dt { color: var(--muted); font-size: 13px; }
-    .kv-list dd { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; }
+    .kv-list dd { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; }
 
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; min-width: 760px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: middle; }
-    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
-    .status { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .st-pending { background: rgba(245,158,11,.15); color: #fbbf24; }
-    .st-confirmed, .st-available { background: rgba(34,197,94,.15); color: #4ade80; }
-    .st-disputed, .st-rejected { background: rgba(239,68,68,.15); color: #f87171; }
+    .status {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .st-pending { background: rgba(255, 214, 10, 0.14); color: var(--warn); }
+    .st-confirmed, .st-available { background: rgba(48, 209, 88, 0.14); color: var(--ok); }
+    .st-disputed, .st-rejected { background: rgba(255, 69, 58, 0.14); color: var(--err); }
 
     /* Modal */
     dialog {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 20px; max-width: 440px; width: 100%; margin: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 440px;
+      width: 92%;
+      margin: auto;
+      box-shadow: var(--shadow);
     }
-    dialog::backdrop { background: rgba(0,0,0,.65); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
-    /* Mini player */
+    /* Mini player vetro satinato */
     .audio-bar {
-      position: fixed; bottom: 14px; right: 14px; z-index: 40;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      box-shadow: var(--shadow);
     }
+
     .toast {
-      position: fixed; top: 68px; right: 20px; z-index: 50;
-      background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      padding: 10px 14px; border-radius: 8px; font-size: 13px; max-width: 380px;
+      position: fixed;
+      top: 72px;
+      right: 22px;
+      z-index: 50;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--ok);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      max-width: 380px;
+      box-shadow: var(--shadow);
     }
+
     canvas { width: 100%; height: 220px; display: block; }
 
     @media (max-width: 900px) {
       .split-2, .split-form { grid-template-columns: 1fr; }
-      .kpi { border-right: 0; border-bottom: 1px solid var(--border); }
+      nav { padding: 12px 16px; }
+      .container { padding: 28px 16px 100px; }
     }
   </style>
 </head>
@@ -178,7 +463,7 @@
     <section class="hero">
       <small>Fire's Studio • Catalogo</small>
       <h1>Asset e sistemi per server Roblox.</h1>
-      <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Filtra per categoria e apri un ticket su Discord per procedere.</p>
+      <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Scegli la categoria e apri un ticket su Discord.</p>
     </section>
 
     <div id="category-pills" class="pills"></div>
@@ -187,11 +472,11 @@
 
   <!-- LOGIN / BLOCCO RUOLI -->
   <main id="view-login" class="container hidden">
-    <div class="card" style="max-width:440px; margin:48px auto;">
-      <h2 id="login-title">Area riservata</h2>
-      <p id="login-copy" class="muted">Collega il tuo account Discord. L'accesso è consentito solo ai membri del Team di sviluppo e al Founder.</p>
-      <button class="btn-primary" style="justify-content:center;" onclick="startDiscordAuth()">Continua con Discord</button>
-      <button class="btn-ghost" style="justify-content:center;" onclick="setView('public')">Torna allo showroom</button>
+    <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
+      <h2 id="login-title" style="font-size:22px; letter-spacing:-0.02em;">Area riservata</h2>
+      <p id="login-copy" class="muted">Collega il tuo account Discord. L'accesso è consentito solo al Team di sviluppo e al Founder.</p>
+      <button class="btn-primary" style="width:100%; padding:11px 16px; margin-top:6px;" onclick="startDiscordAuth()">Continua con Discord</button>
+      <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="setView('public')">Torna allo showroom</button>
     </div>
   </main>
 
@@ -222,8 +507,8 @@
   <!-- MODALE CONFERMA STATO VENDITA (SOLO FOUNDER) -->
   <dialog id="status-modal">
     <form id="status-form" method="dialog">
-      <h2 id="modal-title" style="font-size:16px; margin-bottom:6px;">Aggiorna vendita</h2>
-      <p id="modal-summary" class="small muted" style="margin-bottom:12px;"></p>
+      <h2 id="modal-title" style="font-size:17px; margin-bottom:6px;">Aggiorna vendita</h2>
+      <p id="modal-summary" class="small muted" style="margin-bottom:14px;"></p>
       <label>Nota visibile al dev (finisce sull'embed Discord)</label>
       <textarea id="founder-note-input" rows="2" placeholder="Opzionale"></textarea>
       <label>Nota privata (solo Founder)</label>
@@ -238,7 +523,7 @@
   <!-- MINI PLAYER -->
   <div class="audio-bar">
     <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
-    <span id="audio-track" class="muted" style="max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
+    <span id="audio-track" class="muted" style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
     <button class="btn-sm" onclick="nextTrack()">Next</button>
     <button class="btn-sm" id="audio-mute" onclick="toggleMute()">Mute</button>
   </div>
@@ -369,8 +654,8 @@
             <span class="tag">${item.category}</span>
             ${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
           </div>
-          <h3>${item.title}</h3>
-          <div style="color:var(--accent); font-weight:700;">${item.price || 'Ticket'}</div>
+          <h3 style="font-size:16px; letter-spacing:-0.015em;">${item.title}</h3>
+          <div style="color:var(--muted); font-weight:600;">${item.price || 'Ticket'}</div>
         </article>
       `).join('');
     }
@@ -523,17 +808,18 @@
         alertEl.classList.add('hidden');
       }
 
-      const grossSum = mine.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
+      const validSales = mine.filter(s => s.status !== 'rejected');
+      const grossSum = validSales.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
       const kpis = isFounder
         ? [
-            { lbl: 'Vendite totali', val: mine.length },
+            { lbl: 'Vendite valide', val: validSales.length },
             { lbl: 'Lordo registrato', val: `${grossSum} R$` },
             { lbl: 'In attesa (dev)', val: `${wallet.pending} R$` },
             { lbl: 'Disponibile da pagare', val: `${wallet.available} R$` },
             { lbl: 'Già pagato', val: `${wallet.paid} R$` }
           ]
         : [
-            { lbl: 'Le tue vendite', val: mine.length },
+            { lbl: 'Le tue vendite', val: validSales.length },
             { lbl: 'Totale venduto (lordo)', val: `${grossSum} R$` },
             { lbl: 'Credito in attesa', val: `${wallet.pending} R$` },
             { lbl: 'Credito disponibile', val: `${wallet.available} R$` },
@@ -591,7 +877,7 @@
       const padL = 44, padR = 14, padT = 14, padB = 26;
       const plotW = w - padL - padR, plotH = h - padT - padB;
 
-      ctx.strokeStyle = '#2c3038';
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
       ctx.beginPath();
       ctx.moveTo(padL, padT + plotH);
       ctx.lineTo(padL + plotW, padT + plotH);
@@ -599,7 +885,7 @@
 
       const draw = (key, color) => {
         ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         series.forEach((pt, idx) => {
           const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
@@ -608,15 +894,15 @@
         });
         ctx.stroke();
       };
-      draw('gross', '#eceef2');
-      draw('dev', '#22c55e');
-      draw('hub', '#d97736');
+      draw('gross', '#f5f5f7');
+      draw('dev', '#30d158');
+      draw('hub', '#8e8e93');
 
-      ctx.fillStyle = '#98a0ad';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#8e8e93';
+      ctx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
       series.forEach((pt, idx) => {
         const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
-        ctx.fillText(pt.m.slice(5), x - 12, h - 8);
+        ctx.fillText(pt.m.slice(5), x - 10, h - 8);
       });
     }
 
@@ -705,7 +991,7 @@
                 <label>Importo (R$)</label><input id="p-amt" type="number" min="1" />
                 <label>Vendite incluse</label><input id="p-cnt" type="number" min="0" value="0" />
                 <label>Riferimento prova</label><input id="p-ref" placeholder="ID o link" />
-                <button class="btn-primary" onclick="sendPayout()">Invia Payout</button>
+                <button class="btn-primary" style="width:100%;" onclick="sendPayout()">Invia Payout</button>
               </div>
             ` : ''}
             <div class="table-wrap">
@@ -742,6 +1028,7 @@
       if (activeTab === 'developers' && isFounder) {
         const map = new Map();
         for (const s of salesData) {
+          if (s.status === 'rejected') continue;
           const id = s.developer_discord_id;
           const e = map.get(id) || { id, total: 0, approved: 0, gross: 0, earned: 0, paid: 0 };
           e.total += 1;
@@ -792,7 +1079,7 @@
               <select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select>
               <label>Prezzo</label><input id="c-price" placeholder="500 R$" />
               <label>URL Immagine</label><input id="c-img" placeholder="https://..." />
-              <button class="btn-primary" onclick="saveCatalogItem()">Pubblica</button>
+              <button class="btn-primary" style="width:100%;" onclick="saveCatalogItem()">Pubblica</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -865,7 +1152,7 @@
         const locked = busySales.has(String(s.id));
         return `
           <tr>
-            <td title="${s.id}">#${rows.length - idx}</td>
+            <td title="${s.id}" class="muted">#${rows.length - idx}</td>
             ${isFounder ? `<td>${devName(s.developer_discord_id, s.developer_name)}</td>` : ''}
             <td>${s.buyer_username || '—'}</td>
             <td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td>
@@ -874,10 +1161,12 @@
             <td><span class="status st-${s.status}">${s.status}</span></td>
             <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
             ${isFounder ? `
-              <td style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button>
-                <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button>
-                <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button>
+              <td>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button>
+                  <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button>
+                  <button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button>
+                </div>
               </td>
             ` : ''}
           </tr>
@@ -942,7 +1231,7 @@
 
       const sale = salesData.find(s => String(s.id) === key);
       const label = sale ? `${sale.product} (${sale.gross_robux} R$)` : `#${key}`;
-      if (!confirm(`Eliminare definitivamente la vendita ${label}? L'azione resterà nell'audit log.`)) return;
+      if (!confirm(`Eliminare definitivamente la vendita ${label}?\nNon concorrerà più a nessun calcolo.`)) return;
 
       const token = getAuthToken();
       busySales.add(key);
@@ -957,7 +1246,7 @@
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
         salesData = salesData.filter(s => String(s.id) !== key);
-        toast('Vendita eliminata.');
+        toast('Vendita eliminata definitivamente.');
         renderKpisAndAlert();
         renderSalesRows();
       } catch (err) {
