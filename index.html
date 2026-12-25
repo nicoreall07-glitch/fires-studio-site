@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fire's Studio • Showroom & NEXUS</title>
+  <title>Fire's Studio • Showroom & Area Riservata</title>
   <style>
     :root {
       --bg: #000000;
@@ -20,7 +20,6 @@
       --ok: #30d158;
       --warn: #ffd60a;
       --err: #ff453a;
-      --blue: #0a84ff;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -35,59 +34,30 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.45;
-      font-size: 14px;
-    }
-
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; font-size: 14px; }
     .hidden { display: none !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
 
-    /* Navbar vetro satinato */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: var(--surface-glass);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
     .brand-mark { width: 9px; height: 9px; border-radius: 99px; background: var(--text); }
     .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    /* Bottoni */
     button, .btn {
-      background: var(--surface-3);
-      color: var(--text);
-      border: 1px solid transparent;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      background: var(--surface-3); color: var(--text); border: 1px solid transparent;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: background 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
     }
     button:hover, .btn:hover { background: #3a3a3c; }
@@ -99,48 +69,28 @@
     .btn-ghost:hover { background: rgba(255,255,255,0.08); }
     .btn-sm { padding: 5px 12px; font-size: 12px; }
     .btn-ok { background: rgba(48,209,88,0.14); color: var(--ok); }
-    .btn-ok:hover { background: rgba(48,209,88,0.24); }
     .btn-err { background: rgba(255,69,58,0.14); color: var(--err); }
-    .btn-err:hover { background: rgba(255,69,58,0.24); }
-    .btn-del {
-      background: rgba(255,69,58,0.18);
-      color: #ff6961;
-      border-color: rgba(255,69,58,0.35);
-    }
+    .btn-del { background: rgba(255,69,58,0.18); color: #ff6961; border-color: rgba(255,69,58,0.35); }
     .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 36px 24px 110px; }
 
-    /* Hero pubblico */
-    .hero { text-align: center; padding: 52px 20px 36px; margin-bottom: 20px; }
+    .hero { text-align: center; padding: 48px 20px 32px; margin-bottom: 16px; }
     .hero small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
-    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 720px; }
-    .hero p { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 760px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
 
     .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
     .pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
     }
-    .pill:hover { color: var(--text); border-color: var(--border-strong); }
     .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
     .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .card-clickable { cursor: pointer; transition: border-color 0.16s ease, transform 0.16s ease; }
     .card-clickable:hover { border-color: var(--border-strong); transform: translateY(-2px); }
@@ -148,7 +98,28 @@
     .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
     .tag { background: var(--surface-3); padding: 3px 9px; border-radius: 999px; }
 
-    /* Avatar */
+    .about-section { margin-top: 56px; display: flex; flex-direction: column; gap: 22px; }
+    .about-banner {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .about-banner h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
+    .about-quote { border-left: 3px solid var(--text); padding-left: 14px; font-size: 14px; }
+    .about-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .feature-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 18px; border-left: 3px solid rgba(255,255,255,0.45);
+    }
+    .feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .gallery-img { width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-3); }
+    .org-tier { display: flex; flex-direction: column; gap: 12px; }
+    .org-tier-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
+    .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .org-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .org-role { font-size: 11px; font-weight: 600; color: var(--ok); text-transform: uppercase; letter-spacing: 0.05em; }
+
     .dev-head { display: flex; align-items: center; gap: 12px; }
     .avatar {
       width: 42px; height: 42px; border-radius: 999px; object-fit: cover;
@@ -157,7 +128,6 @@
     }
     .avatar-lg { width: 54px; height: 54px; font-size: 20px; }
 
-    /* Reserved header */
     .res-head {
       display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
       padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
@@ -177,13 +147,8 @@
     .tabs .pill.active { background: var(--text); color: var(--bg); }
 
     .alert {
-      border: 1px solid rgba(255,214,10,0.35);
-      background: rgba(255,214,10,0.1);
-      color: var(--warn);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      margin-bottom: 18px;
-      font-size: 13px;
+      border: 1px solid rgba(255,214,10,0.35); background: rgba(255,214,10,0.1); color: var(--warn);
+      padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 18px; font-size: 13px;
     }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 22px; }
@@ -203,7 +168,6 @@
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
       padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 12px; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--border-strong); }
     .filters input, .filters select { margin-bottom: 0; width: auto; }
     .filters input[type="search"] { flex: 1; min-width: 220px; }
 
@@ -215,7 +179,6 @@
     table { width: 100%; border-collapse: collapse; min-width: 820px; }
     th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: middle; }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: rgba(255,255,255,0.025); }
     th { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
     .status { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
@@ -223,7 +186,6 @@
     .st-confirmed, .st-available, .st-active { background: rgba(48,209,88,0.14); color: var(--ok); }
     .st-disputed, .st-rejected, .st-inactive { background: rgba(255,69,58,0.14); color: var(--err); }
 
-    /* Modal & Command Palette */
     dialog {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg); padding: 24px; max-width: 460px; width: 92%; margin: auto; box-shadow: var(--shadow);
@@ -231,12 +193,8 @@
     dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
     .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-top: 6px; }
-    .cmd-item {
-      width: 100%; justify-content: space-between; border-radius: var(--radius-sm);
-      background: var(--surface); padding: 10px 12px; font-size: 13px;
-    }
+    .cmd-item { width: 100%; justify-content: space-between; border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; font-size: 13px; }
 
-    /* Mini player */
     .audio-bar {
       position: fixed; bottom: 18px; right: 18px; z-index: 40;
       background: var(--surface-glass); backdrop-filter: saturate(180%) blur(20px);
@@ -263,44 +221,96 @@
     <div class="brand"><span class="brand-mark"></span>Fire's Studio</div>
     <div class="nav-actions">
       <button class="btn-ghost btn-sm" onclick="openCmd()">⌘K</button>
-      <button class="btn-ghost" onclick="setView('public')">Showroom</button>
+      <button class="btn-ghost" onclick="goShowroom()">Showroom</button>
+      <button class="btn-ghost" onclick="goAbout()">Chi siamo</button>
       <button class="btn-primary" onclick="openReserved()">Area riservata</button>
     </div>
   </nav>
 
-  <!-- SHOWROOM PUBBLICO -->
   <main id="view-public" class="container">
     <section class="hero">
       <small>Fire's Studio • Catalogo</small>
       <h1>Asset e sistemi per server Roblox.</h1>
       <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Scegli la categoria e apri un ticket su Discord.</p>
     </section>
+
     <div id="category-pills" class="pills"></div>
     <div id="catalog-grid" class="grid"></div>
+
+    <section id="about-section" class="about-section">
+      <div class="about-banner">
+        <small class="muted" style="text-transform:uppercase;letter-spacing:0.14em;font-weight:600;font-size:11px;">Chi siamo</small>
+        <h2>Fire's Studio</h2>
+        <p class="muted" style="font-size:15px;max-width:820px;">
+          Il punto di riferimento su Roblox per chi cerca qualità, innovazione e professionalità. Trasformiamo le tue idee in realtà con contenuti di alto livello e servizi su misura.
+        </p>
+        <div class="about-quote">
+          <em>Scegli la <strong>qualità.</strong> Scegli <strong>l'innovazione.</strong> Scegli <strong>Fire's Studio.</strong></em>
+        </div>
+        <div class="about-links">
+          <a class="btn btn-primary" href="https://discord.gg/Kpf2KUtZxn" target="_blank" rel="noopener noreferrer">Server Discord</a>
+          <a class="btn btn-ghost" href="https://www.roblox.com/it/communities/163676421/Fires-Studio#!/about" target="_blank" rel="noopener noreferrer">Gruppo Roblox</a>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Asset Premium &amp; Modellazione</h3>
+          <p class="muted small">Veicoli, build e script ottimizzati. Sfruttiamo la potenza di Blender per garantirti modelli 3D unici e iper-dettagliati.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Sviluppo su Commissione</h3>
+          <p class="muted small">Progetti personalizzati e cuciti sulle tue esigenze.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Eventi &amp; Giveaway</h3>
+          <p class="muted small">Iniziative regolari con in palio veicoli, Robux e premi esclusivi.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Supporto Top-Tier</h3>
+          <p class="muted small">Assistenza dedicata e aggiornamenti costanti.</p>
+        </article>
+      </div>
+
+      <div class="gallery-grid">
+        <img class="gallery-img" src="https://media.discordapp.net/attachments/1571497385920565318/1571497386512228442/image-9.png?ex=6b02db7d&is=6b0189fd&hm=05df14966ca105ab17c7a694723784659a94f389735d83a758d6d18e51982573&format=webp&quality=lossless" alt="Fire's Studio vetrina 1" />
+        <img class="gallery-img" src="https://media.discordapp.net/attachments/1522950646968614922/1522950647278862416/RobloxScreenShot20260704_150107942.png?ex=6b02e7d1&is=6b019651&hm=aa84ba533903f1987c1249f9e24303b65b22618bf930643cab7016482fd42e04&format=webp&quality=lossless" alt="Fire's Studio vetrina 2" />
+        <img class="gallery-img" src="https://cdn.discordapp.com/attachments/1581673311535104101/1581673312096878642/image.png?ex=6b1ff78f&is=6b1ea60f&hm=0009b4d4ea3fa865466207e0689d7df21b1999d07a2e91d53ee407505d8ee204&" alt="Fire's Studio vetrina 3" />
+        <img class="gallery-img" src="https://cdn.discordapp.com/attachments/1233713475629481986/1582014740715278407/Gemini_Generated_Image_9vlw3e9vlw3e9vlw.jpg?ex=6b21358a&is=6b1fe40a&hm=5fcd77c85b6923b37fded460a5e1e24fd47e1d4e8f131158e6f26f974525f6ea&" alt="Fire's Studio vetrina 4" />
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Organigramma Fire's Studio</h2>
+          <span class="small muted">Aggiornato automaticamente da Discord &amp; Roblox</span>
+        </div>
+        <div id="org-chart" style="display:flex;flex-direction:column;gap:18px;"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- LOGIN -->
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
       <h2 id="login-title" style="font-size:22px; letter-spacing:-0.02em;">Area riservata</h2>
       <p id="login-copy" class="muted">Collega il tuo account Discord. Nessuna registrazione manuale: il ruolo viene verificato in automatico.</p>
       <button class="btn-primary" style="width:100%; padding:11px 16px; margin-top:6px;" onclick="startDiscordAuth()">Continua con Discord</button>
-      <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="setView('public')">Torna allo showroom</button>
+      <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="goShowroom()">Torna allo showroom</button>
     </div>
   </main>
 
-  <!-- DASHBOARD RISERVATA -->
   <main id="view-reserved" class="container hidden">
     <div class="res-head">
       <div>
-        <h1 id="res-title">NEXUS</h1>
+        <h1 id="res-title">Fire's Studio</h1>
         <p id="res-user" class="small muted"></p>
         <div class="status-line">
           <span id="health-dot" class="dot"></span>
           <span id="health-text">Verifica stato...</span>
         </div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input id="roblox-link-input" type="text" placeholder="Username Roblox" style="width:170px;margin-bottom:0;padding:7px 12px;border-radius:999px;" />
+        <button class="btn-ghost btn-sm" onclick="linkRobloxAccount()">Collega Roblox</button>
         <button class="btn-ghost" onclick="exportSalesCsv()">Esporta CSV</button>
         <button onclick="refreshReserved()">Aggiorna</button>
         <button class="btn-ghost" onclick="logout()">Esci</button>
@@ -313,7 +323,6 @@
     <div id="tab-content"></div>
   </main>
 
-  <!-- MODALE STATO VENDITA -->
   <dialog id="status-modal">
     <form id="status-form" method="dialog">
       <h2 id="modal-title" style="font-size:17px; margin-bottom:6px;">Aggiorna vendita</h2>
@@ -329,7 +338,6 @@
     </form>
   </dialog>
 
-  <!-- COMMAND PALETTE (⌘K / Ctrl+K) -->
   <dialog id="cmd-modal">
     <input id="cmd-input" type="search" placeholder="Vai a una sezione o cerca sviluppatore..." oninput="renderCmdList()" style="margin-bottom:6px;" />
     <div id="cmd-list" class="cmd-list"></div>
@@ -338,7 +346,6 @@
     </div>
   </dialog>
 
-  <!-- MINI PLAYER -->
   <div class="audio-bar">
     <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
     <span id="audio-track" class="muted" style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
@@ -365,7 +372,7 @@
     let activeCategory = 'tutti';
     let activeTab = 'overview';
     let selectedDevId = null;
-    let sessionToken = localStorage.getItem('nexus_token') || '';
+    let sessionToken = localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
     let sessionUser = null;
     let catalogItems = [];
     let salesData = [];
@@ -380,7 +387,7 @@
     const audioEl = document.getElementById('bg-audio');
 
     function getAuthToken() {
-      const t = sessionToken || localStorage.getItem('nexus_token') || '';
+      const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
       return t;
     }
@@ -427,6 +434,56 @@
       );
     }
 
+    function goShowroom() { setView('public'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function goAbout() { setView('public'); document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' }); }
+
+    async function loadOrgChart() {
+      const el = document.getElementById('org-chart');
+      if (!el) return;
+      let data = { founders: [], developers: [] };
+      try {
+        const res = await fetch(`${API_BASE}/api/org-chart`);
+        if (res.ok) data = await res.json();
+      } catch {}
+
+      const renderCard = (m, roleLabel) => `
+        <article class="org-card">
+          <div class="org-role">${roleLabel}</div>
+          <div class="dev-head" style="margin-top:4px;">
+            ${avatarHtml(m.name, m.avatar_url)}
+            <div>
+              <strong style="font-size:15px;">${m.name}</strong>
+              ${m.roblox_username
+                ? `<div class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+                     ${m.roblox_avatar_url ? `<img src="${m.roblox_avatar_url}" alt="${m.roblox_username}" style="width:16px;height:16px;border-radius:4px;" />` : ''}
+                     Roblox: ${m.roblox_username}
+                   </div>`
+                : `<div class="small muted">Roblox non collegato</div>`}
+            </div>
+          </div>
+        </article>
+      `;
+
+      el.innerHTML = `
+        <div class="org-tier">
+          <div class="org-tier-label">Founder &amp; Direzione</div>
+          <div class="org-grid">
+            ${data.founders.length
+              ? data.founders.map(f => renderCard(f, 'Founder')).join('')
+              : '<p class="small muted">Nessun founder registrato al momento.</p>'}
+          </div>
+        </div>
+        <div class="org-tier">
+          <div class="org-tier-label">Team di Sviluppo</div>
+          <div class="org-grid">
+            ${data.developers.length
+              ? data.developers.map(d => renderCard(d, 'Developer')).join('')
+              : '<p class="small muted">I membri del team appariranno qui automaticamente al primo accesso Discord.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
     function showBlockedLogin(title, copy) {
       document.getElementById('login-title').textContent = title;
       document.getElementById('login-copy').textContent = copy;
@@ -442,21 +499,12 @@
     async function toggleAudio() {
       const t = PLAYLIST[audioIdx];
       if (!t || !t.url) return toast("Aggiungi i link .mp3 in PLAYLIST per attivare l'audio.", true);
-      if (audioEl.paused) {
-        await audioEl.play().catch(() => {});
-        document.getElementById('audio-toggle').textContent = 'Pause';
-      } else {
-        audioEl.pause();
-        document.getElementById('audio-toggle').textContent = 'Play';
-      }
+      if (audioEl.paused) { await audioEl.play().catch(() => {}); document.getElementById('audio-toggle').textContent = 'Pause'; }
+      else { audioEl.pause(); document.getElementById('audio-toggle').textContent = 'Play'; }
     }
     function nextTrack() { loadTrack(audioIdx + 1); if (!audioEl.paused) audioEl.play().catch(() => {}); }
-    function toggleMute() {
-      audioEl.muted = !audioEl.muted;
-      document.getElementById('audio-mute').textContent = audioEl.muted ? 'Unmute' : 'Mute';
-    }
+    function toggleMute() { audioEl.muted = !audioEl.muted; document.getElementById('audio-mute').textContent = audioEl.muted ? 'Unmute' : 'Mute'; }
 
-    /* Command Palette */
     function openCmd() {
       const dlg = document.getElementById('cmd-modal');
       document.getElementById('cmd-input').value = '';
@@ -466,7 +514,8 @@
     function renderCmdList() {
       const q = (document.getElementById('cmd-input').value || '').trim().toLowerCase();
       const items = [
-        { label: 'Vai a Showroom pubblico', action: () => setView('public') }
+        { label: 'Showroom pubblico', action: goShowroom },
+        { label: 'Chi siamo & Organigramma', action: goAbout }
       ];
       if (sessionUser) {
         const isFounder = sessionUser.role === 'founder';
@@ -498,7 +547,6 @@
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
     });
 
-    /* Catalogo pubblico */
     function renderPills() {
       document.getElementById('category-pills').innerHTML = CATEGORIES.map(c => `
         <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">
@@ -512,9 +560,7 @@
       try {
         const res = await fetch(`${API_BASE}/api/catalog`);
         catalogItems = (await res.json()).items || [];
-      } catch {
-        catalogItems = [];
-      }
+      } catch { catalogItems = []; }
       renderCatalog();
     }
 
@@ -539,7 +585,6 @@
       `).join('');
     }
 
-    /* Auth */
     function startDiscordAuth() {
       const redirect = encodeURIComponent(window.location.href.split('#')[0]);
       window.location.href = `${API_BASE}/auth/discord?redirect=${redirect}`;
@@ -550,7 +595,7 @@
       const tokenFromUrl = hashParams.get('token');
       if (tokenFromUrl) {
         sessionToken = tokenFromUrl;
-        localStorage.setItem('nexus_token', tokenFromUrl);
+        localStorage.setItem('fires_token', tokenFromUrl);
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       const token = getAuthToken();
@@ -562,8 +607,34 @@
         return true;
       } catch {
         sessionToken = ''; sessionUser = null;
+        localStorage.removeItem('fires_token');
         localStorage.removeItem('nexus_token');
         return false;
+      }
+    }
+
+    async function linkRobloxAccount() {
+      const input = document.getElementById('roblox-link-input');
+      const username = (input?.value || '').trim();
+      if (!username) return toast('Inserisci il tuo username Roblox.', true);
+      const token = getAuthToken();
+      try {
+        const res = await fetch(`${API_BASE}/api/me/roblox`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ robloxUsername: username })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        sessionUser.roblox_username = data.roblox.roblox_username;
+        sessionUser.roblox_avatar_url = data.roblox.roblox_avatar_url;
+        document.getElementById('res-user').textContent =
+          `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()} • Roblox: ${sessionUser.roblox_username}`;
+        toast(`Roblox collegato: ${data.roblox.roblox_username}`);
+        await loadOrgChart();
+        await refreshReserved();
+      } catch (err) {
+        toast(`Errore collegamento Roblox: ${err.message}`, true);
       }
     }
 
@@ -574,7 +645,12 @@
         return showBlockedLogin('Accesso negato', 'Il tuo account non ha i permessi di Sviluppatore o Founder.');
       }
       setView('reserved');
-      document.getElementById('res-user').textContent = `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()}`;
+      const rbxSuffix = sessionUser.roblox_username ? ` • Roblox: ${sessionUser.roblox_username}` : '';
+      document.getElementById('res-user').textContent = `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()}${rbxSuffix}`;
+      if (sessionUser.roblox_username) {
+        const inp = document.getElementById('roblox-link-input');
+        if (inp) inp.value = sessionUser.roblox_username;
+      }
       buildTabs();
       checkHealth();
       await refreshReserved();
@@ -582,6 +658,7 @@
 
     function logout() {
       sessionToken = ''; sessionUser = null;
+      localStorage.removeItem('fires_token');
       localStorage.removeItem('nexus_token');
       setView('public');
     }
@@ -609,9 +686,7 @@
     }
 
     function syncTabButtons() {
-      document.querySelectorAll('#staff-tabs .pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.tab === activeTab);
-      });
+      document.querySelectorAll('#staff-tabs .pill').forEach(p => p.classList.toggle('active', p.dataset.tab === activeTab));
     }
 
     function switchTab(tab, btn) {
@@ -626,7 +701,7 @@
         const res = await fetch(`${API_BASE}/health`);
         const d = await res.json();
         document.getElementById('health-dot').className = `dot ${d.bot ? 'ok' : 'bad'}`;
-        document.getElementById('health-text').textContent = d.bot ? 'Bot online • Backend attivo' : 'Backend attivo • Bot offline (i DM payout potrebbero non partire)';
+        document.getElementById('health-text').textContent = d.bot ? 'Bot online • Backend attivo' : 'Backend attivo • Bot offline';
       } catch {
         document.getElementById('health-dot').className = 'dot bad';
         document.getElementById('health-text').textContent = 'Backend non raggiungibile';
@@ -651,10 +726,7 @@
           fetch(`${API_BASE}/api/catalog/all`, { headers }).catch(() => null),
           fetch(`${API_BASE}/api/audit-logs`, { headers }).catch(() => null)
         ]);
-        if (devRes && devRes.ok) {
-          const d = await devRes.json();
-          developersDirectory = d.developers || d.users || [];
-        }
+        if (devRes && devRes.ok) developersDirectory = (await devRes.json()).developers || [];
         if (catRes && catRes.ok) catalogItems = (await catRes.json()).items || [];
         if (auditRes && auditRes.ok) auditData = (await auditRes.json()).logs || [];
       }
@@ -681,9 +753,7 @@
       if (isFounder && stale.length > 0) {
         alertEl.textContent = `Attenzione: ${stale.length} vendite sono in attesa da oltre 48 ore.`;
         alertEl.classList.remove('hidden');
-      } else {
-        alertEl.classList.add('hidden');
-      }
+      } else alertEl.classList.add('hidden');
 
       const validSales = mine.filter(s => s.status !== 'rejected');
       const grossSum = validSales.reduce((a, s) => a + Number(s.gross_robux || 0), 0);
@@ -709,12 +779,7 @@
       const { g, net, hub, dev } = calcSplit(document.getElementById('calc-gross')?.value || 0);
       const out = document.getElementById('calc-output');
       if (!out) return;
-      out.innerHTML = `
-        <dt>Netto Roblox (70%)</dt><dd>${net} R$</dd>
-        <dt>Fee Hub (15%)</dt><dd>${hub} R$</dd>
-        <dt>Quota Dev (85%)</dt><dd>${dev} R$</dd>
-        <dt>Lordo</dt><dd>${g} R$</dd>
-      `;
+      out.innerHTML = `<dt>Netto Roblox (70%)</dt><dd>${net} R$</dd><dt>Fee Studio (15%)</dt><dd>${hub} R$</dd><dt>Quota Dev (85%)</dt><dd>${dev} R$</dd><dt>Lordo</dt><dd>${g} R$</dd>`;
     }
 
     function drawTrendChart(rows) {
@@ -732,22 +797,13 @@
       }
       const series = months.map(m => {
         const list = rows.filter(s => (s.created_at || '').startsWith(m) && s.status !== 'rejected');
-        return {
-          m,
-          gross: list.reduce((a, r) => a + Number(r.gross_robux || 0), 0),
-          hub: list.reduce((a, r) => a + Number(r.hub_fee_robux || 0), 0),
-          dev: list.reduce((a, r) => a + Number(r.dev_share_robux || 0), 0)
-        };
+        return { m, gross: list.reduce((a, r) => a + Number(r.gross_robux || 0), 0), hub: list.reduce((a, r) => a + Number(r.hub_fee_robux || 0), 0), dev: list.reduce((a, r) => a + Number(r.dev_share_robux || 0), 0) };
       });
       const maxVal = Math.max(1, ...series.map(x => x.gross));
-      const padL = 44, padR = 14, padT = 14, padB = 26;
-      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const padL = 44, padR = 14, padT = 14, padB = 26, plotW = w - padL - padR, plotH = h - padT - padB;
 
       ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-      ctx.beginPath();
-      ctx.moveTo(padL, padT + plotH);
-      ctx.lineTo(padL + plotW, padT + plotH);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH); ctx.stroke();
 
       const draw = (key, color) => {
         ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
@@ -758,55 +814,36 @@
         });
         ctx.stroke();
       };
-      draw('gross', '#f5f5f7');
-      draw('dev', '#30d158');
-      draw('hub', '#8e8e93');
+      draw('gross', '#f5f5f7'); draw('dev', '#30d158'); draw('hub', '#8e8e93');
 
-      ctx.fillStyle = '#8e8e93';
-      ctx.font = '11px -apple-system, sans-serif';
-      series.forEach((pt, idx) => {
-        const x = padL + (idx / Math.max(1, series.length - 1)) * plotW;
-        ctx.fillText(pt.m.slice(5), x - 10, h - 8);
-      });
+      ctx.fillStyle = '#8e8e93'; ctx.font = '11px -apple-system, sans-serif';
+      series.forEach((pt, idx) => ctx.fillText(pt.m.slice(5), padL + (idx / Math.max(1, series.length - 1)) * plotW - 10, h - 8));
     }
 
     function buildDeveloperProfiles() {
       const map = new Map();
       const now = Date.now();
-
       for (const d of developersDirectory) {
         const id = String(d.discord_id || d.id);
         if (!id) continue;
         const meta = resolveDevMeta(id, d.username, d.avatar_url);
-        map.set(id, {
-          id, name: meta.name, avatar: meta.avatar,
-          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
-        });
+        map.set(id, { id, name: meta.name, avatar: meta.avatar, roblox: d.roblox_username || '', robloxAvatar: d.roblox_avatar_url || '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0 });
       }
       for (const s of salesData) {
         const id = String(s.developer_discord_id);
         const meta = resolveDevMeta(id, s.developer_name, s.developer_avatar);
-        const e = map.get(id) || {
-          id, name: meta.name, avatar: meta.avatar,
-          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
-        };
+        const e = map.get(id) || { id, name: meta.name, avatar: meta.avatar, roblox: '', robloxAvatar: '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0 };
         const ts = new Date(s.created_at || 0).getTime() || 0;
         if (ts > e.lastAt) e.lastAt = ts;
         if (s.status !== 'rejected') { e.total += 1; e.gross += Number(s.gross_robux || 0); }
         if (s.status === 'pending') e.pending += 1;
-        if (['confirmed', 'available'].includes(s.status)) {
-          e.approved += 1;
-          e.earned += Number(s.dev_share_robux || 0);
-        }
+        if (['confirmed', 'available'].includes(s.status)) { e.approved += 1; e.earned += Number(s.dev_share_robux || 0); }
         map.set(id, e);
       }
       for (const p of payoutsData) {
         const id = String(p.developer_discord_id);
         const meta = resolveDevMeta(id, p.developer_name, p.developer_avatar);
-        const e = map.get(id) || {
-          id, name: meta.name, avatar: meta.avatar,
-          total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0
-        };
+        const e = map.get(id) || { id, name: meta.name, avatar: meta.avatar, roblox: '', robloxAvatar: '', total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0, lastAt: 0 };
         const ts = new Date(p.created_at || 0).getTime() || 0;
         if (ts > e.lastAt) e.lastAt = ts;
         e.paid += Number(p.amount_robux || 0);
@@ -820,12 +857,9 @@
     }
 
     function fillAvailableForDev(period, amount, count) {
-      const pEl = document.getElementById('dp-period');
-      const aEl = document.getElementById('dp-amt');
-      const cEl = document.getElementById('dp-cnt');
-      if (pEl) pEl.value = period;
-      if (aEl) aEl.value = amount;
-      if (cEl) cEl.value = count;
+      document.getElementById('dp-period').value = period;
+      document.getElementById('dp-amt').value = amount;
+      document.getElementById('dp-cnt').value = count;
     }
 
     function renderTab() {
@@ -838,7 +872,7 @@
         box.innerHTML = `
           <div class="split-2">
             <div class="panel">
-              <div class="panel-head"><h2>Andamento del server (6 mesi)</h2><span class="small muted">Lordo · Dev · Hub</span></div>
+              <div class="panel-head"><h2>Andamento del server (6 mesi)</h2><span class="small muted">Lordo · Dev · Studio</span></div>
               <canvas id="trend-canvas" width="720" height="220"></canvas>
             </div>
             <div class="panel">
@@ -847,11 +881,8 @@
               <input id="calc-gross" type="number" min="1" value="1000" oninput="renderCalculatorOutput()" />
               <dl class="kv-list" id="calc-output"></dl>
             </div>
-          </div>
-        `;
-        renderCalculatorOutput();
-        drawTrendChart(mine);
-        return;
+          </div>`;
+        renderCalculatorOutput(); drawTrendChart(mine); return;
       }
 
       if (activeTab === 'pending') {
@@ -860,39 +891,21 @@
           <div class="filters">
             <input id="search-sales" type="search" placeholder="Cerca ID, acquirente, prodotto${isFounder ? ', dev' : ''}..." oninput="renderSalesRows()" />
             <select id="filter-status" onchange="renderSalesRows()">
-              <option value="pending" selected>In attesa</option>
-              <option value="all">Tutti gli stati</option>
-              <option value="confirmed">Accettata</option>
-              <option value="available">Disponibile</option>
-              <option value="rejected">Rifiutata</option>
-              <option value="disputed">In disputa</option>
+              <option value="pending" selected>In attesa</option><option value="all">Tutti gli stati</option>
+              <option value="confirmed">Accettata</option><option value="available">Disponibile</option>
+              <option value="rejected">Rifiutata</option><option value="disputed">In disputa</option>
             </select>
             <select id="filter-month" onchange="renderSalesRows()">
-              <option value="all">Tutti i mesi</option>
-              ${months.map(m => `<option value="${m}">${m}</option>`).join('')}
+              <option value="all">Tutti i mesi</option>${months.map(m => `<option value="${m}">${m}</option>`).join('')}
             </select>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  ${isFounder ? '<th>Sviluppatore</th>' : ''}
-                  <th>Acquirente</th>
-                  <th>Prodotto</th>
-                  <th class="num">Lordo</th>
-                  <th class="num">Quota Dev</th>
-                  <th>Stato</th>
-                  <th>Data</th>
-                  ${isFounder ? '<th>Azioni</th>' : ''}
-                </tr>
-              </thead>
+              <thead><tr><th>#</th>${isFounder ? '<th>Sviluppatore</th>' : ''}<th>Acquirente</th><th>Prodotto</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th>${isFounder ? '<th>Azioni</th>' : ''}</tr></thead>
               <tbody id="sales-tbody"></tbody>
             </table>
-          </div>
-        `;
-        renderSalesRows();
-        return;
+          </div>`;
+        renderSalesRows(); return;
       }
 
       if (activeTab === 'developers' && isFounder) {
@@ -910,7 +923,7 @@
                     ${avatarHtml(dev.name, dev.avatar, true)}
                     <div>
                       <h2>${dev.name} <span class="status ${dev.active ? 'st-active' : 'st-inactive'}" style="margin-left:8px;">${dev.active ? 'Attivo' : 'Inattivo'}</span></h2>
-                      <code>${dev.id}</code>
+                      <div class="small muted">${dev.roblox ? `Roblox: ${dev.roblox}` : 'Roblox non collegato'} • <code>${dev.id}</code></div>
                     </div>
                   </div>
                   <button class="btn-ghost" onclick="selectedDevId=null;renderTab();">← Tutti i profili</button>
@@ -923,192 +936,65 @@
                   <div class="kpi"><div class="lbl">Pagato</div><div class="val">${dev.paid} R$</div></div>
                 </div>
               </div>
-
               <div class="split-form">
                 <div class="panel">
-                  <div class="panel-head">
-                    <h2>Invia pagamento</h2>
-                    <button class="btn-sm btn-ghost" onclick="fillAvailableForDev('${defPeriod}', ${dev.available}, ${dev.approved})">Compila disponibile</button>
-                  </div>
+                  <div class="panel-head"><h2>Invia pagamento</h2><button class="btn-sm btn-ghost" onclick="fillAvailableForDev('${defPeriod}', ${dev.available}, ${dev.approved})">Compila disponibile</button></div>
                   <label>Periodo</label><input id="dp-period" value="${defPeriod}" />
                   <label>Importo (R$)</label><input id="dp-amt" type="number" min="1" value="${dev.available || ''}" />
                   <label>Vendite incluse</label><input id="dp-cnt" type="number" min="0" value="${dev.approved}" />
                   <label>Riferimento prova</label><input id="dp-ref" placeholder="ID o link" />
                   <button class="btn-primary" style="width:100%;" onclick="sendPayoutForDev('${dev.id}')">Invia pagamento</button>
                 </div>
-
                 <div class="table-wrap">
-                  <table>
-                    <thead><tr><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th></tr></thead>
-                    <tbody>
-                      ${devSales.map(s => `
-                        <tr>
-                          <td><strong>${s.product}</strong></td>
-                          <td>${s.buyer_username || '—'}</td>
-                          <td class="num">${s.gross_robux} R$</td>
-                          <td class="num">${s.dev_share_robux} R$</td>
-                          <td><span class="status st-${s.status}">${s.status}</span></td>
-                          <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
-                        </tr>
-                      `).join('') || '<tr><td colspan="6" class="muted">Nessuna vendita registrata.</td></tr>'}
-                    </tbody>
-                  </table>
+                  <table><thead><tr><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th></tr></thead>
+                  <tbody>${devSales.map(s => `<tr><td><strong>${s.product}</strong></td><td>${s.buyer_username || '—'}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td><span class="status st-${s.status}">${s.status}</span></td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Nessuna vendita.</td></tr>'}</tbody></table>
                 </div>
               </div>
-
               <div class="table-wrap" style="margin-top:16px;">
-                <table>
-                  <thead><tr><th>Periodo</th><th class="num">Importo</th><th>Riferimento</th><th>Ricevuta</th><th>Azioni</th></tr></thead>
-                  <tbody>
-                    ${devPayouts.map(p => `
-                      <tr>
-                        <td>${p.period_label}</td>
-                        <td class="num">${p.amount_robux} R$</td>
-                        <td class="small muted">${p.receipt_ref || '—'}</td>
-                        <td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>
-                        <td><button class="btn-sm btn-del" ${busyPayouts.has(String(p.id)) ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td>
-                      </tr>
-                    `).join('') || '<tr><td colspan="5" class="muted">Nessun payout registrato.</td></tr>'}
-                  </tbody>
-                </table>
-              </div>
-            `;
+                <table><thead><tr><th>Periodo</th><th class="num">Importo</th><th>Riferimento</th><th>Ricevuta</th><th>Azioni</th></tr></thead>
+                <tbody>${devPayouts.map(p => `<tr><td>${p.period_label}</td><td class="num">${p.amount_robux} R$</td><td class="small muted">${p.receipt_ref || '—'}</td><td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td><td><button class="btn-sm btn-del" ${busyPayouts.has(String(p.id)) ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessun payout.</td></tr>'}</tbody></table>
+              </div>`;
             return;
           }
         }
-
-        box.innerHTML = `
-          <div class="grid">
-            ${profiles.map(d => `
-              <article class="card card-clickable" onclick="selectedDevId='${d.id}';renderTab();">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <div class="dev-head">
-                    ${avatarHtml(d.name, d.avatar)}
-                    <div>
-                      <strong style="font-size:15px;">${d.name}</strong>
-                      <div><code>${d.id}</code></div>
-                    </div>
-                  </div>
-                  <span class="status ${d.active ? 'st-active' : 'st-inactive'}">${d.active ? 'Attivo' : 'Inattivo'}</span>
-                </div>
-                <dl class="kv-list">
-                  <dt>In attesa</dt><dd>${d.pending}</dd>
-                  <dt>Lordo</dt><dd>${d.gross} R$</dd>
-                  <dt>Disponibile</dt><dd>${d.available} R$</dd>
-                </dl>
-              </article>
-            `).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore trovato.</p></div>'}
-          </div>
-        `;
+        box.innerHTML = `<div class="grid">${profiles.map(d => `
+          <article class="card card-clickable" onclick="selectedDevId='${d.id}';renderTab();">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div class="dev-head">${avatarHtml(d.name, d.avatar)}<div><strong style="font-size:15px;">${d.name}</strong><div class="small muted">${d.roblox ? `Roblox: ${d.roblox}` : `ID ${d.id}`}</div></div></div>
+              <span class="status ${d.active ? 'st-active' : 'st-inactive'}">${d.active ? 'Attivo' : 'Inattivo'}</span>
+            </div>
+            <dl class="kv-list"><dt>In attesa</dt><dd>${d.pending}</dd><dt>Lordo</dt><dd>${d.gross} R$</dd><dt>Disponibile</dt><dd>${d.available} R$</dd></dl>
+          </article>`).join('') || '<div class="card"><p class="muted">Nessuno sviluppatore trovato.</p></div>'}</div>`;
         return;
       }
 
       if (activeTab === 'payouts') {
         box.innerHTML = `
           <div class="${isFounder ? 'split-form' : ''}">
-            ${isFounder ? `
-              <div class="panel">
-                <div class="panel-head"><h2>Registra payout mensile</h2></div>
-                <label>Dev Discord ID</label><input id="p-dev" placeholder="1229426956957782146" />
-                <label>Periodo</label><input id="p-period" value="${currentPeriodLabel()}" />
-                <label>Importo (R$)</label><input id="p-amt" type="number" min="1" />
-                <label>Vendite incluse</label><input id="p-cnt" type="number" min="0" value="0" />
-                <label>Riferimento prova</label><input id="p-ref" placeholder="ID o link" />
-                <button class="btn-primary" style="width:100%;" onclick="sendPayout()">Invia Payout</button>
-              </div>
-            ` : ''}
+            ${isFounder ? `<div class="panel"><div class="panel-head"><h2>Registra payout mensile</h2></div><label>Dev Discord ID</label><input id="p-dev" placeholder="1229426956957782146" /><label>Periodo</label><input id="p-period" value="${currentPeriodLabel()}" /><label>Importo (R$)</label><input id="p-amt" type="number" min="1" /><label>Vendite incluse</label><input id="p-cnt" type="number" min="0" value="0" /><label>Riferimento prova</label><input id="p-ref" placeholder="ID o link" /><button class="btn-primary" style="width:100%;" onclick="sendPayout()">Invia Payout</button></div>` : ''}
             <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Periodo</th>
-                    ${isFounder ? '<th>Sviluppatore</th>' : ''}
-                    <th class="num">Importo</th>
-                    <th class="num">Vendite</th>
-                    <th>DM</th>
-                    <th>Ricevuta</th>
-                    ${isFounder ? '<th>Azioni</th>' : ''}
-                  </tr>
-                </thead>
-                <tbody>
-                  ${myPayouts.map(p => {
-                    const meta = resolveDevMeta(p.developer_discord_id, p.developer_name, p.developer_avatar);
-                    const locked = busyPayouts.has(String(p.id));
-                    return `
-                      <tr>
-                        <td>${p.period_label}</td>
-                        ${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${p.developer_discord_id}</code></td>` : ''}
-                        <td class="num">${p.amount_robux} R$</td>
-                        <td class="num">${p.sales_count}</td>
-                        <td class="small muted">${p.dm_status || '—'}</td>
-                        <td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>
-                        ${isFounder ? `<td><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td>` : ''}
-                      </tr>
-                    `;
-                  }).join('') || `<tr><td colspan="${isFounder ? 7 : 5}" class="muted">Nessun payout registrato.</td></tr>`}
-                </tbody>
-              </table>
+              <table><thead><tr><th>Periodo</th>${isFounder ? '<th>Sviluppatore</th>' : ''}<th class="num">Importo</th><th class="num">Vendite</th><th>DM</th><th>Ricevuta</th>${isFounder ? '<th>Azioni</th>' : ''}</tr></thead>
+              <tbody>${myPayouts.map(p => {
+                const meta = resolveDevMeta(p.developer_discord_id, p.developer_name, p.developer_avatar);
+                const locked = busyPayouts.has(String(p.id));
+                return `<tr><td>${p.period_label}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${p.developer_discord_id}</code></td>` : ''}<td class="num">${p.amount_robux} R$</td><td class="num">${p.sales_count}</td><td class="small muted">${p.dm_status || '—'}</td><td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>${isFounder ? `<td><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td>` : ''}</tr>`;
+              }).join('') || `<tr><td colspan="${isFounder ? 7 : 5}" class="muted">Nessun payout registrato.</td></tr>`}</tbody></table>
             </div>
-          </div>
-        `;
+          </div>`;
         return;
       }
 
       if (activeTab === 'catalog' && isFounder) {
         box.innerHTML = `
           <div class="split-form">
-            <div class="panel">
-              <div class="panel-head"><h2>Nuovo prodotto</h2></div>
-              <label>Titolo</label><input id="c-title" placeholder="Alfa Romeo Tonale" />
-              <label>Categoria</label>
-              <select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select>
-              <label>Prezzo</label><input id="c-price" placeholder="500 R$" />
-              <label>URL Immagine</label><input id="c-img" placeholder="https://..." />
-              <button class="btn-primary" style="width:100%;" onclick="saveCatalogItem()">Pubblica</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Titolo</th><th>Categoria</th><th>Prezzo</th><th>Stato</th><th>Azione</th></tr></thead>
-                <tbody>
-                  ${catalogItems.map(item => `
-                    <tr>
-                      <td>${item.title}</td>
-                      <td>${item.category}</td>
-                      <td>${item.price || '—'}</td>
-                      <td>${item.status || 'active'}</td>
-                      <td>
-                        <button class="btn-sm btn-ghost" onclick="toggleCatalogItem('${item.id}', '${(item.status || 'active') === 'paused' ? 'active' : 'paused'}')">
-                          ${(item.status || 'active') === 'paused' ? 'Riattiva' : 'Pausa'}
-                        </button>
-                      </td>
-                    </tr>
-                  `).join('') || '<tr><td colspan="5" class="muted">Catalogo vuoto.</td></tr>'}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
+            <div class="panel"><div class="panel-head"><h2>Nuovo prodotto</h2></div><label>Titolo</label><input id="c-title" placeholder="Alfa Romeo Tonale" /><label>Categoria</label><select id="c-cat">${CATEGORIES.filter(c => c !== 'tutti').map(c => `<option value="${c}">${c}</option>`).join('')}</select><label>Prezzo</label><input id="c-price" placeholder="500 R$" /><label>URL Immagine</label><input id="c-img" placeholder="https://..." /><button class="btn-primary" style="width:100%;" onclick="saveCatalogItem()">Pubblica</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Titolo</th><th>Categoria</th><th>Prezzo</th><th>Stato</th><th>Azione</th></tr></thead><tbody>${catalogItems.map(item => `<tr><td>${item.title}</td><td>${item.category}</td><td>${item.price || '—'}</td><td>${item.status || 'active'}</td><td><button class="btn-sm btn-ghost" onclick="toggleCatalogItem('${item.id}', '${(item.status || 'active') === 'paused' ? 'active' : 'paused'}')">${(item.status || 'active') === 'paused' ? 'Riattiva' : 'Pausa'}</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Catalogo vuoto.</td></tr>'}</tbody></table></div>
+          </div>`;
         return;
       }
 
       if (activeTab === 'audit' && isFounder) {
-        box.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Data</th><th>Attore</th><th>Azione</th><th>Dettagli</th></tr></thead>
-              <tbody>
-                ${auditData.map(l => `
-                  <tr>
-                    <td class="small muted">${new Date(l.created_at).toLocaleString('it-IT')}</td>
-                    <td><code>${l.actor_discord_id}</code></td>
-                    <td>${l.action}</td>
-                    <td class="small muted">${l.details || ''}</td>
-                  </tr>
-                `).join('') || '<tr><td colspan="4" class="muted">Nessun log.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        `;
+        box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Attore</th><th>Azione</th><th>Dettagli</th></tr></thead><tbody>${auditData.map(l => `<tr><td class="small muted">${new Date(l.created_at).toLocaleString('it-IT')}</td><td><code>${l.actor_discord_id}</code></td><td>${l.action}</td><td class="small muted">${l.details || ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nessun log.</td></tr>'}</tbody></table></div>`;
       }
     }
 
@@ -1135,27 +1021,7 @@
       tbody.innerHTML = rows.map((s, idx) => {
         const meta = resolveDevMeta(s.developer_discord_id, s.developer_name, s.developer_avatar);
         const locked = busySales.has(String(s.id));
-        return `
-          <tr>
-            <td title="${s.id}" class="muted">#${rows.length - idx}</td>
-            ${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}
-            <td>${s.buyer_username || '—'}</td>
-            <td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td>
-            <td class="num">${s.gross_robux} R$</td>
-            <td class="num">${s.dev_share_robux} R$</td>
-            <td><span class="status st-${s.status}">${s.status}</span></td>
-            <td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>
-            ${isFounder ? `
-              <td>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button>
-                  <button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button>
-                  <button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button>
-                </div>
-              </td>
-            ` : ''}
-          </tr>
-        `;
+        return `<tr><td class="muted">#${rows.length - idx}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td><span class="status st-${s.status}">${s.status}</span></td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
       }).join('') || `<tr><td colspan="${isFounder ? 9 : 7}" class="muted">Nessuna vendita trovata.</td></tr>`;
     }
 
@@ -1170,11 +1036,7 @@
       document.getElementById('private-note-input').value = sale.private_note || '';
       document.getElementById('status-modal').showModal();
     }
-
-    function closeStatusModal() {
-      pendingStatusChange = null;
-      document.getElementById('status-modal').close();
-    }
+    function closeStatusModal() { pendingStatusChange = null; document.getElementById('status-modal').close(); }
 
     document.getElementById('status-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1183,26 +1045,19 @@
       const founderNote = document.getElementById('founder-note-input').value.trim();
       const privateNote = document.getElementById('private-note-input').value.trim();
       if (status === 'rejected' && !founderNote) return toast('Inserisci una nota visibile al dev per rifiutare.', true);
-
       const token = getAuthToken();
       const key = String(sale.id);
       busySales.add(key);
       try {
         const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}/status`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
           body: JSON.stringify({ status, founderNote, privateNote })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        closeStatusModal();
-        toast(`Vendita aggiornata: ${status}`);
-        await refreshReserved();
-      } catch (err) {
-        toast(`Errore aggiornamento vendita: ${err.message}`, true);
-      } finally {
-        busySales.delete(key);
-      }
+        closeStatusModal(); toast(`Vendita aggiornata: ${status}`); await refreshReserved();
+      } catch (err) { toast(`Errore aggiornamento vendita: ${err.message}`, true); }
+      finally { busySales.delete(key); }
     });
 
     async function deleteSale(id) {
@@ -1211,29 +1066,17 @@
       if (busySales.has(key)) return;
       const sale = salesData.find(s => String(s.id) === key);
       if (!confirm(`Eliminare definitivamente la vendita ${sale ? sale.product : '#' + key}?`)) return;
-
       const token = getAuthToken();
-      busySales.add(key);
-      renderSalesRows();
+      busySales.add(key); renderSalesRows();
       try {
-        const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}`, {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
         const txt = await res.text().catch(() => '');
-        let data = {};
-        try { data = JSON.parse(txt); } catch {}
+        let data = {}; try { data = JSON.parse(txt); } catch {}
         if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
         salesData = salesData.filter(s => String(s.id) !== key);
-        toast('Vendita eliminata definitivamente.');
-        renderKpisAndAlert();
-        renderSalesRows();
-      } catch (err) {
-        toast(`Impossibile eliminare vendita: ${err.message}`, true);
-      } finally {
-        busySales.delete(key);
-        renderSalesRows();
-      }
+        toast('Vendita eliminata definitivamente.'); renderKpisAndAlert(); renderSalesRows();
+      } catch (err) { toast(`Impossibile eliminare vendita: ${err.message}`, true); }
+      finally { busySales.delete(key); renderSalesRows(); }
     }
 
     async function deletePayout(id) {
@@ -1242,112 +1085,57 @@
       if (busyPayouts.has(key)) return;
       const p = payoutsData.find(x => String(x.id) === key);
       if (!confirm(`Eliminare definitivamente il payout ${p ? p.period_label + ' (' + p.amount_robux + ' R$)' : '#' + key}?`)) return;
-
       const token = getAuthToken();
-      busyPayouts.add(key);
-      renderTab();
+      busyPayouts.add(key); renderTab();
       try {
-        const res = await fetch(`${API_BASE}/api/payouts/${encodeURIComponent(key)}`, {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res = await fetch(`${API_BASE}/api/payouts/${encodeURIComponent(key)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
         const txt = await res.text().catch(() => '');
-        let data = {};
-        try { data = JSON.parse(txt); } catch {}
+        let data = {}; try { data = JSON.parse(txt); } catch {}
         if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
         payoutsData = payoutsData.filter(x => String(x.id) !== key);
-        toast('Payout eliminato.');
-        renderKpisAndAlert();
-        renderTab();
-      } catch (err) {
-        toast(`Impossibile eliminare payout: ${err.message}`, true);
-      } finally {
-        busyPayouts.delete(key);
-        renderTab();
-      }
+        toast('Payout eliminato.'); renderKpisAndAlert(); renderTab();
+      } catch (err) { toast(`Impossibile eliminare payout: ${err.message}`, true); }
+      finally { busyPayouts.delete(key); renderTab(); }
     }
 
     async function sendPayoutPayload(payload) {
       const token = getAuthToken();
       try {
-        const res = await fetch(`${API_BASE}/api/payouts`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(`${API_BASE}/api/payouts`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(payload) });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        toast('Payout registrato e DM inviato.');
-        await refreshReserved();
-      } catch (err) {
-        toast(`Errore invio payout: ${err.message}`, true);
-      }
+        toast('Payout registrato e DM inviato.'); await refreshReserved();
+      } catch (err) { toast(`Errore invio payout: ${err.message}`, true); }
     }
 
     async function sendPayout() {
       if (sessionUser?.role !== 'founder') return;
-      await sendPayoutPayload({
-        developerDiscordId: document.getElementById('p-dev').value.trim(),
-        periodLabel: document.getElementById('p-period').value.trim(),
-        amountRobux: Number(document.getElementById('p-amt').value),
-        salesCount: Number(document.getElementById('p-cnt').value) || 0,
-        receiptRef: document.getElementById('p-ref').value.trim()
-      });
+      await sendPayoutPayload({ developerDiscordId: document.getElementById('p-dev').value.trim(), periodLabel: document.getElementById('p-period').value.trim(), amountRobux: Number(document.getElementById('p-amt').value), salesCount: Number(document.getElementById('p-cnt').value) || 0, receiptRef: document.getElementById('p-ref').value.trim() });
     }
-
     async function sendPayoutForDev(devId) {
       if (sessionUser?.role !== 'founder') return;
-      await sendPayoutPayload({
-        developerDiscordId: String(devId),
-        periodLabel: document.getElementById('dp-period').value.trim(),
-        amountRobux: Number(document.getElementById('dp-amt').value),
-        salesCount: Number(document.getElementById('dp-cnt').value) || 0,
-        receiptRef: document.getElementById('dp-ref').value.trim()
-      });
+      await sendPayoutPayload({ developerDiscordId: String(devId), periodLabel: document.getElementById('dp-period').value.trim(), amountRobux: Number(document.getElementById('dp-amt').value), salesCount: Number(document.getElementById('dp-cnt').value) || 0, receiptRef: document.getElementById('dp-ref').value.trim() });
     }
 
     async function saveCatalogItem() {
       if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
-      const res = await fetch(`${API_BASE}/api/catalog`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          title: document.getElementById('c-title').value.trim(),
-          category: document.getElementById('c-cat').value,
-          price: document.getElementById('c-price').value.trim(),
-          image: document.getElementById('c-img').value.trim()
-        })
-      });
-      if (res.ok) { toast('Prodotto pubblicato.'); await loadCatalog(); await refreshReserved(); }
-      else toast('Errore pubblicazione catalogo.', true);
+      const res = await fetch(`${API_BASE}/api/catalog`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ title: document.getElementById('c-title').value.trim(), category: document.getElementById('c-cat').value, price: document.getElementById('c-price').value.trim(), image: document.getElementById('c-img').value.trim() }) });
+      if (res.ok) { toast('Prodotto pubblicato.'); await loadCatalog(); await refreshReserved(); } else toast('Errore pubblicazione catalogo.', true);
     }
 
     async function toggleCatalogItem(id, status) {
       if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
-      const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ status })
-      });
-      if (res.ok) { toast('Stato catalogo aggiornato.'); await loadCatalog(); await refreshReserved(); }
-      else toast('Errore aggiornamento catalogo.', true);
+      const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) });
+      if (res.ok) { toast('Stato catalogo aggiornato.'); await loadCatalog(); await refreshReserved(); } else toast('Errore aggiornamento catalogo.', true);
     }
 
     function downloadReceipt(id) {
       const p = payoutsData.find(x => String(x.id) === String(id));
       if (!p) return;
       const meta = resolveDevMeta(p.developer_discord_id, p.developer_name);
-      const txt = [
-        "FIRE'S STUDIO — RICEVUTA PAYOUT NEXUS",
-        `Periodo: ${p.period_label}`,
-        `Sviluppatore: ${meta.name} (${p.developer_discord_id})`,
-        `Importo: ${p.amount_robux} Robux`,
-        `Vendite incluse: ${p.sales_count}`,
-        `Riferimento: ${p.receipt_ref || 'N/D'}`,
-        `Data: ${new Date(p.created_at).toLocaleString('it-IT')}`
-      ].join('\n');
+      const txt = ["FIRE'S STUDIO — RICEVUTA PAYOUT", `Periodo: ${p.period_label}`, `Sviluppatore: ${meta.name} (${p.developer_discord_id})`, `Importo: ${p.amount_robux} Robux`, `Vendite incluse: ${p.sales_count}`, `Riferimento: ${p.receipt_ref || 'N/D'}`, `Data: ${new Date(p.created_at).toLocaleString('it-IT')}`].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
       a.download = `payout-${p.period_label.toLowerCase().replace(/\s+/g, '-')}.txt`;
@@ -1357,17 +1145,16 @@
     function exportSalesCsv() {
       const rows = getFilteredSales();
       const cols = ['id', 'developer_discord_id', 'buyer_username', 'product', 'gross_robux', 'dev_share_robux', 'status', 'created_at'];
-      const lines = [cols.join(',')].concat(
-        rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))
-      );
+      const lines = [cols.join(',')].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(',')));
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
-      a.download = 'vendite-nexus.csv';
+      a.download = 'vendite-fires-studio.csv';
       a.click();
     }
 
     loadTrack(0);
     renderPills();
+    loadOrgChart();
     loadCatalog();
     checkSession().then(ok => { if (ok) openReserved(); });
   </script>
