@@ -560,6 +560,7 @@
     let audioIdx = 0;
     let toastTimer = null;
     const busySales = new Set();
+    const busyPayouts = new Set();
 
     const audioEl = document.getElementById('bg-audio');
 
@@ -1004,19 +1005,24 @@
                     <th class="num">Vendite</th>
                     <th>DM</th>
                     <th>Ricevuta</th>
+                    ${isFounder ? '<th>Azioni</th>' : ''}
                   </tr>
                 </thead>
                 <tbody>
-                  ${myPayouts.map(p => `
-                    <tr>
-                      <td>${p.period_label}</td>
-                      ${isFounder ? `<td><code>${p.developer_discord_id}</code></td>` : ''}
-                      <td class="num">${p.amount_robux} R$</td>
-                      <td class="num">${p.sales_count}</td>
-                      <td class="small muted">${p.dm_status || '—'}</td>
-                      <td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>
-                    </tr>
-                  `).join('') || '<tr><td colspan="6" class="muted">Nessun payout registrato.</td></tr>'}
+                  ${myPayouts.map(p => {
+                    const locked = busyPayouts.has(String(p.id));
+                    return `
+                      <tr>
+                        <td>${p.period_label}</td>
+                        ${isFounder ? `<td><code>${p.developer_discord_id}</code></td>` : ''}
+                        <td class="num">${p.amount_robux} R$</td>
+                        <td class="num">${p.sales_count}</td>
+                        <td class="small muted">${p.dm_status || '—'}</td>
+                        <td><button class="btn-sm btn-ghost" onclick="downloadReceipt('${p.id}')">Scarica .txt</button></td>
+                        ${isFounder ? `<td><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deletePayout('${p.id}')">Elimina</button></td>` : ''}
+                      </tr>
+                    `;
+                  }).join('') || `<tr><td colspan="${isFounder ? 7 : 5}" class="muted">Nessun payout registrato.</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -1254,6 +1260,39 @@
       } finally {
         busySales.delete(key);
         renderSalesRows();
+      }
+    }
+
+    async function deletePayout(id) {
+      if (sessionUser?.role !== 'founder') return;
+      const key = String(id);
+      if (busyPayouts.has(key)) return;
+
+      const p = payoutsData.find(x => String(x.id) === key);
+      const label = p ? `${p.period_label} (${p.amount_robux} R$)` : `#${key}`;
+      if (!confirm(`Eliminare definitivamente il payout ${label}?\nVerrà ricalcolato anche il credito disponibile.`)) return;
+
+      const token = getAuthToken();
+      busyPayouts.add(key);
+      renderTab();
+
+      try {
+        const res = await fetch(`${API_BASE}/api/payouts/${encodeURIComponent(key)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        payoutsData = payoutsData.filter(x => String(x.id) !== key);
+        toast('Payout eliminato.');
+        renderKpisAndAlert();
+        renderTab();
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        busyPayouts.delete(key);
+        renderTab();
       }
     }
 
