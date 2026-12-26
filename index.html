@@ -10,7 +10,7 @@
       --surface: #141416;
       --surface-2: #1c1c1e;
       --surface-3: #2c2c2e;
-      --surface-glass: rgba(20, 20, 22, 0.78);
+      --surface-glass: rgba(20, 20, 22, 0.82);
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f5f5f7;
@@ -24,7 +24,7 @@
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
     }
     * {
       box-sizing: border-box;
@@ -47,18 +47,62 @@
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
+
     nav {
       position: sticky; top: 0; z-index: 30;
       background: var(--surface-glass);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 28px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      width: 38px; height: 38px; padding: 0; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hamburger:hover { border-color: var(--border-strong); background: var(--surface-3); }
+    .hamburger-lines { display: flex; flex-direction: column; gap: 4px; width: 16px; }
+    .hamburger-lines span { display: block; height: 1.8px; width: 100%; background: var(--text); border-radius: 2px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; cursor: pointer; }
     .brand-logo { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; box-shadow: 0 0 14px rgba(255, 119, 13, 0.25); }
     .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* Drawer laterale sinistro */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 70;
+      width: min(310px, 86vw);
+      background: var(--surface); border-right: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding: 20px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      transform: translateX(-100%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 6px 14px; border-bottom: 1px solid var(--border); margin-bottom: 6px;
+    }
+    .drawer-section {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); font-weight: 600; padding: 10px 10px 4px;
+    }
+    .drawer-link {
+      width: 100%; justify-content: flex-start; border-radius: var(--radius-md);
+      background: transparent; border: 1px solid transparent; padding: 10px 12px; font-size: 14px;
+    }
+    .drawer-link:hover { background: var(--surface-2); border-color: var(--border); }
+    .drawer-link.active { background: var(--surface-3); border-color: rgba(255, 119, 13, 0.45); color: #fff; font-weight: 600; }
+    .drawer-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+
     button, .btn {
       background: var(--surface-3); color: var(--text); border: 1px solid transparent;
       padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500;
@@ -77,15 +121,20 @@
     .btn-err { background: rgba(255,69,58,0.14); color: var(--err); }
     .btn-del { background: rgba(255,69,58,0.18); color: #ff6961; border-color: rgba(255,69,58,0.35); }
     .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; }
-    .hero { text-align: center; padding: 40px 20px 24px; margin-bottom: 12px; }
-    .hero small { color: var(--fire); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
-    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 760px; }
-    .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 34px 24px 80px; }
+    .page-header {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .page-header small { color: var(--fire); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; display: block; margin-bottom: 4px; }
+    .page-header h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .page-header p { color: var(--muted); font-size: 14px; max-width: 560px; margin-top: 6px; }
+
     .catalog-toolbar {
       display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 10px 12px; margin: 16px 0 14px;
+      padding: 10px 12px; margin-bottom: 14px;
     }
     .catalog-toolbar input[type="search"] {
       flex: 1; min-width: 220px; margin-bottom: 0; background: var(--bg);
@@ -96,7 +145,8 @@
       border-radius: 999px; padding: 9px 14px;
     }
     .catalog-count { font-size: 12px; color: var(--muted); padding: 0 6px; white-space: nowrap; }
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
     .pill {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
       padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
@@ -118,7 +168,8 @@
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
     }
     .card-price { font-weight: 700; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
-    .about-section { margin-top: 56px; display: flex; flex-direction: column; gap: 22px; }
+
+    .page-stack { display: flex; flex-direction: column; gap: 20px; }
     .about-banner {
       position: relative; overflow: hidden;
       background:
@@ -136,8 +187,10 @@
       padding: 18px; border-left: 3px solid rgba(255, 119, 13, 0.65);
     }
     .feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .gallery-img { width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-3); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .gallery-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .gallery-img { width: 100%; height: 200px; object-fit: cover; display: block; background: var(--surface-3); }
+    .gallery-cap { padding: 10px 14px; font-size: 12px; color: var(--muted); }
     .org-tier { display: flex; flex-direction: column; gap: 12px; }
     .org-tier-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
     .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
@@ -153,6 +206,7 @@
       display: grid; place-items: center; font-weight: 700; font-size: 15px; flex-shrink: 0;
     }
     .avatar-lg { width: 54px; height: 54px; font-size: 20px; }
+
     .res-head {
       display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
       padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
@@ -212,7 +266,7 @@
     .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-top: 6px; }
     .cmd-item { width: 100%; justify-content: space-between; border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; font-size: 13px; }
     .toast {
-      position: fixed; top: 72px; right: 22px; z-index: 50;
+      position: fixed; top: 72px; right: 22px; z-index: 80;
       background: var(--surface-2); border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
       padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; max-width: 400px; box-shadow: var(--shadow);
     }
@@ -220,29 +274,62 @@
     @media (max-width: 900px) {
       .split-2, .split-form { grid-template-columns: 1fr; }
       nav { padding: 12px 16px; }
-      .container { padding: 28px 16px 72px; }
+      .container { padding: 26px 16px 72px; }
+      .nav-actions .nav-hide-mobile { display: none; }
     }
   </style>
 </head>
 <body>
   <nav>
-    <div class="brand">
-      <img class="brand-logo" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
-      Fire's Studio
+    <div class="nav-left">
+      <button class="hamburger" type="button" aria-label="Apri menu" onclick="toggleDrawer(true)">
+        <div class="hamburger-lines"><span></span><span></span><span></span></div>
+      </button>
+      <div class="brand" onclick="goPage('catalog')">
+        <img class="brand-logo" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
+        Fire's Studio
+      </div>
     </div>
     <div class="nav-actions">
-      <button class="btn-ghost btn-sm" onclick="openCmd()">⌘K</button>
-      <button class="btn-ghost" onclick="goShowroom()">Showroom</button>
-      <button class="btn-ghost" onclick="goAbout()">Chi siamo</button>
-      <button class="btn-primary" onclick="openReserved()">Area riservata</button>
+      <button class="btn-ghost btn-sm nav-hide-mobile" onclick="openCmd()">⌘K</button>
+      <button class="btn-primary btn-sm" onclick="openReserved()">Area riservata</button>
     </div>
   </nav>
-  <main id="view-public" class="container">
-    <section class="hero">
-      <small>Fire's Studio • Catalogo</small>
-      <h1>Asset e sistemi per server Roblox.</h1>
-      <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Scegli la categoria e apri un ticket su Discord.</p>
-    </section>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" class="drawer" aria-label="Menu di navigazione">
+    <div class="drawer-head">
+      <div class="brand" style="cursor:default;">
+        <img class="brand-logo" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
+        Fire's Studio
+      </div>
+      <button class="btn-ghost btn-sm" onclick="toggleDrawer(false)">✕</button>
+    </div>
+
+    <div class="drawer-section">Pagine</div>
+    <button class="drawer-link active" data-page="catalog" onclick="goPage('catalog')">Catalogo</button>
+    <button class="drawer-link" data-page="gallery" onclick="goPage('gallery')">Galleria render</button>
+    <button class="drawer-link" data-page="about" onclick="goPage('about')">Chi siamo &amp; Organigramma</button>
+    <button class="drawer-link" data-page="reserved" onclick="openReserved(true)">Area riservata</button>
+
+    <div class="drawer-section">Community</div>
+    <a class="btn btn-ghost drawer-link" href="https://discord.gg/Kpf2KUtZxn" target="_blank" rel="noopener noreferrer">Server Discord</a>
+    <a class="btn btn-ghost drawer-link" href="https://www.roblox.com/it/communities/163676421/Fires-Studio#!/about" target="_blank" rel="noopener noreferrer">Gruppo Roblox</a>
+
+    <div class="drawer-footer">
+      <button class="btn-ghost btn-sm" onclick="toggleDrawer(false); openCmd();">Comandi rapidi (⌘K)</button>
+    </div>
+  </aside>
+
+  <!-- PAGINA 1: CATALOGO -->
+  <main id="view-catalog" class="container">
+    <div class="page-header">
+      <div>
+        <small>Fire's Studio • Showroom</small>
+        <h1>Catalogo asset Roblox</h1>
+        <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Cerca il modello e copia il testo per il ticket.</p>
+      </div>
+    </div>
     <div class="catalog-toolbar">
       <input id="catalog-search" type="search" placeholder="Cerca modello, categoria o tag (es. Vespa, Polizia, BMW)..." oninput="renderCatalog()" />
       <select id="catalog-sort" onchange="renderCatalog()">
@@ -255,9 +342,58 @@
     </div>
     <div id="category-pills" class="pills"></div>
     <div id="catalog-grid" class="grid"></div>
-    <section id="about-section" class="about-section">
+  </main>
+
+  <!-- PAGINA 2: GALLERIA -->
+  <main id="view-gallery" class="container hidden">
+    <div class="page-header">
+      <div>
+        <small>Fire's Studio • Showcase</small>
+        <h1>Galleria render &amp; divise</h1>
+        <p>Anteprime di veicoli, livree e uniformi realizzate per server roleplay italiani.</p>
+      </div>
+      <button class="btn-ghost" onclick="goPage('catalog')">← Vai al catalogo</button>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-card">
+        <img class="gallery-img" src="assets/range-rover.jpg" alt="SUV Range Rover" onerror="this.style.display='none'" />
+        <figcaption class="gallery-cap">SUV Range Rover</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img class="gallery-img" src="assets/vespa.jpg" alt="Scooter" onerror="this.style.display='none'" />
+        <figcaption class="gallery-cap">Vespa 125 / Scooter</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img class="gallery-img" src="assets/golf.jpg" alt="Compatta sportiva" onerror="this.style.display='none'" />
+        <figcaption class="gallery-cap">Compatta sportiva</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img class="gallery-img" src="assets/bmw-m3.jpg" alt="Berlina sportiva" onerror="this.style.display='none'" />
+        <figcaption class="gallery-cap">Berlina sportiva</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img class="gallery-img" src="assets/divisa-polizia.png" alt="Divisa Polizia" onerror="this.style.display='none'" />
+        <figcaption class="gallery-cap">Divisa Polizia</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img class="gallery-img" src="assets/divisa-cri.png" alt="Divisa Croce Rossa Italiana" onerror="this.style.display='none'" />
+        <figcaption class="gallery-cap">Divisa Croce Rossa Italiana</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <!-- PAGINA 3: CHI SIAMO & ORGANIGRAMMA -->
+  <main id="view-about" class="container hidden">
+    <div class="page-header">
+      <div>
+        <small>Fire's Studio • Team</small>
+        <h1>Chi siamo &amp; Organigramma</h1>
+        <p>Direzione, sviluppatori e servizi su misura per la community Roblox.</p>
+      </div>
+      <button class="btn-ghost" onclick="goPage('catalog')">← Vai al catalogo</button>
+    </div>
+    <div class="page-stack">
       <div class="about-banner">
-        <small class="muted" style="text-transform:uppercase;letter-spacing:0.14em;font-weight:600;font-size:11px;">Chi siamo</small>
         <div class="dev-head">
           <img class="brand-logo" style="width:36px;height:36px;border-radius:10px;" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
           <h2>Fire's Studio</h2>
@@ -273,6 +409,7 @@
           <a class="btn btn-ghost" href="https://www.roblox.com/it/communities/163676421/Fires-Studio#!/about" target="_blank" rel="noopener noreferrer">Gruppo Roblox</a>
         </div>
       </div>
+
       <div class="features-grid">
         <article class="feature-card">
           <h3>Asset Premium &amp; Modellazione</h3>
@@ -291,14 +428,7 @@
           <p class="muted small">Assistenza dedicata e aggiornamenti costanti.</p>
         </article>
       </div>
-      <div class="gallery-grid">
-        <img class="gallery-img" src="assets/range-rover.jpg" alt="SUV Range Rover" onerror="this.style.display='none'" />
-        <img class="gallery-img" src="assets/vespa.jpg" alt="Scooter" onerror="this.style.display='none'" />
-        <img class="gallery-img" src="assets/golf.jpg" alt="Compatta sportiva" onerror="this.style.display='none'" />
-        <img class="gallery-img" src="assets/bmw-m3.jpg" alt="Berlina sportiva" onerror="this.style.display='none'" />
-        <img class="gallery-img" src="assets/divisa-polizia.png" alt="Divisa Polizia" onerror="this.style.display='none'" />
-        <img class="gallery-img" src="assets/divisa-cri.png" alt="Divisa Croce Rossa Italiana" onerror="this.style.display='none'" />
-      </div>
+
       <div class="panel">
         <div class="panel-head">
           <h2>Organigramma Fire's Studio</h2>
@@ -306,17 +436,21 @@
         </div>
         <div id="org-chart" style="display:flex;flex-direction:column;gap:18px;"></div>
       </div>
-    </section>
+    </div>
   </main>
+
+  <!-- PAGINA 4A: LOGIN AREA RISERVATA -->
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
       <img class="brand-logo" style="width:46px;height:46px;border-radius:12px;margin:0 auto 4px;" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
       <h2 id="login-title" style="font-size:22px; letter-spacing:-0.02em;">Area riservata</h2>
       <p id="login-copy" class="muted">Collega il tuo account Discord. Nessuna registrazione manuale: il ruolo viene verificato in automatico.</p>
       <button class="btn-primary" style="width:100%; padding:11px 16px; margin-top:6px;" onclick="startDiscordAuth()">Continua con Discord</button>
-      <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="goShowroom()">Torna allo showroom</button>
+      <button class="btn-ghost" style="width:100%; padding:10px 16px;" onclick="goPage('catalog')">Torna al catalogo</button>
     </div>
   </main>
+
+  <!-- PAGINA 4B: DASHBOARD AREA RISERVATA -->
   <main id="view-reserved" class="container hidden">
     <div class="res-head">
       <div>
@@ -340,6 +474,7 @@
     <div id="kpi-row" class="kpi-grid"></div>
     <div id="tab-content"></div>
   </main>
+
   <dialog id="status-modal">
     <form id="status-form" method="dialog">
       <h2 id="modal-title" style="font-size:17px; margin-bottom:6px;">Aggiorna vendita</h2>
@@ -354,14 +489,17 @@
       </div>
     </form>
   </dialog>
+
   <dialog id="cmd-modal">
-    <input id="cmd-input" type="search" placeholder="Vai a una sezione o cerca sviluppatore..." oninput="renderCmdList()" style="margin-bottom:6px;" />
+    <input id="cmd-input" type="search" placeholder="Vai a una pagina o cerca sviluppatore..." oninput="renderCmdList()" style="margin-bottom:6px;" />
     <div id="cmd-list" class="cmd-list"></div>
     <div class="modal-actions" style="margin-top:12px;">
       <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('cmd-modal').close()">Chiudi</button>
     </div>
   </dialog>
+
   <div id="toast" class="toast hidden"></div>
+
   <script>
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
     const CATEGORIES = [
@@ -381,6 +519,8 @@
       vacation: 'In ferie',
       inactive: 'Inattivo'
     };
+
+    let activePage = 'catalog';
     let activeCategory = 'tutti';
     let activeTab = 'overview';
     let selectedDevId = null;
@@ -395,15 +535,43 @@
     let toastTimer = null;
     const busySales = new Set();
     const busyPayouts = new Set();
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function syncDrawerActive(page) {
+      document.querySelectorAll('.drawer-link[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === page);
+      });
+    }
+
+    function setView(v) {
+      ['catalog', 'gallery', 'about', 'login', 'reserved'].forEach(id =>
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v)
+      );
+      activePage = v;
+      syncDrawerActive(v === 'login' ? 'reserved' : v);
+    }
+
+    function goPage(page) {
+      toggleDrawer(false);
+      setView(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function getAuthToken() {
       const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
       return t;
     }
+
     function currentPeriodLabel() {
       const s = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
       return s.charAt(0).toUpperCase() + s.slice(1);
     }
+
     function toast(msg, err = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -412,18 +580,21 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
     }
+
     function parsePriceNumber(priceStr) {
       const raw = String(priceStr || '').toLowerCase();
       if (raw.includes('free') || raw.includes('gratis')) return 0;
       const m = raw.match(/\d+/);
       return m ? Number(m[0]) : Number.MAX_SAFE_INTEGER;
     }
+
     function copyTicketText(title) {
       const text = `Vorrei acquistare: ${title}`;
       navigator.clipboard?.writeText(text)
         .then(() => toast(`Copiato: "${text}" — incollalo nel ticket Discord!`))
         .catch(() => toast(`Nome asset: ${title}`));
     }
+
     function resolveDevMeta(id, fallbackName, fallbackAvatar) {
       const key = String(id || '');
       const fromDir = developersDirectory.find(d => String(d.discord_id || d.id) === key);
@@ -438,23 +609,19 @@
       const avatar = fromDir?.avatar_url || fromDir?.avatar || fallbackAvatar || fromKnown?.avatar || '';
       return { id: key, name, avatar };
     }
+
     function avatarHtml(name, avatarUrl, lg = false) {
       const cls = lg ? 'avatar avatar-lg' : 'avatar';
       if (avatarUrl) return `<img class="${cls}" src="${avatarUrl}" alt="${name}" />`;
       const initial = (name || '?').trim().charAt(0).toUpperCase();
       return `<div class="${cls}">${initial}</div>`;
     }
+
     function workStatusBadge(status) {
       const safe = ['active', 'vacation', 'inactive'].includes(status) ? status : 'active';
       return `<span class="status st-${safe}">${WORK_STATUS_LABELS[safe]}</span>`;
     }
-    function setView(v) {
-      ['public', 'login', 'reserved'].forEach(id =>
-        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v)
-      );
-    }
-    function goShowroom() { setView('public'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    function goAbout() { setView('public'); document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' }); }
+
     async function loadOrgChart() {
       const el = document.getElementById('org-chart');
       if (!el) return;
@@ -508,31 +675,35 @@
         </div>
       `;
     }
+
     function showBlockedLogin(title, copy) {
       document.getElementById('login-title').textContent = title;
       document.getElementById('login-copy').textContent = copy;
       setView('login');
     }
+
     function openCmd() {
       const dlg = document.getElementById('cmd-modal');
       document.getElementById('cmd-input').value = '';
       renderCmdList();
       dlg.showModal();
     }
+
     function renderCmdList() {
       const q = (document.getElementById('cmd-input').value || '').trim().toLowerCase();
       const items = [
-        { label: 'Showroom pubblico', action: goShowroom },
-        { label: 'Chi siamo & Organigramma', action: goAbout }
+        { label: 'Catalogo asset', action: () => goPage('catalog') },
+        { label: 'Galleria render', action: () => goPage('gallery') },
+        { label: 'Chi siamo & Organigramma', action: () => goPage('about') }
       ];
       if (sessionUser && ['founder', 'developer'].includes(sessionUser.role)) {
         const isFounder = sessionUser.role === 'founder';
-        items.push({ label: 'Panoramica', action: () => { setView('reserved'); switchTab('overview'); } });
+        items.push({ label: 'Area riservata • Panoramica', action: () => { setView('reserved'); switchTab('overview'); } });
         items.push({ label: isFounder ? 'Vendite in attesa' : 'Le mie vendite', action: () => { setView('reserved'); switchTab('pending'); } });
         if (isFounder) {
           items.push({ label: 'Profili sviluppatori', action: () => { setView('reserved'); switchTab('developers'); } });
           items.push({ label: 'Payout', action: () => { setView('reserved'); switchTab('payouts'); } });
-          items.push({ label: 'Catalogo', action: () => { setView('reserved'); switchTab('catalog'); } });
+          items.push({ label: 'Gestione catalogo', action: () => { setView('reserved'); switchTab('catalog'); } });
           items.push({ label: 'Audit log', action: () => { setView('reserved'); switchTab('audit'); } });
           buildDeveloperProfiles().forEach(d => {
             items.push({
@@ -551,9 +722,12 @@
         btn.onclick = () => { document.getElementById('cmd-modal').close(); filtered[idx].action(); };
       });
     }
+
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') toggleDrawer(false);
     });
+
     function renderPills() {
       document.getElementById('category-pills').innerHTML = CATEGORIES.map(c => `
         <button class="pill ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${c}')">
@@ -561,7 +735,9 @@
         </button>
       `).join('');
     }
+
     function selectCategory(c) { activeCategory = c; renderPills(); renderCatalog(); }
+
     async function loadCatalog() {
       try {
         const res = await fetch(`${API_BASE}/api/catalog`);
@@ -569,6 +745,7 @@
       } catch { catalogItems = []; }
       renderCatalog();
     }
+
     function renderCatalog() {
       const q = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
       const sortMode = document.getElementById('catalog-sort')?.value || 'default';
@@ -619,10 +796,12 @@
         `;
       }).join('');
     }
+
     function startDiscordAuth() {
       const redirect = encodeURIComponent(window.location.href.split('#')[0]);
       window.location.href = `${API_BASE}/auth/discord?redirect=${redirect}`;
     }
+
     async function checkSession() {
       const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       const tokenFromUrl = hashParams.get('token');
@@ -645,6 +824,7 @@
         return false;
       }
     }
+
     async function linkRobloxAccount() {
       const input = document.getElementById('roblox-link-input');
       const username = (input?.value || '').trim();
@@ -670,6 +850,7 @@
         toast(`Errore collegamento Roblox: ${err.message}`, true);
       }
     }
+
     async function updateDevStatus(devId) {
       if (sessionUser?.role !== 'founder') return;
       const workStatus = document.getElementById('dev-work-status')?.value || 'active';
@@ -690,7 +871,9 @@
         toast(`Errore aggiornamento stato: ${err.message}`, true);
       }
     }
-    async function openReserved() {
+
+    async function openReserved(fromDrawer = false) {
+      if (fromDrawer) toggleDrawer(false);
       const ok = await checkSession();
       if (!ok || !sessionUser) return showBlockedLogin('Accesso riservato', 'Accedi con Discord per verificare il tuo ruolo.');
       if (!['founder', 'developer'].includes(sessionUser.role)) {
@@ -707,12 +890,14 @@
       checkHealth();
       await refreshReserved();
     }
+
     function logout() {
       sessionToken = ''; sessionUser = null;
       localStorage.removeItem('fires_token');
       localStorage.removeItem('nexus_token');
-      setView('public');
+      setView('catalog');
     }
+
     function buildTabs() {
       const isFounder = sessionUser.role === 'founder';
       const tabs = isFounder
@@ -734,15 +919,18 @@
         <button class="pill ${i === 0 ? 'active' : ''}" data-tab="${t.id}" onclick="switchTab('${t.id}', this)">${t.label}</button>
       `).join('');
     }
+
     function syncTabButtons() {
       document.querySelectorAll('#staff-tabs .pill').forEach(p => p.classList.toggle('active', p.dataset.tab === activeTab));
     }
-    function switchTab(tab, btn) {
+
+    function switchTab(tab) {
       activeTab = tab;
       if (tab !== 'developers') selectedDevId = null;
       syncTabButtons();
       renderTab();
     }
+
     async function checkHealth() {
       try {
         const res = await fetch(`${API_BASE}/health`);
@@ -754,6 +942,7 @@
         document.getElementById('health-text').textContent = 'Backend non raggiungibile';
       }
     }
+
     async function refreshReserved() {
       const token = getAuthToken();
       if (!token) return;
@@ -777,12 +966,14 @@
       renderKpisAndAlert();
       renderTab();
     }
+
     function computeWallet(sales, payouts) {
       const pending = sales.filter(s => s.status === 'pending').reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
       const earned = sales.filter(s => ['confirmed', 'available'].includes(s.status)).reduce((a, s) => a + Number(s.dev_share_robux || 0), 0);
       const paid = payouts.reduce((a, p) => a + Number(p.amount_robux || 0), 0);
       return { pending, available: Math.max(0, earned - paid), paid };
     }
+
     function renderKpisAndAlert() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
@@ -805,18 +996,21 @@
         { lbl: 'Già pagato', val: `${wallet.paid} R$` }
       ].map(k => `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div></div>`).join('');
     }
+
     function calcSplit(gross) {
       const g = Math.max(0, Math.round(Number(gross) || 0));
       const net = Math.round(g * 0.7);
       const hub = Math.round(net * 0.15);
       return { g, net, hub, dev: net - hub };
     }
+
     function renderCalculatorOutput() {
       const { g, net, hub, dev } = calcSplit(document.getElementById('calc-gross')?.value || 0);
       const out = document.getElementById('calc-output');
       if (!out) return;
       out.innerHTML = `<dt>Netto Roblox (70%)</dt><dd>${net} R$</dd><dt>Fee Studio (15%)</dt><dd>${hub} R$</dd><dt>Quota Dev (85%)</dt><dd>${dev} R$</dd><dt>Lordo</dt><dd>${g} R$</dd>`;
     }
+
     function drawTrendChart(rows) {
       const canvas = document.getElementById('trend-canvas');
       if (!canvas) return;
@@ -850,6 +1044,7 @@
       ctx.fillStyle = '#8e8e93'; ctx.font = '11px -apple-system, sans-serif';
       series.forEach((pt, idx) => ctx.fillText(pt.m.slice(5), padL + (idx / Math.max(1, series.length - 1)) * plotW - 10, h - 8));
     }
+
     function buildDeveloperProfiles() {
       const map = new Map();
       for (const d of developersDirectory) {
@@ -857,12 +1052,8 @@
         if (!id) continue;
         const meta = resolveDevMeta(id, d.username, d.avatar_url);
         map.set(id, {
-          id,
-          name: meta.name,
-          avatar: meta.avatar,
-          roblox: d.roblox_username || '',
-          robloxId: d.roblox_id || '',
-          robloxAvatar: d.roblox_avatar_url || '',
+          id, name: meta.name, avatar: meta.avatar,
+          roblox: d.roblox_username || '', robloxId: d.roblox_id || '', robloxAvatar: d.roblox_avatar_url || '',
           work_status: ['active', 'vacation', 'inactive'].includes(d.work_status) ? d.work_status : 'active',
           status_note: d.status_note || '',
           total: 0, pending: 0, approved: 0, gross: 0, earned: 0, paid: 0
@@ -884,16 +1075,15 @@
         e.paid += Number(p.amount_robux || 0);
         map.set(id, e);
       }
-      return Array.from(map.values()).map(d => ({
-        ...d,
-        available: Math.max(0, d.earned - d.paid)
-      })).sort((a, b) => b.gross - a.gross || b.paid - a.paid);
+      return Array.from(map.values()).map(d => ({ ...d, available: Math.max(0, d.earned - d.paid) })).sort((a, b) => b.gross - a.gross || b.paid - a.paid);
     }
+
     function fillAvailableForDev(period, amount, count) {
       document.getElementById('dp-period').value = period;
       document.getElementById('dp-amt').value = amount;
       document.getElementById('dp-cnt').value = count;
     }
+
     function renderTab() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
@@ -1033,6 +1223,7 @@
         box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Attore</th><th>Azione</th><th>Dettagli</th></tr></thead><tbody>${auditData.map(l => `<tr><td class="small muted">${new Date(l.created_at).toLocaleString('it-IT')}</td><td><code>${l.actor_discord_id}</code></td><td>${l.action}</td><td class="small muted">${l.details || ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nessun log.</td></tr>'}</tbody></table></div>`;
       }
     }
+
     function getFilteredSales() {
       const isFounder = sessionUser.role === 'founder';
       const mine = isFounder ? salesData : salesData.filter(s => s.developer_discord_id === sessionUser.id);
@@ -1047,6 +1238,7 @@
         return `${s.id} ${meta.name} ${s.developer_discord_id} ${s.buyer_username || ''} ${s.product || ''}`.toLowerCase().includes(q);
       });
     }
+
     function renderSalesRows() {
       const isFounder = sessionUser.role === 'founder';
       const rows = getFilteredSales();
@@ -1058,6 +1250,7 @@
         return `<tr><td class="muted">#${rows.length - idx}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td><span class="status st-${s.status}">${s.status}</span></td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
       }).join('') || `<tr><td colspan="${isFounder ? 9 : 7}" class="muted">Nessuna vendita trovata.</td></tr>`;
     }
+
     function openStatusModal(id, status) {
       if (sessionUser?.role !== 'founder') return;
       const sale = salesData.find(s => String(s.id) === String(id));
@@ -1069,7 +1262,9 @@
       document.getElementById('private-note-input').value = sale.private_note || '';
       document.getElementById('status-modal').showModal();
     }
+
     function closeStatusModal() { pendingStatusChange = null; document.getElementById('status-modal').close(); }
+
     document.getElementById('status-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!pendingStatusChange || sessionUser?.role !== 'founder') return;
@@ -1091,6 +1286,7 @@
       } catch (err) { toast(`Errore aggiornamento vendita: ${err.message}`, true); }
       finally { busySales.delete(key); }
     });
+
     async function deleteSale(id) {
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
@@ -1109,6 +1305,7 @@
       } catch (err) { toast(`Impossibile eliminare vendita: ${err.message}`, true); }
       finally { busySales.delete(key); renderSalesRows(); }
     }
+
     async function deletePayout(id) {
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
@@ -1127,6 +1324,7 @@
       } catch (err) { toast(`Impossibile eliminare payout: ${err.message}`, true); }
       finally { busyPayouts.delete(key); renderTab(); }
     }
+
     async function sendPayoutPayload(payload) {
       const token = getAuthToken();
       try {
@@ -1136,26 +1334,31 @@
         toast('Payout registrato e DM inviato.'); await refreshReserved();
       } catch (err) { toast(`Errore invio payout: ${err.message}`, true); }
     }
+
     async function sendPayout() {
       if (sessionUser?.role !== 'founder') return;
       await sendPayoutPayload({ developerDiscordId: document.getElementById('p-dev').value.trim(), periodLabel: document.getElementById('p-period').value.trim(), amountRobux: Number(document.getElementById('p-amt').value), salesCount: Number(document.getElementById('p-cnt').value) || 0, receiptRef: document.getElementById('p-ref').value.trim() });
     }
+
     async function sendPayoutForDev(devId) {
       if (sessionUser?.role !== 'founder') return;
       await sendPayoutPayload({ developerDiscordId: String(devId), periodLabel: document.getElementById('dp-period').value.trim(), amountRobux: Number(document.getElementById('dp-amt').value), salesCount: Number(document.getElementById('dp-cnt').value) || 0, receiptRef: document.getElementById('dp-ref').value.trim() });
     }
+
     async function saveCatalogItem() {
       if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
       const res = await fetch(`${API_BASE}/api/catalog`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ title: document.getElementById('c-title').value.trim(), category: document.getElementById('c-cat').value, price: document.getElementById('c-price').value.trim(), image: document.getElementById('c-img').value.trim() }) });
       if (res.ok) { toast('Prodotto pubblicato.'); await loadCatalog(); await refreshReserved(); } else toast('Errore pubblicazione catalogo.', true);
     }
+
     async function toggleCatalogItem(id, status) {
       if (sessionUser?.role !== 'founder') return;
       const token = getAuthToken();
       const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) });
       if (res.ok) { toast('Stato catalogo aggiornato.'); await loadCatalog(); await refreshReserved(); } else toast('Errore aggiornamento catalogo.', true);
     }
+
     function downloadReceipt(id) {
       const p = payoutsData.find(x => String(x.id) === String(id));
       if (!p) return;
@@ -1166,6 +1369,7 @@
       a.download = `payout-${p.period_label.toLowerCase().replace(/\s+/g, '-')}.txt`;
       a.click();
     }
+
     function exportSalesCsv() {
       const rows = getFilteredSales();
       const cols = ['id', 'developer_discord_id', 'buyer_username', 'product', 'gross_robux', 'dev_share_robux', 'status', 'created_at'];
@@ -1175,6 +1379,7 @@
       a.download = 'vendite-fires-studio.csv';
       a.click();
     }
+
     renderPills();
     loadOrgChart();
     loadCatalog();
