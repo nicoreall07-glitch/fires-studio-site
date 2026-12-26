@@ -33,7 +33,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; font-size: 14px; }
+    body {
+      background:
+        radial-gradient(ellipse 80% 420px at 50% -120px, rgba(255, 119, 13, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      font-size: 14px;
+    }
     .hidden { display: none !important; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
@@ -69,11 +77,25 @@
     .btn-err { background: rgba(255,69,58,0.14); color: var(--err); }
     .btn-del { background: rgba(255,69,58,0.18); color: #ff6961; border-color: rgba(255,69,58,0.35); }
     .btn-del:hover { background: var(--err); color: #fff; border-color: var(--err); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 36px 24px 110px; }
-    .hero { text-align: center; padding: 48px 20px 32px; margin-bottom: 16px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; }
+    .hero { text-align: center; padding: 40px 20px 24px; margin-bottom: 12px; }
     .hero small { color: var(--fire); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 11px; }
     .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin: 12px auto; max-width: 760px; }
     .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
+    .catalog-toolbar {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 10px 12px; margin: 16px 0 14px;
+    }
+    .catalog-toolbar input[type="search"] {
+      flex: 1; min-width: 220px; margin-bottom: 0; background: var(--bg);
+      border-radius: 999px; padding: 9px 14px;
+    }
+    .catalog-toolbar select {
+      width: auto; min-width: 165px; margin-bottom: 0; background: var(--bg);
+      border-radius: 999px; padding: 9px 14px;
+    }
+    .catalog-count { font-size: 12px; color: var(--muted); padding: 0 6px; white-space: nowrap; }
     .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
     .pill {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
@@ -84,12 +106,18 @@
     .card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
-    .card-clickable { cursor: pointer; transition: border-color 0.16s ease, transform 0.16s ease; }
-    .card-clickable:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-    .card-thumb { width: 100%; height: 156px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-3); }
+    .card:hover { border-color: rgba(255, 119, 13, 0.35); transform: translateY(-2px); }
+    .card-clickable { cursor: pointer; }
+    .card-thumb { width: 100%; height: 166px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-3); }
     .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
-    .tag { background: var(--surface-3); padding: 3px 9px; border-radius: 999px; }
+    .tag { background: var(--surface-3); padding: 3px 9px; border-radius: 999px; text-transform: capitalize; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .card-price { font-weight: 700; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
     .about-section { margin-top: 56px; display: flex; flex-direction: column; gap: 22px; }
     .about-banner {
       position: relative; overflow: hidden;
@@ -160,6 +188,7 @@
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
       padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 12px; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--border-strong); }
     .filters input, .filters select { margin-bottom: 0; width: auto; }
     .filters input[type="search"] { flex: 1; min-width: 220px; }
     .kv-list { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; }
@@ -182,13 +211,6 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
     .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-top: 6px; }
     .cmd-item { width: 100%; justify-content: space-between; border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; font-size: 13px; }
-    .audio-bar {
-      position: fixed; bottom: 18px; right: 18px; z-index: 40;
-      background: var(--surface-glass); backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px;
-      display: flex; align-items: center; gap: 8px; font-size: 12px; box-shadow: var(--shadow);
-    }
     .toast {
       position: fixed; top: 72px; right: 22px; z-index: 50;
       background: var(--surface-2); border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
@@ -198,7 +220,7 @@
     @media (max-width: 900px) {
       .split-2, .split-form { grid-template-columns: 1fr; }
       nav { padding: 12px 16px; }
-      .container { padding: 28px 16px 100px; }
+      .container { padding: 28px 16px 72px; }
     }
   </style>
 </head>
@@ -221,6 +243,16 @@
       <h1>Asset e sistemi per server Roblox.</h1>
       <p>Veicoli cubbettosi, auto realistiche, script Luau, UI e build su misura. Scegli la categoria e apri un ticket su Discord.</p>
     </section>
+    <div class="catalog-toolbar">
+      <input id="catalog-search" type="search" placeholder="Cerca modello, categoria o tag (es. Vespa, Polizia, BMW)..." oninput="renderCatalog()" />
+      <select id="catalog-sort" onchange="renderCatalog()">
+        <option value="default">Ordine predefinito</option>
+        <option value="price-asc">Prezzo: crescente</option>
+        <option value="price-desc">Prezzo: decrescente</option>
+        <option value="title-asc">Nome: A → Z</option>
+      </select>
+      <span id="catalog-count" class="catalog-count">0 asset</span>
+    </div>
     <div id="category-pills" class="pills"></div>
     <div id="catalog-grid" class="grid"></div>
     <section id="about-section" class="about-section">
@@ -329,13 +361,6 @@
       <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('cmd-modal').close()">Chiudi</button>
     </div>
   </dialog>
-  <div class="audio-bar">
-    <button class="btn-sm" id="audio-toggle" onclick="toggleAudio()">Play</button>
-    <span id="audio-track" class="muted" style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Showroom Pulse</span>
-    <button class="btn-sm" onclick="nextTrack()">Next</button>
-    <button class="btn-sm" id="audio-mute" onclick="toggleMute()">Mute</button>
-  </div>
-  <audio id="bg-audio" preload="none"></audio>
   <div id="toast" class="toast hidden"></div>
   <script>
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
@@ -348,10 +373,6 @@
       'veicoli cubbettosi': 'assets/bmw-m3.jpg',
       'clothes': 'assets/divisa-polizia.png'
     };
-    const PLAYLIST = [
-      { title: 'Showroom Pulse', url: '' },
-      { title: 'Night Drive', url: '' }
-    ];
     const KNOWN_USERS = {
       '1229426956957782146': { name: 'NicoReall007', avatar: '' }
     };
@@ -371,11 +392,9 @@
     let developersDirectory = [];
     let auditData = [];
     let pendingStatusChange = null;
-    let audioIdx = 0;
     let toastTimer = null;
     const busySales = new Set();
     const busyPayouts = new Set();
-    const audioEl = document.getElementById('bg-audio');
     function getAuthToken() {
       const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
@@ -392,6 +411,18 @@
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+    }
+    function parsePriceNumber(priceStr) {
+      const raw = String(priceStr || '').toLowerCase();
+      if (raw.includes('free') || raw.includes('gratis')) return 0;
+      const m = raw.match(/\d+/);
+      return m ? Number(m[0]) : Number.MAX_SAFE_INTEGER;
+    }
+    function copyTicketText(title) {
+      const text = `Vorrei acquistare: ${title}`;
+      navigator.clipboard?.writeText(text)
+        .then(() => toast(`Copiato: "${text}" — incollalo nel ticket Discord!`))
+        .catch(() => toast(`Nome asset: ${title}`));
     }
     function resolveDevMeta(id, fallbackName, fallbackAvatar) {
       const key = String(id || '');
@@ -482,20 +513,6 @@
       document.getElementById('login-copy').textContent = copy;
       setView('login');
     }
-    function loadTrack(i) {
-      audioIdx = (i + PLAYLIST.length) % PLAYLIST.length;
-      const t = PLAYLIST[audioIdx];
-      document.getElementById('audio-track').textContent = t.title;
-      if (t.url) audioEl.src = t.url;
-    }
-    async function toggleAudio() {
-      const t = PLAYLIST[audioIdx];
-      if (!t || !t.url) return toast("Aggiungi i link .mp3 in PLAYLIST per attivare l'audio.", true);
-      if (audioEl.paused) { await audioEl.play().catch(() => {}); document.getElementById('audio-toggle').textContent = 'Pause'; }
-      else { audioEl.pause(); document.getElementById('audio-toggle').textContent = 'Play'; }
-    }
-    function nextTrack() { loadTrack(audioIdx + 1); if (!audioEl.paused) audioEl.play().catch(() => {}); }
-    function toggleMute() { audioEl.muted = !audioEl.muted; document.getElementById('audio-mute').textContent = audioEl.muted ? 'Unmute' : 'Mute'; }
     function openCmd() {
       const dlg = document.getElementById('cmd-modal');
       document.getElementById('cmd-input').value = '';
@@ -553,16 +570,39 @@
       renderCatalog();
     }
     function renderCatalog() {
+      const q = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('catalog-sort')?.value || 'default';
       const visible = catalogItems.filter(x => (x.status || 'active') !== 'paused');
-      const list = activeCategory === 'tutti' ? visible : visible.filter(x => (x.category || '').toLowerCase() === activeCategory);
+      let list = visible.filter(x => {
+        const catOk = activeCategory === 'tutti' || (x.category || '').toLowerCase() === activeCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = `${x.title || ''} ${x.category || ''} ${x.price || ''} ${(x.tags || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+      if (sortMode === 'price-asc') {
+        list = [...list].sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
+      } else if (sortMode === 'price-desc') {
+        list = [...list].sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
+      } else if (sortMode === 'title-asc') {
+        list = [...list].sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'it'));
+      }
+      const countEl = document.getElementById('catalog-count');
+      if (countEl) countEl.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'asset'}`;
       const grid = document.getElementById('catalog-grid');
       if (!list.length) {
-        grid.innerHTML = '<div class="card"><p class="muted">Nessun asset disponibile in questa categoria.</p></div>';
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:32px;">
+          <p class="muted">Nessun asset trovato${q ? ` per "${q}"` : ' in questa categoria'}.</p>
+          ${(q || activeCategory !== 'tutti')
+            ? `<button class="btn-ghost btn-sm" style="margin:10px auto 0;" onclick="document.getElementById('catalog-search').value='';selectCategory('tutti');">Azzera filtri</button>`
+            : ''}
+        </div>`;
         return;
       }
       grid.innerHTML = list.map(item => {
         const fallback = CATALOG_FALLBACK_IMAGES[(item.category || '').toLowerCase()] || 'assets/logo-fire.png';
         const imgSrc = item.image || fallback;
+        const safeTitle = String(item.title || '').replace(/'/g, "\\'");
         return `
           <article class="card">
             <img class="card-thumb" src="${imgSrc}" alt="${item.title}" onerror="this.src='assets/logo-fire.png'" />
@@ -570,8 +610,11 @@
               <span class="tag">${item.category}</span>
               ${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
             </div>
-            <h3 style="font-size:16px;">${item.title}</h3>
-            <div style="color:var(--muted); font-weight:600;">${item.price || 'Ticket'}</div>
+            <h3 style="font-size:17px;letter-spacing:-0.015em;">${item.title}</h3>
+            <div class="card-footer">
+              <div class="card-price">${item.price || 'Ticket'}</div>
+              <button class="btn-ghost btn-sm" onclick="copyTicketText('${safeTitle}')">Copia per ticket</button>
+            </div>
           </article>
         `;
       }).join('');
@@ -1132,7 +1175,6 @@
       a.download = 'vendite-fires-studio.csv';
       a.click();
     }
-    loadTrack(0);
     renderPills();
     loadOrgChart();
     loadCatalog();
