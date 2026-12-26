@@ -485,6 +485,7 @@
 
   <script>
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
+    const PAGE_STORAGE_KEY = 'fires_active_page';
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
@@ -530,17 +531,20 @@
       });
     }
 
-    function setView(v) {
+    function setView(v, persist = true) {
       ['catalog', 'gallery', 'about', 'login', 'reserved'].forEach(id =>
         document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v)
       );
       activePage = v;
       syncDrawerActive(v === 'login' ? 'reserved' : v);
+      if (persist && ['catalog', 'gallery', 'about', 'reserved'].includes(v)) {
+        sessionStorage.setItem(PAGE_STORAGE_KEY, v);
+      }
     }
 
     function goPage(page) {
       toggleDrawer(false);
-      setView(page);
+      setView(page, true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -662,7 +666,7 @@
     function showBlockedLogin(title, copy) {
       document.getElementById('login-title').textContent = title;
       document.getElementById('login-copy').textContent = copy;
-      setView('login');
+      setView('login', false);
     }
 
     window.addEventListener('keydown', (e) => {
@@ -739,6 +743,7 @@
     }
 
     function startDiscordAuth() {
+      sessionStorage.setItem(PAGE_STORAGE_KEY, 'reserved');
       const redirect = encodeURIComponent(window.location.href.split('#')[0]);
       window.location.href = `${API_BASE}/auth/discord?redirect=${redirect}`;
     }
@@ -749,6 +754,7 @@
       if (tokenFromUrl) {
         sessionToken = tokenFromUrl;
         localStorage.setItem('fires_token', tokenFromUrl);
+        sessionStorage.setItem(PAGE_STORAGE_KEY, 'reserved');
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       const token = getAuthToken();
@@ -820,7 +826,7 @@
       if (!['founder', 'developer'].includes(sessionUser.role)) {
         return showBlockedLogin('Accesso negato', 'Il tuo account non ha i permessi di Sviluppatore o Founder.');
       }
-      setView('reserved');
+      setView('reserved', true);
       const rbxSuffix = sessionUser.roblox_username ? ` • Roblox: ${sessionUser.roblox_username}` : '';
       document.getElementById('res-user').textContent = `${sessionUser.name} • Ruolo: ${sessionUser.role.toUpperCase()}${rbxSuffix}`;
       if (sessionUser.roblox_username) {
@@ -836,7 +842,8 @@
       sessionToken = ''; sessionUser = null;
       localStorage.removeItem('fires_token');
       localStorage.removeItem('nexus_token');
-      setView('catalog');
+      sessionStorage.removeItem(PAGE_STORAGE_KEY);
+      setView('catalog', true);
     }
 
     function buildTabs() {
@@ -1321,10 +1328,23 @@
       a.click();
     }
 
+    const hasHashToken = new URLSearchParams(window.location.hash.replace(/^#/, '')).has('token');
+    const savedPage = sessionStorage.getItem(PAGE_STORAGE_KEY);
+    const initialPage = hasHashToken
+      ? 'reserved'
+      : (['catalog', 'gallery', 'about', 'reserved'].includes(savedPage) ? savedPage : 'catalog');
+
+    setView(initialPage, false);
     renderPills();
     loadOrgChart();
     loadCatalog();
-    checkSession().then(ok => { if (ok) openReserved(); });
+
+    checkSession().then(ok => {
+      if (initialPage === 'reserved') {
+        if (ok) openReserved();
+        else showBlockedLogin('Accesso riservato', 'Accedi con Discord per verificare il tuo ruolo.');
+      }
+    });
   </script>
 </body>
 </html>
