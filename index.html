@@ -70,7 +70,6 @@
     .brand-logo { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; box-shadow: 0 0 14px rgba(255, 119, 13, 0.25); }
     .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    /* Drawer laterale sinistro */
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 60;
       background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(6px);
@@ -333,7 +332,6 @@
     <a class="btn btn-ghost drawer-link" href="https://www.roblox.com/it/communities/163676421/Fires-Studio#!/about" target="_blank" rel="noopener noreferrer">Gruppo Roblox</a>
   </aside>
 
-  <!-- PAGINA 1: CATALOGO -->
   <main id="view-catalog" class="container">
     <div class="page-header">
       <div>
@@ -356,7 +354,6 @@
     <div id="catalog-grid" class="grid"></div>
   </main>
 
-  <!-- PAGINA 2: GALLERIA -->
   <main id="view-gallery" class="container hidden">
     <div class="page-header">
       <div>
@@ -394,7 +391,6 @@
     </div>
   </main>
 
-  <!-- PAGINA 3: CHI SIAMO & ORGANIGRAMMA -->
   <main id="view-about" class="container hidden">
     <div class="page-header">
       <div>
@@ -451,7 +447,6 @@
     </div>
   </main>
 
-  <!-- PAGINA 4A: LOGIN AREA RISERVATA -->
   <main id="view-login" class="container hidden">
     <div class="card" style="max-width:420px; margin:64px auto; padding:28px; text-align:center;">
       <img class="brand-logo" style="width:46px;height:46px;border-radius:12px;margin:0 auto 4px;" src="assets/logo-fire.png" alt="Logo Fire's Studio" onerror="this.style.display='none'" />
@@ -462,7 +457,6 @@
     </div>
   </main>
 
-  <!-- PAGINA 4B: DASHBOARD AREA RISERVATA -->
   <main id="view-reserved" class="container hidden">
     <div class="res-head">
       <div>
@@ -563,43 +557,40 @@
     } catch {}
 
     function saveLocalArchivedSales() {
-      try {
-        sessionStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(Array.from(localArchivedSaleIds)));
-      } catch {}
+      try { sessionStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(Array.from(localArchivedSaleIds))); } catch {}
     }
-
     function saveHiddenSales() {
-      try {
-        sessionStorage.setItem(HIDDEN_SALES_STORAGE_KEY, JSON.stringify(Array.from(hiddenSaleIds)));
-      } catch {}
+      try { sessionStorage.setItem(HIDDEN_SALES_STORAGE_KEY, JSON.stringify(Array.from(hiddenSaleIds))); } catch {}
+    }
+    function saveSaleNumbers() {
+      try { sessionStorage.setItem(SALE_NUMBERS_STORAGE_KEY, JSON.stringify(persistedSaleNumbers)); } catch {}
     }
 
-    function saveSaleNumbers() {
-      try {
-        sessionStorage.setItem(SALE_NUMBERS_STORAGE_KEY, JSON.stringify(persistedSaleNumbers));
-      } catch {}
+    function parseNumberFromValue(val) {
+      if (val === undefined || val === null) return null;
+      if (typeof val === 'number' && Number.isFinite(val) && val > 0) return Math.trunc(val);
+      const str = String(val).trim();
+      if (!str) return null;
+      const hashMatch = str.match(/#(\d+)/);
+      if (hashMatch) return Number(hashMatch[1]);
+      if (/^\d+$/.test(str)) return Number(str);
+      return null;
     }
 
     function extractExplicitSaleNumber(sale) {
-      if (!sale) return null;
+      if (!sale || typeof sale !== 'object') return null;
       const keys = [
-        'sale_number', 'saleNumber', 'progress_number', 'progressNumber',
-        'order_number', 'orderNumber', 'sequence_number', 'sequenceNumber',
-        'seq', 'number', 'num'
+        'sale_number', 'saleNumber', 'discord_sale_number', 'discordSaleNumber',
+        'progress_number', 'progressNumber', 'order_number', 'orderNumber',
+        'sequence_number', 'sequenceNumber', 'sale_seq', 'saleSeq',
+        'display_id', 'displayId', 'sale_code', 'saleCode', 'sale_tag', 'saleTag',
+        'external_id', 'externalId', 'ticket_number', 'ticketNumber',
+        'seq', 'number', 'num', 'code', 'reference', 'ref', 'label',
+        'embed_title', 'title', 'footer_text', 'footerText'
       ];
       for (const k of keys) {
-        const v = sale[k];
-        if (v !== undefined && v !== null && String(v).trim() !== '' && !Number.isNaN(Number(v))) {
-          const n = Number(v);
-          if (n > 0) return n;
-        }
-      }
-      const textFields = [sale.code, sale.reference, sale.ref, sale.label];
-      for (const t of textFields) {
-        if (typeof t === 'string') {
-          const m = t.match(/#(\d+)/);
-          if (m) return Number(m[1]);
-        }
+        const n = parseNumberFromValue(sale[k]);
+        if (n) return n;
       }
       const idStr = String(sale.id || '').trim();
       if (/^\d+$/.test(idStr)) return Number(idStr);
@@ -650,8 +641,10 @@
     }
 
     function getSaleNumberLabel(sale, numberMap) {
+      const explicit = extractExplicitSaleNumber(sale);
+      if (explicit) return `#${explicit}`;
       const id = String(sale?.id ?? '');
-      const n = numberMap?.get(id) || extractExplicitSaleNumber(sale) || persistedSaleNumbers[id];
+      const n = numberMap?.get(id) || persistedSaleNumbers[id];
       return n ? `#${n}` : `#${id.slice(-4) || '?'}`;
     }
 
@@ -687,11 +680,6 @@
       const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
       return t;
-    }
-
-    function currentPeriodLabel() {
-      const s = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-      return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
     function toast(msg, err = false) {
