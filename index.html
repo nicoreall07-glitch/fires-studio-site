@@ -101,7 +101,6 @@
     }
     .drawer-link:hover { background: var(--surface-2); border-color: var(--border); }
     .drawer-link.active { background: var(--surface-3); border-color: rgba(255, 119, 13, 0.45); color: #fff; font-weight: 600; }
-    .drawer-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 
     button, .btn {
       background: var(--surface-3); color: var(--text); border: 1px solid transparent;
@@ -263,8 +262,6 @@
     }
     dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-    .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-top: 6px; }
-    .cmd-item { width: 100%; justify-content: space-between; border-radius: var(--radius-sm); background: var(--surface); padding: 10px 12px; font-size: 13px; }
     .toast {
       position: fixed; top: 72px; right: 22px; z-index: 80;
       background: var(--surface-2); border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
@@ -275,7 +272,6 @@
       .split-2, .split-form { grid-template-columns: 1fr; }
       nav { padding: 12px 16px; }
       .container { padding: 26px 16px 72px; }
-      .nav-actions .nav-hide-mobile { display: none; }
     }
   </style>
 </head>
@@ -291,7 +287,6 @@
       </div>
     </div>
     <div class="nav-actions">
-      <button class="btn-ghost btn-sm nav-hide-mobile" onclick="openCmd()">⌘K</button>
       <button class="btn-primary btn-sm" onclick="openReserved()">Area riservata</button>
     </div>
   </nav>
@@ -315,10 +310,6 @@
     <div class="drawer-section">Community</div>
     <a class="btn btn-ghost drawer-link" href="https://discord.gg/Kpf2KUtZxn" target="_blank" rel="noopener noreferrer">Server Discord</a>
     <a class="btn btn-ghost drawer-link" href="https://www.roblox.com/it/communities/163676421/Fires-Studio#!/about" target="_blank" rel="noopener noreferrer">Gruppo Roblox</a>
-
-    <div class="drawer-footer">
-      <button class="btn-ghost btn-sm" onclick="toggleDrawer(false); openCmd();">Comandi rapidi (⌘K)</button>
-    </div>
   </aside>
 
   <!-- PAGINA 1: CATALOGO -->
@@ -488,14 +479,6 @@
         <button type="submit" class="btn-primary">Conferma</button>
       </div>
     </form>
-  </dialog>
-
-  <dialog id="cmd-modal">
-    <input id="cmd-input" type="search" placeholder="Vai a una pagina o cerca sviluppatore..." oninput="renderCmdList()" style="margin-bottom:6px;" />
-    <div id="cmd-list" class="cmd-list"></div>
-    <div class="modal-actions" style="margin-top:12px;">
-      <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('cmd-modal').close()">Chiudi</button>
-    </div>
   </dialog>
 
   <div id="toast" class="toast hidden"></div>
@@ -682,49 +665,7 @@
       setView('login');
     }
 
-    function openCmd() {
-      const dlg = document.getElementById('cmd-modal');
-      document.getElementById('cmd-input').value = '';
-      renderCmdList();
-      dlg.showModal();
-    }
-
-    function renderCmdList() {
-      const q = (document.getElementById('cmd-input').value || '').trim().toLowerCase();
-      const items = [
-        { label: 'Catalogo asset', action: () => goPage('catalog') },
-        { label: 'Galleria render', action: () => goPage('gallery') },
-        { label: 'Chi siamo & Organigramma', action: () => goPage('about') }
-      ];
-      if (sessionUser && ['founder', 'developer'].includes(sessionUser.role)) {
-        const isFounder = sessionUser.role === 'founder';
-        items.push({ label: 'Area riservata • Panoramica', action: () => { setView('reserved'); switchTab('overview'); } });
-        items.push({ label: isFounder ? 'Vendite in attesa' : 'Le mie vendite', action: () => { setView('reserved'); switchTab('pending'); } });
-        if (isFounder) {
-          items.push({ label: 'Profili sviluppatori', action: () => { setView('reserved'); switchTab('developers'); } });
-          items.push({ label: 'Payout', action: () => { setView('reserved'); switchTab('payouts'); } });
-          items.push({ label: 'Gestione catalogo', action: () => { setView('reserved'); switchTab('catalog'); } });
-          items.push({ label: 'Audit log', action: () => { setView('reserved'); switchTab('audit'); } });
-          buildDeveloperProfiles().forEach(d => {
-            items.push({
-              label: `Profilo Dev: ${d.name} (${d.id})`,
-              action: () => { setView('reserved'); activeTab = 'developers'; selectedDevId = d.id; syncTabButtons(); renderTab(); }
-            });
-          });
-        }
-      }
-      const filtered = items.filter(i => !q || i.label.toLowerCase().includes(q));
-      const box = document.getElementById('cmd-list');
-      box.innerHTML = filtered.map((it, idx) =>
-        `<button class="cmd-item" data-idx="${idx}"><span>${it.label}</span><span class="muted small">↵</span></button>`
-      ).join('') || '<p class="muted small" style="padding:8px;">Nessun risultato.</p>';
-      box.querySelectorAll('.cmd-item').forEach((btn, idx) => {
-        btn.onclick = () => { document.getElementById('cmd-modal').close(); filtered[idx].action(); };
-      });
-    }
-
     window.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
       if (e.key === 'Escape') toggleDrawer(false);
     });
 
