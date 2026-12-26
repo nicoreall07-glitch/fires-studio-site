@@ -577,7 +577,7 @@
       if (!str) return null;
       const hashMatch = str.match(/#(\d+)/);
       if (hashMatch) return Number(hashMatch[1]);
-      const vendMatch = str.match(/\b(?:vendita|sale|id\s*vendita)\s*#?\s*(\d+)\b/i);
+      const vendMatch = str.match(/\b(?:vendita|sale|id\s*vendita|discord|msg|ticket)\s*[-_#:]?\s*(\d+)\b/i);
       if (vendMatch) return Number(vendMatch[1]);
       if (/^\d+$/.test(str)) return Number(str);
       return null;
@@ -587,10 +587,12 @@
       if (!obj || typeof obj !== 'object' || depth > 3) return null;
       const priorityKeys = [
         'sale_number', 'saleNumber', 'discord_sale_number', 'discordSaleNumber',
-        'discord_number', 'discordNumber', 'progress_number', 'progressNumber',
-        'order_number', 'orderNumber', 'sequence_number', 'sequenceNumber',
-        'sale_seq', 'saleSeq', 'display_id', 'displayId', 'sale_code', 'saleCode',
-        'sale_tag', 'saleTag', 'external_id', 'externalId', 'ticket_number', 'ticketNumber',
+        'discord_sale_id', 'discordSaleId', 'discord_number', 'discordNumber',
+        'discord_message_number', 'embed_number', 'invoice_number', 'sale_index',
+        'progress_number', 'progressNumber', 'order_number', 'orderNumber',
+        'sequence_number', 'sequenceNumber', 'sale_seq', 'saleSeq',
+        'display_id', 'displayId', 'sale_code', 'saleCode', 'sale_tag', 'saleTag',
+        'external_id', 'externalId', 'ticket_number', 'ticketNumber',
         'embed_title', 'footer_text', 'footerText', 'discord_embed_title', 'discord_footer',
         'seq', 'number', 'num', 'code', 'reference', 'ref', 'label', 'title'
       ];
@@ -601,7 +603,7 @@
         }
       }
       for (const [k, v] of Object.entries(obj)) {
-        if (/id|token|hash|avatar|url|date|time|status|price|robux|gross|share|fee/i.test(k) && k !== 'display_id' && k !== 'external_id') {
+        if (/token|hash|avatar|url|date|time|status|price|robux|gross|share|fee/i.test(k)) {
           continue;
         }
         if (typeof v === 'string' && /#\d+/.test(v)) {
@@ -620,15 +622,15 @@
       if (!sale || typeof sale !== 'object') return null;
       const scanned = scanObjectForSaleNumber(sale);
       if (scanned) return scanned;
-      const idStr = String(sale.id || '').trim();
-      if (/^\d+$/.test(idStr)) return Number(idStr);
-      return null;
+      const idNum = parseNumberFromValue(sale.id);
+      return idNum;
     }
 
     function buildGlobalSaleNumberMap(allSales) {
       const map = new Map();
       const used = new Set();
 
+      // 1. Prima usa eventuali numeri espliciti provenienti da Discord/API
       for (const s of allSales) {
         const id = String(s.id);
         const explicit = extractExplicitSaleNumber(s);
@@ -636,9 +638,11 @@
           map.set(id, explicit);
           used.add(explicit);
           persistedSaleNumbers[id] = explicit;
+          s._resolvedNumber = explicit;
         }
       }
 
+      // 2. Poi recupera quelli già calcolati in precedenza sull'intero elenco
       for (const s of allSales) {
         const id = String(s.id);
         if (map.has(id)) continue;
@@ -646,9 +650,11 @@
         if (cached > 0 && !used.has(cached)) {
           map.set(id, cached);
           used.add(cached);
+          s._resolvedNumber = cached;
         }
       }
 
+      // 3. Fallback progressivo globale ordinato per data e ID
       const remaining = allSales
         .filter(s => !map.has(String(s.id)))
         .slice()
@@ -661,6 +667,7 @@
         map.set(id, nextNum);
         used.add(nextNum);
         persistedSaleNumbers[id] = nextNum;
+        s._resolvedNumber = nextNum;
         nextNum += 1;
       }
 
@@ -669,6 +676,7 @@
     }
 
     function getSaleNumberLabel(sale, numberMap) {
+      if (sale?._resolvedNumber) return `#${sale._resolvedNumber}`;
       const explicit = extractExplicitSaleNumber(sale);
       if (explicit) return `#${explicit}`;
       const id = String(sale?.id ?? '');
