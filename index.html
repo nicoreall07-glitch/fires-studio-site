@@ -569,29 +569,57 @@
     function parseNumberFromValue(val) {
       if (val === undefined || val === null) return null;
       if (typeof val === 'number' && Number.isFinite(val) && val > 0) return Math.trunc(val);
+      if (typeof val === 'object') {
+        const nested = val.text ?? val.title ?? val.content ?? val.value ?? val.label ?? null;
+        return nested ? parseNumberFromValue(nested) : null;
+      }
       const str = String(val).trim();
       if (!str) return null;
       const hashMatch = str.match(/#(\d+)/);
       if (hashMatch) return Number(hashMatch[1]);
+      const vendMatch = str.match(/\b(?:vendita|sale|id\s*vendita)\s*#?\s*(\d+)\b/i);
+      if (vendMatch) return Number(vendMatch[1]);
       if (/^\d+$/.test(str)) return Number(str);
+      return null;
+    }
+
+    function scanObjectForSaleNumber(obj, depth = 0) {
+      if (!obj || typeof obj !== 'object' || depth > 3) return null;
+      const priorityKeys = [
+        'sale_number', 'saleNumber', 'discord_sale_number', 'discordSaleNumber',
+        'discord_number', 'discordNumber', 'progress_number', 'progressNumber',
+        'order_number', 'orderNumber', 'sequence_number', 'sequenceNumber',
+        'sale_seq', 'saleSeq', 'display_id', 'displayId', 'sale_code', 'saleCode',
+        'sale_tag', 'saleTag', 'external_id', 'externalId', 'ticket_number', 'ticketNumber',
+        'embed_title', 'footer_text', 'footerText', 'discord_embed_title', 'discord_footer',
+        'seq', 'number', 'num', 'code', 'reference', 'ref', 'label', 'title'
+      ];
+      for (const k of priorityKeys) {
+        if (k in obj) {
+          const n = parseNumberFromValue(obj[k]);
+          if (n) return n;
+        }
+      }
+      for (const [k, v] of Object.entries(obj)) {
+        if (/id|token|hash|avatar|url|date|time|status|price|robux|gross|share|fee/i.test(k) && k !== 'display_id' && k !== 'external_id') {
+          continue;
+        }
+        if (typeof v === 'string' && /#\d+/.test(v)) {
+          const n = parseNumberFromValue(v);
+          if (n) return n;
+        }
+        if (v && typeof v === 'object') {
+          const nested = scanObjectForSaleNumber(v, depth + 1);
+          if (nested) return nested;
+        }
+      }
       return null;
     }
 
     function extractExplicitSaleNumber(sale) {
       if (!sale || typeof sale !== 'object') return null;
-      const keys = [
-        'sale_number', 'saleNumber', 'discord_sale_number', 'discordSaleNumber',
-        'progress_number', 'progressNumber', 'order_number', 'orderNumber',
-        'sequence_number', 'sequenceNumber', 'sale_seq', 'saleSeq',
-        'display_id', 'displayId', 'sale_code', 'saleCode', 'sale_tag', 'saleTag',
-        'external_id', 'externalId', 'ticket_number', 'ticketNumber',
-        'seq', 'number', 'num', 'code', 'reference', 'ref', 'label',
-        'embed_title', 'title', 'footer_text', 'footerText'
-      ];
-      for (const k of keys) {
-        const n = parseNumberFromValue(sale[k]);
-        if (n) return n;
-      }
+      const scanned = scanObjectForSaleNumber(sale);
+      if (scanned) return scanned;
       const idStr = String(sale.id || '').trim();
       if (/^\d+$/.test(idStr)) return Number(idStr);
       return null;
