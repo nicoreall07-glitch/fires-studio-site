@@ -503,7 +503,6 @@
     const PAGE_STORAGE_KEY = 'fires_active_page';
     const ARCHIVE_STORAGE_KEY = 'fires_archived_sale_ids';
     const HIDDEN_SALES_STORAGE_KEY = 'fires_hidden_sale_ids';
-    const SALE_NUMBERS_STORAGE_KEY = 'fires_sale_numbers';
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
@@ -530,7 +529,6 @@
     let selectedPayoutSaleIds = new Set();
     let localArchivedSaleIds = new Set();
     let hiddenSaleIds = new Set();
-    let persistedSaleNumbers = {};
     let sessionToken = localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
     let sessionUser = null;
     let catalogItems = [];
@@ -543,6 +541,7 @@
     const busySales = new Set();
     const busyPayouts = new Set();
 
+    try { sessionStorage.removeItem('fires_sale_numbers'); } catch {}
     try {
       const savedArc = JSON.parse(sessionStorage.getItem(ARCHIVE_STORAGE_KEY) || '[]');
       if (Array.isArray(savedArc)) localArchivedSaleIds = new Set(savedArc.map(String));
@@ -551,10 +550,6 @@
       const savedHidden = JSON.parse(sessionStorage.getItem(HIDDEN_SALES_STORAGE_KEY) || '[]');
       if (Array.isArray(savedHidden)) hiddenSaleIds = new Set(savedHidden.map(String));
     } catch {}
-    try {
-      const savedNums = JSON.parse(sessionStorage.getItem(SALE_NUMBERS_STORAGE_KEY) || '{}');
-      if (savedNums && typeof savedNums === 'object') persistedSaleNumbers = savedNums;
-    } catch {}
 
     function saveLocalArchivedSales() {
       try { sessionStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(Array.from(localArchivedSaleIds))); } catch {}
@@ -562,126 +557,40 @@
     function saveHiddenSales() {
       try { sessionStorage.setItem(HIDDEN_SALES_STORAGE_KEY, JSON.stringify(Array.from(hiddenSaleIds))); } catch {}
     }
-    function saveSaleNumbers() {
-      try { sessionStorage.setItem(SALE_NUMBERS_STORAGE_KEY, JSON.stringify(persistedSaleNumbers)); } catch {}
-    }
 
-    function parseNumberFromValue(val) {
+    function parseSaleNumber(val) {
       if (val === undefined || val === null) return null;
       if (typeof val === 'number' && Number.isFinite(val) && val > 0) return Math.trunc(val);
-      if (typeof val === 'object') {
-        const nested = val.text ?? val.title ?? val.content ?? val.value ?? val.label ?? null;
-        return nested ? parseNumberFromValue(nested) : null;
-      }
       const str = String(val).trim();
       if (!str) return null;
       const hashMatch = str.match(/#(\d+)/);
       if (hashMatch) return Number(hashMatch[1]);
-      const vendMatch = str.match(/\b(?:vendita|sale|id\s*vendita|discord|msg|ticket)\s*[-_#:]?\s*(\d+)\b/i);
-      if (vendMatch) return Number(vendMatch[1]);
+      const labeledMatch = str.match(/\b(?:vendita|sale|id\s*vendita|discord|ticket)\s*[-_#:]?\s*(\d+)\b/i);
+      if (labeledMatch) return Number(labeledMatch[1]);
       if (/^\d+$/.test(str)) return Number(str);
       return null;
     }
 
-    function scanObjectForSaleNumber(obj, depth = 0) {
-      if (!obj || typeof obj !== 'object' || depth > 3) return null;
-      const priorityKeys = [
-        'sale_number', 'saleNumber', 'discord_sale_number', 'discordSaleNumber',
-        'discord_sale_id', 'discordSaleId', 'discord_number', 'discordNumber',
-        'discord_message_number', 'embed_number', 'invoice_number', 'sale_index',
-        'progress_number', 'progressNumber', 'order_number', 'orderNumber',
-        'sequence_number', 'sequenceNumber', 'sale_seq', 'saleSeq',
-        'display_id', 'displayId', 'sale_code', 'saleCode', 'sale_tag', 'saleTag',
-        'external_id', 'externalId', 'ticket_number', 'ticketNumber',
-        'embed_title', 'footer_text', 'footerText', 'discord_embed_title', 'discord_footer',
-        'seq', 'number', 'num', 'code', 'reference', 'ref', 'label', 'title'
+    function getSaleNumberLabel(sale) {
+      if (!sale || typeof sale !== 'object') return '#?';
+      const candidates = [
+        sale.sale_number,
+        sale.saleNumber,
+        sale.discord_sale_number,
+        sale.discordSaleNumber,
+        sale.discord_sale_id,
+        sale.discordSaleId,
+        sale.number,
+        sale.num,
+        sale.embed_title,
+        sale.footer_text
       ];
-      for (const k of priorityKeys) {
-        if (k in obj) {
-          const n = parseNumberFromValue(obj[k]);
-          if (n) return n;
-        }
+      for (const c of candidates) {
+        const n = parseSaleNumber(c);
+        if (n) return `#${n}`;
       }
-      for (const [k, v] of Object.entries(obj)) {
-        if (/token|hash|avatar|url|date|time|status|price|robux|gross|share|fee/i.test(k)) {
-          continue;
-        }
-        if (typeof v === 'string' && /#\d+/.test(v)) {
-          const n = parseNumberFromValue(v);
-          if (n) return n;
-        }
-        if (v && typeof v === 'object') {
-          const nested = scanObjectForSaleNumber(v, depth + 1);
-          if (nested) return nested;
-        }
-      }
-      return null;
-    }
-
-    function extractExplicitSaleNumber(sale) {
-      if (!sale || typeof sale !== 'object') return null;
-      const scanned = scanObjectForSaleNumber(sale);
-      if (scanned) return scanned;
-      const idNum = parseNumberFromValue(sale.id);
-      return idNum;
-    }
-
-    function buildGlobalSaleNumberMap(allSales) {
-      const map = new Map();
-      const used = new Set();
-
-      // 1. Prima usa eventuali numeri espliciti provenienti da Discord/API
-      for (const s of allSales) {
-        const id = String(s.id);
-        const explicit = extractExplicitSaleNumber(s);
-        if (explicit) {
-          map.set(id, explicit);
-          used.add(explicit);
-          persistedSaleNumbers[id] = explicit;
-          s._resolvedNumber = explicit;
-        }
-      }
-
-      // 2. Poi recupera quelli già calcolati in precedenza sull'intero elenco
-      for (const s of allSales) {
-        const id = String(s.id);
-        if (map.has(id)) continue;
-        const cached = Number(persistedSaleNumbers[id]);
-        if (cached > 0 && !used.has(cached)) {
-          map.set(id, cached);
-          used.add(cached);
-          s._resolvedNumber = cached;
-        }
-      }
-
-      // 3. Fallback progressivo globale ordinato per data e ID
-      const remaining = allSales
-        .filter(s => !map.has(String(s.id)))
-        .slice()
-        .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0) || String(a.id).localeCompare(String(b.id)));
-
-      let nextNum = 1;
-      for (const s of remaining) {
-        while (used.has(nextNum)) nextNum += 1;
-        const id = String(s.id);
-        map.set(id, nextNum);
-        used.add(nextNum);
-        persistedSaleNumbers[id] = nextNum;
-        s._resolvedNumber = nextNum;
-        nextNum += 1;
-      }
-
-      saveSaleNumbers();
-      return map;
-    }
-
-    function getSaleNumberLabel(sale, numberMap) {
-      if (sale?._resolvedNumber) return `#${sale._resolvedNumber}`;
-      const explicit = extractExplicitSaleNumber(sale);
-      if (explicit) return `#${explicit}`;
-      const id = String(sale?.id ?? '');
-      const n = numberMap?.get(id) || persistedSaleNumbers[id];
-      return n ? `#${n}` : `#${id.slice(-4) || '?'}`;
+      const id = String(sale.id ?? '').trim();
+      return id ? `ID ${id.slice(-6)}` : '#?';
     }
 
     function toggleDrawer(open) {
@@ -843,7 +752,6 @@
         updatePayoutSelectionSummary(prefix);
         return;
       }
-      const numMap = buildGlobalSaleNumberMap(salesData);
       const devSales = salesData.filter(s => String(s.developer_discord_id) === cleanId);
       const payable = devSales.filter(isSalePayable);
       const archived = devSales.filter(isSaleArchived);
@@ -856,7 +764,7 @@
       }
 
       const payableHtml = payable.map(s => {
-        const label = getSaleNumberLabel(s, numMap);
+        const label = getSaleNumberLabel(s);
         const checked = selectedPayoutSaleIds.has(String(s.id)) ? 'checked' : '';
         return `
           <label class="payout-sale-row" style="margin:0;cursor:pointer;">
@@ -871,7 +779,7 @@
       }).join('');
 
       const archivedHtml = archived.map(s => {
-        const label = getSaleNumberLabel(s, numMap);
+        const label = getSaleNumberLabel(s);
         const locked = busySales.has(String(s.id));
         return `
           <div class="payout-sale-row archived">
@@ -889,7 +797,7 @@
       }).join('');
 
       const otherHtml = other.map(s => {
-        const label = getSaleNumberLabel(s, numMap);
+        const label = getSaleNumberLabel(s);
         const locked = busySales.has(String(s.id));
         return `
           <div class="payout-sale-row archived">
@@ -1206,7 +1114,6 @@
       ]);
       if (salesRes && salesRes.ok) {
         const rawSales = (await salesRes.json()).sales || [];
-        buildGlobalSaleNumberMap(rawSales);
         salesData = rawSales.filter(s => !hiddenSaleIds.has(String(s.id)));
       }
       if (payoutsRes && payoutsRes.ok) payoutsData = (await payoutsRes.json()).payouts || [];
@@ -1388,7 +1295,6 @@
           if (dev) {
             const devSales = salesData.filter(s => String(s.developer_discord_id) === dev.id);
             const devPayouts = payoutsData.filter(p => String(p.developer_discord_id) === dev.id);
-            const numMap = buildGlobalSaleNumberMap(salesData);
             box.innerHTML = `
               <div class="panel" style="margin-bottom:16px;">
                 <div class="panel-head">
@@ -1437,7 +1343,7 @@
                 <div class="table-wrap">
                   <table><thead><tr><th>#</th><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th><th>Azioni</th></tr></thead>
                   <tbody>${devSales.map(s => {
-                    const label = getSaleNumberLabel(s, numMap);
+                    const label = getSaleNumberLabel(s);
                     const arc = isSaleArchived(s);
                     const locked = busySales.has(String(s.id));
                     const badge = arc ? '<span class="status st-paid">Archiviata</span>' : `<span class="status st-${s.status}">${s.status}</span>`;
@@ -1527,11 +1433,10 @@
     function renderSalesRows() {
       const isFounder = sessionUser.role === 'founder';
       const rows = getFilteredSales();
-      const numMap = buildGlobalSaleNumberMap(salesData);
       const tbody = document.getElementById('sales-tbody');
       if (!tbody) return;
       tbody.innerHTML = rows.map((s) => {
-        const label = getSaleNumberLabel(s, numMap);
+        const label = getSaleNumberLabel(s);
         const meta = resolveDevMeta(s.developer_discord_id, s.developer_name, s.developer_avatar);
         const locked = busySales.has(String(s.id));
         const arc = isSaleArchived(s);
@@ -1581,8 +1486,7 @@
       const key = String(id);
       if (busySales.has(key)) return;
       const sale = salesData.find(s => String(s.id) === key);
-      const numMap = buildGlobalSaleNumberMap(salesData);
-      const label = sale ? `${getSaleNumberLabel(sale, numMap)} ${sale.product}` : `#${key}`;
+      const label = sale ? `${getSaleNumberLabel(sale)} ${sale.product}` : `ID ${key}`;
       if (!confirm(`Eliminare definitivamente la vendita ${label}?`)) return;
       const token = getAuthToken();
       busySales.add(key);
