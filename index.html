@@ -260,16 +260,18 @@
     .payout-sales-box {
       border: 1px solid var(--border); border-radius: var(--radius-md);
       background: var(--bg); padding: 10px 12px; margin-bottom: 12px;
-      max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
     }
     .payout-sale-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 10px; border-radius: var(--radius-sm);
       background: var(--surface-2); border: 1px solid var(--border); font-size: 12px;
     }
-    .payout-sale-row.archived { opacity: 0.65; }
-    .payout-sale-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .payout-sale-row.archived { opacity: 0.78; }
+    .payout-sale-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .payout-sale-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .payout-sale-left input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--ok); cursor: pointer; }
+    .sale-num { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
     .payout-summary {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: var(--surface-3); border: 1px solid var(--border);
@@ -506,6 +508,7 @@
     const API_BASE = 'https://nexus-backend-b3h0.onrender.com';
     const PAGE_STORAGE_KEY = 'fires_active_page';
     const ARCHIVE_STORAGE_KEY = 'fires_archived_sale_ids';
+    const HIDDEN_SALES_STORAGE_KEY = 'fires_hidden_sale_ids';
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
@@ -531,6 +534,7 @@
     let payoutDevId = '';
     let selectedPayoutSaleIds = new Set();
     let localArchivedSaleIds = new Set();
+    let hiddenSaleIds = new Set();
     let sessionToken = localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
     let sessionUser = null;
     let catalogItems = [];
@@ -547,10 +551,20 @@
       const savedArc = JSON.parse(sessionStorage.getItem(ARCHIVE_STORAGE_KEY) || '[]');
       if (Array.isArray(savedArc)) localArchivedSaleIds = new Set(savedArc.map(String));
     } catch {}
+    try {
+      const savedHidden = JSON.parse(sessionStorage.getItem(HIDDEN_SALES_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedHidden)) hiddenSaleIds = new Set(savedHidden.map(String));
+    } catch {}
 
     function saveLocalArchivedSales() {
       try {
         sessionStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(Array.from(localArchivedSaleIds)));
+      } catch {}
+    }
+
+    function saveHiddenSales() {
+      try {
+        sessionStorage.setItem(HIDDEN_SALES_STORAGE_KEY, JSON.stringify(Array.from(hiddenSaleIds)));
       } catch {}
     }
 
@@ -586,11 +600,6 @@
       const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
       return t;
-    }
-
-    function currentPeriodLabel() {
-      const s = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-      return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
     function toast(msg, err = false) {
@@ -641,6 +650,17 @@
     function workStatusBadge(status) {
       const safe = ['active', 'vacation', 'inactive'].includes(status) ? status : 'active';
       return `<span class="status st-${safe}">${WORK_STATUS_LABELS[safe]}</span>`;
+    }
+
+    function getSaleNumberMap(devId) {
+      const idStr = String(devId || '');
+      const list = salesData
+        .filter(s => !idStr || String(s.developer_discord_id) === idStr)
+        .slice()
+        .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0) || String(a.id).localeCompare(String(b.id)));
+      const map = new Map();
+      list.forEach((s, i) => map.set(String(s.id), i + 1));
+      return map;
     }
 
     function getPaidSaleIdsFromPayouts() {
@@ -718,6 +738,7 @@
         updatePayoutSelectionSummary(prefix);
         return;
       }
+      const numMap = getSaleNumberMap(cleanId);
       const devSales = salesData.filter(s => String(s.developer_discord_id) === cleanId);
       const payable = devSales.filter(isSalePayable);
       const archived = devSales.filter(isSaleArchived);
@@ -730,37 +751,55 @@
       }
 
       const payableHtml = payable.map(s => {
+        const num = numMap.get(String(s.id)) || '?';
         const checked = selectedPayoutSaleIds.has(String(s.id)) ? 'checked' : '';
         return `
           <label class="payout-sale-row" style="margin:0;cursor:pointer;">
             <span class="payout-sale-left">
               <input type="checkbox" ${checked} onchange="togglePayoutSale('${s.id}', this.checked, '${prefix}')" />
+              <span class="sale-num">#${num}</span>
               <span><strong>${s.product}</strong> <span class="muted">(${s.buyer_username || '—'})</span></span>
             </span>
-            <strong>${s.dev_share_robux} R$</strong>
+            <span class="payout-sale-right"><strong>${s.dev_share_robux} R$</strong></span>
           </label>
         `;
       }).join('');
 
-      const archivedHtml = archived.map(s => `
-        <div class="payout-sale-row archived">
-          <span class="payout-sale-left">
-            <span class="status st-paid">Archiviata</span>
-            <span>${s.product} <span class="muted">(${s.buyer_username || '—'})</span></span>
-          </span>
-          <span class="muted">${s.dev_share_robux} R$</span>
-        </div>
-      `).join('');
+      const archivedHtml = archived.map(s => {
+        const num = numMap.get(String(s.id)) || '?';
+        const locked = busySales.has(String(s.id));
+        return `
+          <div class="payout-sale-row archived">
+            <span class="payout-sale-left">
+              <span class="status st-paid">Archiviata</span>
+              <span class="sale-num">#${num}</span>
+              <span><strong>${s.product}</strong> <span class="muted">(${s.buyer_username || '—'})</span></span>
+            </span>
+            <span class="payout-sale-right">
+              <span class="muted">${s.dev_share_robux} R$</span>
+              <button type="button" class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}', true)">Elimina</button>
+            </span>
+          </div>
+        `;
+      }).join('');
 
-      const otherHtml = other.map(s => `
-        <div class="payout-sale-row archived">
-          <span class="payout-sale-left">
-            <span class="status st-${s.status}">${s.status}</span>
-            <span>${s.product}</span>
-          </span>
-          <span class="muted">${s.dev_share_robux} R$</span>
-        </div>
-      `).join('');
+      const otherHtml = other.map(s => {
+        const num = numMap.get(String(s.id)) || '?';
+        const locked = busySales.has(String(s.id));
+        return `
+          <div class="payout-sale-row archived">
+            <span class="payout-sale-left">
+              <span class="status st-${s.status}">${s.status}</span>
+              <span class="sale-num">#${num}</span>
+              <span>${s.product}</span>
+            </span>
+            <span class="payout-sale-right">
+              <span class="muted">${s.dev_share_robux} R$</span>
+              <button type="button" class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}', true)">Elimina</button>
+            </span>
+          </div>
+        `;
+      }).join('');
 
       box.innerHTML = `
         ${payable.length ? `<div class="small muted" style="font-weight:600;">Da pagare (${payable.length})</div>${payableHtml}` : '<div class="small muted">Nessuna vendita disponibile da pagare.</div>'}
@@ -1060,7 +1099,10 @@
         fetch(`${API_BASE}/api/sales`, { headers }).catch(() => null),
         fetch(`${API_BASE}/api/payouts`, { headers }).catch(() => null)
       ]);
-      if (salesRes && salesRes.ok) salesData = (await salesRes.json()).sales || [];
+      if (salesRes && salesRes.ok) {
+        const rawSales = (await salesRes.json()).sales || [];
+        salesData = rawSales.filter(s => !hiddenSaleIds.has(String(s.id)));
+      }
       if (payoutsRes && payoutsRes.ok) payoutsData = (await payoutsRes.json()).payouts || [];
       if (sessionUser.role === 'founder') {
         const [devRes, catRes, auditRes] = await Promise.all([
@@ -1240,6 +1282,7 @@
           if (dev) {
             const devSales = salesData.filter(s => String(s.developer_discord_id) === dev.id);
             const devPayouts = payoutsData.filter(p => String(p.developer_discord_id) === dev.id);
+            const numMap = getSaleNumberMap(dev.id);
             box.innerHTML = `
               <div class="panel" style="margin-bottom:16px;">
                 <div class="panel-head">
@@ -1286,12 +1329,14 @@
                   <button class="btn-primary" style="width:100%;" onclick="sendPayoutForDev('${dev.id}')">Invia pagamento</button>
                 </div>
                 <div class="table-wrap">
-                  <table><thead><tr><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th></tr></thead>
+                  <table><thead><tr><th>#</th><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th><th>Azioni</th></tr></thead>
                   <tbody>${devSales.map(s => {
+                    const num = numMap.get(String(s.id)) || '?';
                     const arc = isSaleArchived(s);
+                    const locked = busySales.has(String(s.id));
                     const badge = arc ? '<span class="status st-paid">Archiviata</span>' : `<span class="status st-${s.status}">${s.status}</span>`;
-                    return `<tr class="${arc ? 'payout-sale-row archived' : ''}"><td><strong>${s.product}</strong></td><td>${s.buyer_username || '—'}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td></tr>`;
-                  }).join('') || '<tr><td colspan="6" class="muted">Nessuna vendita.</td></tr>'}</tbody></table>
+                    return `<tr class="${arc ? 'payout-sale-row archived' : ''}"><td class="sale-num">#${num}</td><td><strong>${s.product}</strong></td><td>${s.buyer_username || '—'}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td><td><button type="button" class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}', true)">Elimina</button></td></tr>`;
+                  }).join('') || '<tr><td colspan="8" class="muted">Nessuna vendita.</td></tr>'}</tbody></table>
                 </div>
               </div>
               <div class="table-wrap" style="margin-top:16px;">
@@ -1376,14 +1421,16 @@
     function renderSalesRows() {
       const isFounder = sessionUser.role === 'founder';
       const rows = getFilteredSales();
+      const numMap = getSaleNumberMap('');
       const tbody = document.getElementById('sales-tbody');
       if (!tbody) return;
-      tbody.innerHTML = rows.map((s, idx) => {
+      tbody.innerHTML = rows.map((s) => {
+        const num = numMap.get(String(s.id)) || '?';
         const meta = resolveDevMeta(s.developer_discord_id, s.developer_name, s.developer_avatar);
         const locked = busySales.has(String(s.id));
         const arc = isSaleArchived(s);
         const badge = arc ? '<span class="status st-paid">Archiviata</span>' : `<span class="status st-${s.status}">${s.status}</span>`;
-        return `<tr><td class="muted">#${rows.length - idx}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
+        return `<tr><td class="sale-num">#${num}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
       }).join('') || `<tr><td colspan="${isFounder ? 9 : 7}" class="muted">Nessuna vendita trovata.</td></tr>`;
     }
 
@@ -1423,25 +1470,53 @@
       finally { busySales.delete(key); }
     });
 
-    async function deleteSale(id) {
+    async function deleteSale(id, fromChecklist = false) {
       if (sessionUser?.role !== 'founder') return;
       const key = String(id);
       if (busySales.has(key)) return;
       const sale = salesData.find(s => String(s.id) === key);
-      if (!confirm(`Eliminare definitivamente la vendita ${sale ? sale.product : '#' + key}?`)) return;
+      const num = getSaleNumberMap(sale?.developer_discord_id || '').get(key);
+      const label = sale ? `#${num || '?'} ${sale.product}` : `#${key}`;
+      if (!confirm(`Eliminare definitivamente la vendita ${label}?`)) return;
       const token = getAuthToken();
-      busySales.add(key); renderSalesRows();
+      busySales.add(key);
+      renderTab();
       try {
-        const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+        const res = await fetch(`${API_BASE}/api/sales/${encodeURIComponent(key)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        });
         const txt = await res.text().catch(() => '');
         let data = {}; try { data = JSON.parse(txt); } catch {}
-        if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
+        if (!res.ok) {
+          if (res.status === 404 && confirm('La vendita non esiste più sul server (o è solo archiviata in locale). Vuoi nasconderla e rimuoverla dal calcolo locale?')) {
+            hiddenSaleIds.add(key);
+            saveHiddenSales();
+            localArchivedSaleIds.delete(key);
+            saveLocalArchivedSales();
+            selectedPayoutSaleIds.delete(key);
+            salesData = salesData.filter(s => String(s.id) !== key);
+            toast('Vendita archiviata rimossa dal calcolo locale.');
+            renderKpisAndAlert();
+            renderTab();
+            return;
+          }
+          throw new Error(data.error || txt || `HTTP ${res.status}`);
+        }
         salesData = salesData.filter(s => String(s.id) !== key);
         localArchivedSaleIds.delete(key);
         saveLocalArchivedSales();
-        toast('Vendita eliminata definitivamente.'); renderKpisAndAlert(); renderSalesRows();
-      } catch (err) { toast(`Impossibile eliminare vendita: ${err.message}`, true); }
-      finally { busySales.delete(key); renderSalesRows(); }
+        selectedPayoutSaleIds.delete(key);
+        toast('Vendita eliminata definitivamente.');
+        renderKpisAndAlert();
+        renderTab();
+      } catch (err) {
+        toast(`Impossibile eliminare vendita: ${err.message}`, true);
+      } finally {
+        busySales.delete(key);
+        if (!fromChecklist) renderSalesRows();
+        renderTab();
+      }
     }
 
     async function deletePayout(id) {
@@ -1584,4 +1659,3 @@
   </script>
 </body>
 </html>
-```[cite: 11]
