@@ -509,6 +509,7 @@
     const PAGE_STORAGE_KEY = 'fires_active_page';
     const ARCHIVE_STORAGE_KEY = 'fires_archived_sale_ids';
     const HIDDEN_SALES_STORAGE_KEY = 'fires_hidden_sale_ids';
+    const SALE_NUMBERS_STORAGE_KEY = 'fires_sale_numbers';
     const CATEGORIES = [
       'tutti', 'veicoli cubbettosi', 'treni', 'mesh', 'clothes',
       'sistemi', 'auto-realistiche', 'ui', 'build', 'free'
@@ -535,6 +536,7 @@
     let selectedPayoutSaleIds = new Set();
     let localArchivedSaleIds = new Set();
     let hiddenSaleIds = new Set();
+    let persistedSaleNumbers = {};
     let sessionToken = localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
     let sessionUser = null;
     let catalogItems = [];
@@ -555,6 +557,10 @@
       const savedHidden = JSON.parse(sessionStorage.getItem(HIDDEN_SALES_STORAGE_KEY) || '[]');
       if (Array.isArray(savedHidden)) hiddenSaleIds = new Set(savedHidden.map(String));
     } catch {}
+    try {
+      const savedNums = JSON.parse(sessionStorage.getItem(SALE_NUMBERS_STORAGE_KEY) || '{}');
+      if (savedNums && typeof savedNums === 'object') persistedSaleNumbers = savedNums;
+    } catch {}
 
     function saveLocalArchivedSales() {
       try {
@@ -566,6 +572,87 @@
       try {
         sessionStorage.setItem(HIDDEN_SALES_STORAGE_KEY, JSON.stringify(Array.from(hiddenSaleIds)));
       } catch {}
+    }
+
+    function saveSaleNumbers() {
+      try {
+        sessionStorage.setItem(SALE_NUMBERS_STORAGE_KEY, JSON.stringify(persistedSaleNumbers));
+      } catch {}
+    }
+
+    function extractExplicitSaleNumber(sale) {
+      if (!sale) return null;
+      const keys = [
+        'sale_number', 'saleNumber', 'progress_number', 'progressNumber',
+        'order_number', 'orderNumber', 'sequence_number', 'sequenceNumber',
+        'seq', 'number', 'num'
+      ];
+      for (const k of keys) {
+        const v = sale[k];
+        if (v !== undefined && v !== null && String(v).trim() !== '' && !Number.isNaN(Number(v))) {
+          const n = Number(v);
+          if (n > 0) return n;
+        }
+      }
+      const textFields = [sale.code, sale.reference, sale.ref, sale.label];
+      for (const t of textFields) {
+        if (typeof t === 'string') {
+          const m = t.match(/#(\d+)/);
+          if (m) return Number(m[1]);
+        }
+      }
+      const idStr = String(sale.id || '').trim();
+      if (/^\d+$/.test(idStr)) return Number(idStr);
+      return null;
+    }
+
+    function buildGlobalSaleNumberMap(allSales) {
+      const map = new Map();
+      const used = new Set();
+
+      for (const s of allSales) {
+        const id = String(s.id);
+        const explicit = extractExplicitSaleNumber(s);
+        if (explicit) {
+          map.set(id, explicit);
+          used.add(explicit);
+          persistedSaleNumbers[id] = explicit;
+        }
+      }
+
+      for (const s of allSales) {
+        const id = String(s.id);
+        if (map.has(id)) continue;
+        const cached = Number(persistedSaleNumbers[id]);
+        if (cached > 0 && !used.has(cached)) {
+          map.set(id, cached);
+          used.add(cached);
+        }
+      }
+
+      const remaining = allSales
+        .filter(s => !map.has(String(s.id)))
+        .slice()
+        .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0) || String(a.id).localeCompare(String(b.id)));
+
+      let nextNum = 1;
+      for (const s of remaining) {
+        while (used.has(nextNum)) nextNum += 1;
+        const id = String(s.id);
+        map.set(id, nextNum);
+        used.add(nextNum);
+        persistedSaleNumbers[id] = nextNum;
+        nextNum += 1;
+      }
+
+      saveSaleNumbers();
+      return map;
+    }
+
+    function getSaleNumberLabel(sale, numberMap) {
+      const id = String(sale?.id ?? '');
+      const n = numberMap?.get(id) || extractExplicitSaleNumber(sale) || persistedSaleNumbers[id];
+      return n ? `#${n}` : `#${id.slice(-4) || '?'}`;
     }
 
     function toggleDrawer(open) {
@@ -600,6 +687,11 @@
       const t = sessionToken || localStorage.getItem('fires_token') || localStorage.getItem('nexus_token') || '';
       if (t && !sessionToken) sessionToken = t;
       return t;
+    }
+
+    function currentPeriodLabel() {
+      const s = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+      return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
     function toast(msg, err = false) {
@@ -650,17 +742,6 @@
     function workStatusBadge(status) {
       const safe = ['active', 'vacation', 'inactive'].includes(status) ? status : 'active';
       return `<span class="status st-${safe}">${WORK_STATUS_LABELS[safe]}</span>`;
-    }
-
-    function getSaleNumberMap(devId) {
-      const idStr = String(devId || '');
-      const list = salesData
-        .filter(s => !idStr || String(s.developer_discord_id) === idStr)
-        .slice()
-        .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0) || String(a.id).localeCompare(String(b.id)));
-      const map = new Map();
-      list.forEach((s, i) => map.set(String(s.id), i + 1));
-      return map;
     }
 
     function getPaidSaleIdsFromPayouts() {
@@ -738,7 +819,7 @@
         updatePayoutSelectionSummary(prefix);
         return;
       }
-      const numMap = getSaleNumberMap(cleanId);
+      const numMap = buildGlobalSaleNumberMap(salesData);
       const devSales = salesData.filter(s => String(s.developer_discord_id) === cleanId);
       const payable = devSales.filter(isSalePayable);
       const archived = devSales.filter(isSaleArchived);
@@ -751,13 +832,13 @@
       }
 
       const payableHtml = payable.map(s => {
-        const num = numMap.get(String(s.id)) || '?';
+        const label = getSaleNumberLabel(s, numMap);
         const checked = selectedPayoutSaleIds.has(String(s.id)) ? 'checked' : '';
         return `
           <label class="payout-sale-row" style="margin:0;cursor:pointer;">
             <span class="payout-sale-left">
               <input type="checkbox" ${checked} onchange="togglePayoutSale('${s.id}', this.checked, '${prefix}')" />
-              <span class="sale-num">#${num}</span>
+              <span class="sale-num">${label}</span>
               <span><strong>${s.product}</strong> <span class="muted">(${s.buyer_username || '—'})</span></span>
             </span>
             <span class="payout-sale-right"><strong>${s.dev_share_robux} R$</strong></span>
@@ -766,13 +847,13 @@
       }).join('');
 
       const archivedHtml = archived.map(s => {
-        const num = numMap.get(String(s.id)) || '?';
+        const label = getSaleNumberLabel(s, numMap);
         const locked = busySales.has(String(s.id));
         return `
           <div class="payout-sale-row archived">
             <span class="payout-sale-left">
               <span class="status st-paid">Archiviata</span>
-              <span class="sale-num">#${num}</span>
+              <span class="sale-num">${label}</span>
               <span><strong>${s.product}</strong> <span class="muted">(${s.buyer_username || '—'})</span></span>
             </span>
             <span class="payout-sale-right">
@@ -784,13 +865,13 @@
       }).join('');
 
       const otherHtml = other.map(s => {
-        const num = numMap.get(String(s.id)) || '?';
+        const label = getSaleNumberLabel(s, numMap);
         const locked = busySales.has(String(s.id));
         return `
           <div class="payout-sale-row archived">
             <span class="payout-sale-left">
               <span class="status st-${s.status}">${s.status}</span>
-              <span class="sale-num">#${num}</span>
+              <span class="sale-num">${label}</span>
               <span>${s.product}</span>
             </span>
             <span class="payout-sale-right">
@@ -1101,6 +1182,7 @@
       ]);
       if (salesRes && salesRes.ok) {
         const rawSales = (await salesRes.json()).sales || [];
+        buildGlobalSaleNumberMap(rawSales);
         salesData = rawSales.filter(s => !hiddenSaleIds.has(String(s.id)));
       }
       if (payoutsRes && payoutsRes.ok) payoutsData = (await payoutsRes.json()).payouts || [];
@@ -1282,7 +1364,7 @@
           if (dev) {
             const devSales = salesData.filter(s => String(s.developer_discord_id) === dev.id);
             const devPayouts = payoutsData.filter(p => String(p.developer_discord_id) === dev.id);
-            const numMap = getSaleNumberMap(dev.id);
+            const numMap = buildGlobalSaleNumberMap(salesData);
             box.innerHTML = `
               <div class="panel" style="margin-bottom:16px;">
                 <div class="panel-head">
@@ -1331,11 +1413,11 @@
                 <div class="table-wrap">
                   <table><thead><tr><th>#</th><th>Prodotto</th><th>Acquirente</th><th class="num">Lordo</th><th class="num">Quota Dev</th><th>Stato</th><th>Data</th><th>Azioni</th></tr></thead>
                   <tbody>${devSales.map(s => {
-                    const num = numMap.get(String(s.id)) || '?';
+                    const label = getSaleNumberLabel(s, numMap);
                     const arc = isSaleArchived(s);
                     const locked = busySales.has(String(s.id));
                     const badge = arc ? '<span class="status st-paid">Archiviata</span>' : `<span class="status st-${s.status}">${s.status}</span>`;
-                    return `<tr class="${arc ? 'payout-sale-row archived' : ''}"><td class="sale-num">#${num}</td><td><strong>${s.product}</strong></td><td>${s.buyer_username || '—'}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td><td><button type="button" class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}', true)">Elimina</button></td></tr>`;
+                    return `<tr class="${arc ? 'payout-sale-row archived' : ''}"><td class="sale-num">${label}</td><td><strong>${s.product}</strong></td><td>${s.buyer_username || '—'}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td><td><button type="button" class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}', true)">Elimina</button></td></tr>`;
                   }).join('') || '<tr><td colspan="8" class="muted">Nessuna vendita.</td></tr>'}</tbody></table>
                 </div>
               </div>
@@ -1421,16 +1503,16 @@
     function renderSalesRows() {
       const isFounder = sessionUser.role === 'founder';
       const rows = getFilteredSales();
-      const numMap = getSaleNumberMap('');
+      const numMap = buildGlobalSaleNumberMap(salesData);
       const tbody = document.getElementById('sales-tbody');
       if (!tbody) return;
       tbody.innerHTML = rows.map((s) => {
-        const num = numMap.get(String(s.id)) || '?';
+        const label = getSaleNumberLabel(s, numMap);
         const meta = resolveDevMeta(s.developer_discord_id, s.developer_name, s.developer_avatar);
         const locked = busySales.has(String(s.id));
         const arc = isSaleArchived(s);
         const badge = arc ? '<span class="status st-paid">Archiviata</span>' : `<span class="status st-${s.status}">${s.status}</span>`;
-        return `<tr><td class="sale-num">#${num}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
+        return `<tr><td class="sale-num">${label}</td>${isFounder ? `<td><strong>${meta.name}</strong><br/><code>${s.developer_discord_id}</code></td>` : ''}<td>${s.buyer_username || '—'}</td><td><strong>${s.product}</strong>${s.founder_note ? `<div class="small muted">Nota: ${s.founder_note}</div>` : ''}</td><td class="num">${s.gross_robux} R$</td><td class="num">${s.dev_share_robux} R$</td><td>${badge}</td><td class="small muted">${new Date(s.created_at).toLocaleDateString('it-IT')}</td>${isFounder ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-sm btn-ok" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','confirmed')">Approva</button><button class="btn-sm btn-err" ${locked ? 'disabled' : ''} onclick="openStatusModal('${s.id}','rejected')">Rifiuta</button><button class="btn-sm btn-del" ${locked ? 'disabled' : ''} onclick="deleteSale('${s.id}')">Elimina</button></div></td>` : ''}</tr>`;
       }).join('') || `<tr><td colspan="${isFounder ? 9 : 7}" class="muted">Nessuna vendita trovata.</td></tr>`;
     }
 
@@ -1475,8 +1557,8 @@
       const key = String(id);
       if (busySales.has(key)) return;
       const sale = salesData.find(s => String(s.id) === key);
-      const num = getSaleNumberMap(sale?.developer_discord_id || '').get(key);
-      const label = sale ? `#${num || '?'} ${sale.product}` : `#${key}`;
+      const numMap = buildGlobalSaleNumberMap(salesData);
+      const label = sale ? `${getSaleNumberLabel(sale, numMap)} ${sale.product}` : `#${key}`;
       if (!confirm(`Eliminare definitivamente la vendita ${label}?`)) return;
       const token = getAuthToken();
       busySales.add(key);
