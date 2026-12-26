@@ -1437,6 +1437,8 @@
         let data = {}; try { data = JSON.parse(txt); } catch {}
         if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
         salesData = salesData.filter(s => String(s.id) !== key);
+        localArchivedSaleIds.delete(key);
+        saveLocalArchivedSales();
         toast('Vendita eliminata definitivamente.'); renderKpisAndAlert(); renderSalesRows();
       } catch (err) { toast(`Impossibile eliminare vendita: ${err.message}`, true); }
       finally { busySales.delete(key); renderSalesRows(); }
@@ -1455,8 +1457,18 @@
         const txt = await res.text().catch(() => '');
         let data = {}; try { data = JSON.parse(txt); } catch {}
         if (!res.ok) throw new Error(data.error || txt || `HTTP ${res.status}`);
+        const linkedIds = p?.sale_ids || p?.saleIds || p?.sales_ids || [];
+        if (Array.isArray(linkedIds) && linkedIds.length) {
+          linkedIds.forEach(sid => localArchivedSaleIds.delete(String(sid)));
+          saveLocalArchivedSales();
+        } else {
+          localArchivedSaleIds.clear();
+          saveLocalArchivedSales();
+        }
+        selectedPayoutSaleIds.clear();
         payoutsData = payoutsData.filter(x => String(x.id) !== key);
-        toast('Payout eliminato.'); renderKpisAndAlert(); renderTab();
+        toast('Payout eliminato.');
+        await refreshReserved();
       } catch (err) { toast(`Impossibile eliminare payout: ${err.message}`, true); }
       finally { busyPayouts.delete(key); renderTab(); }
     }
@@ -1572,3 +1584,4 @@
   </script>
 </body>
 </html>
+```[cite: 11]
